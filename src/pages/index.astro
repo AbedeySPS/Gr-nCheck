@@ -1,17 +1,41 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/astro/Header.astro';
+import Hero from '../components/astro/Hero.astro';
+import Footer from '../components/astro/Footer.astro';
+import ContactForm from '../components/react/ContactForm.tsx';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Startseite">
+  <Header />
+  <Hero />
+
+  <!-- Leistungen Section — TODO: Anpassen -->
+  <section id="leistungen" class="py-20 px-6 bg-gray-50">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">Unsere Leistungen</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- ServiceCards hier einfügen -->
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold mb-3">Leistung 1</h3>
+          <p class="text-gray-600">Beschreibung der Leistung.</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold mb-3">Leistung 2</h3>
+          <p class="text-gray-600">Beschreibung der Leistung.</p>
+        </div>
+        <div class="bg-white p-8 rounded-xl shadow-sm">
+          <h3 class="text-xl font-bold mb-3">Leistung 3</h3>
+          <p class="text-gray-600">Beschreibung der Leistung.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt Section -->
+  <section id="kontakt" class="py-20 px-6">
+    <ContactForm client:visible />
+  </section>
+
+  <Footer />
+</BaseLayout>

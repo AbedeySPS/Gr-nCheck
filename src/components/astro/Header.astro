@@ -1,0 +1,29 @@
+---
+// Header Komponente — Statisch (kein JS im Browser)
+interface Props {
+  siteName?: string;
+}
+const { siteName = 'GrünCheck' } = Astro.props;
+---
+
+<header class="fixed top-0 w-full bg-white/90 backdrop-blur-sm border-b border-gray-100 z-40">
+  <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-bold">
+      {siteName}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <li><a href="#leistungen" class="hover:text-blue-600 transition-colors">Leistungen</a></li>
+      <li><a href="#ueber-uns" class="hover:text-blue-600 transition-colors">Über uns</a></li>
+      <li><a href="#kontakt" class="hover:text-blue-600 transition-colors">Kontakt</a></li>
+    </ul>
+
+    <!-- CTA Button -->
+    <a href="#kontakt" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+      Kontakt
+    </a>
+
+    <!-- TODO: Mobile Navigation (React-Komponente mit client:load) -->
+  </nav>
+</header>

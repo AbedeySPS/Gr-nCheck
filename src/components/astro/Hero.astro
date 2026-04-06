@@ -1,0 +1,33 @@
+---
+// Hero Section — Anpassen pro Kunde
+interface Props {
+  headline?: string;
+  subline?: string;
+  ctaText?: string;
+  ctaLink?: string;
+}
+
+const {
+  headline = 'GrünCheck',
+  subline = 'Ihr Partner für Vergleichsportal für Solarnlagen-, Wärmepumpen und Energieberater anbieter in Nürnberg',
+  ctaText = 'Kontakt aufnehmen',
+  ctaLink = '#kontakt'
+} = Astro.props;
+---
+
+<section class="relative min-h-screen flex items-center justify-center px-6 pt-20">
+  <div class="text-center max-w-3xl mx-auto">
+    <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+      {headline}
+    </h1>
+    <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-xl mx-auto">
+      {subline}
+    </p>
+    <a
+      href={ctaLink}
+      class="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-blue-700 transition-colors"
+    >
+      {ctaText}
+    </a>
+  </div>
+</section>
