@@ -1,0 +1,176 @@
+---
+// Service sections — Solar, Wärmepumpen, Energieberatung
+// Zig-zag 2-column layout per taste-skill Rule 3 (anti-center bias, anti 3-equal-cards)
+
+interface Service {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  benefits: readonly string[];
+  stats: { value: string; unit: string; suffix: string };
+}
+
+const services: Service[] = [
+  {
+    id: 'solar',
+    slug: 'solaranlagen',
+    title: 'Solaranlagen',
+    subtitle: 'Photovoltaik & Batteriespeicher',
+    description:
+      'Vergleichen Sie geprüfte Solaranlagen-Anbieter in Ihrer Region. Von der Planung über die Installation bis zur Wartung — wir helfen Ihnen, den richtigen Partner für Ihre Photovoltaikanlage zu finden.',
+    benefits: [
+      'Bis zu 30% Stromkosten sparen',
+      'Staatliche Förderung nutzen',
+      'Überschuss ins Netz einspeisen',
+      'Kombination mit Batteriespeicher',
+    ],
+    stats: { value: '23', unit: 'geprüfte Anbieter', suffix: '+' },
+  },
+  {
+    id: 'waermepumpe',
+    slug: 'waermepumpen',
+    title: 'Wärmepumpen',
+    subtitle: 'Luft-Wasser & Erdwärme',
+    description:
+      'Finden Sie den passenden Wärmepumpen-Fachbetrieb in Nürnberg und Umgebung. Ob Luft-Wasser-, Sole-Wasser- oder Luft-Luft-Wärmepumpe — wir vergleichen Angebote transparent und kostenlos.',
+    benefits: [
+      'Bis zu 75% der Wärme kostenlos',
+      'Bis zu 70% Förderung (BEG)',
+      'Unabhängig von Gaspreisen',
+      'Kühlfunktion im Sommer',
+    ],
+    stats: { value: '18', unit: 'geprüfte Anbieter', suffix: '+' },
+  },
+  {
+    id: 'energieberatung',
+    slug: 'energieberatung',
+    title: 'Energieberatung',
+    subtitle: 'Sanierung & Förderberatung',
+    description:
+      'Erfahrene Energieberater zeigen Ihnen, wo Ihr Gebäude Energie verliert und welche Maßnahmen sich lohnen. Professionelle Beratung für Sanierung, Förderanträge und Effizienzsteigerung.',
+    benefits: [
+      'Fördermittel bis 80% möglich',
+      'Unabhängige Beratung',
+      'Individueller Sanierungsfahrplan',
+      'BAFA-zertifizierte Berater',
+    ],
+    stats: { value: '12', unit: 'geprüfte Berater', suffix: '+' },
+  },
+];
+
+// Service icon SVGs
+const icons: Record<string, string> = {
+  solar: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+  waermepumpe: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M12 2v6M16 2v4"/><path d="M8 10c-2 2-3 4.5-3 7a7 7 0 0 0 14 0c0-2.5-1-5-3-7"/></svg>`,
+  energieberatung: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+};
+
+// Visual accent colors per service
+const accents: Record<string, { bg: string; border: string; text: string; iconBg: string }> = {
+  solar:           { bg: 'bg-amber-50',   border: 'border-amber-100',   text: 'text-amber-600',   iconBg: 'bg-amber-100' },
+  waermepumpe:     { bg: 'bg-sky-50',     border: 'border-sky-100',     text: 'text-sky-600',     iconBg: 'bg-sky-100' },
+  energieberatung: { bg: 'bg-emerald-50', border: 'border-emerald-100', text: 'text-emerald-600', iconBg: 'bg-emerald-100' },
+};
+---
+
+<div class="bg-white">
+  {services.map((service, index) => {
+    const isEven = index % 2 === 0;
+    const accent = accents[service.id];
+    const icon = icons[service.id];
+
+    return (
+      <section
+        id={service.slug}
+        class:list={['py-24 px-6', index % 2 !== 0 ? 'bg-zinc-50/60' : 'bg-white']}
+      >
+        <div class="max-w-7xl mx-auto">
+          <div class:list={[
+            'grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20 items-center',
+            !isEven && 'lg:[&>*:first-child]:order-2',
+          ]}>
+
+            <!-- Content -->
+            <div>
+              <!-- Label -->
+              <div class:list={['inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border text-sm font-semibold mb-6', accent.bg, accent.border, accent.text]}>
+                <span class:list={['w-9 h-9 rounded-lg flex items-center justify-center', accent.iconBg]} set:html={icon} />
+                {service.subtitle}
+              </div>
+
+              <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 mb-5">
+                {service.title} vergleichen —<br />
+                <span class="text-zinc-400 font-normal">kostenlos & unabhängig</span>
+              </h2>
+
+              <p class="text-base text-zinc-500 leading-relaxed max-w-[52ch] mb-8">
+                {service.description}
+              </p>
+
+              <!-- Benefits -->
+              <ul class="flex flex-col gap-3 mb-10">
+                {service.benefits.map(benefit => (
+                  <li class="flex items-center gap-3 text-sm text-zinc-700">
+                    <svg class:list={['w-4 h-4 shrink-0', accent.text]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href="#anbieter-finden"
+                class="inline-flex items-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
+              >
+                {service.title}-Anbieter finden
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Visual card -->
+            <div>
+              <div class:list={['rounded-[2rem] border p-10 h-full min-h-[360px] flex flex-col justify-between', accent.bg, accent.border]}>
+                <!-- Top: stat -->
+                <div>
+                  <div class:list={['text-5xl font-bold tracking-tight mb-1', accent.text]}>
+                    {service.stats.value}{service.stats.suffix}
+                  </div>
+                  <div class="text-sm text-zinc-500">{service.stats.unit} auf GrünCheck</div>
+                </div>
+
+                <!-- Middle: feature grid -->
+                <div class="grid grid-cols-2 gap-4 my-10">
+                  {service.benefits.map(benefit => (
+                    <div class="bg-white/70 rounded-xl p-4 border border-white">
+                      <svg class:list={['w-4 h-4 mb-2', accent.text]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 6 9 17l-5-5"/>
+                      </svg>
+                      <p class="text-xs text-zinc-600 leading-snug">{benefit}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <!-- Bottom: CTA -->
+                <a
+                  href="#anbieter-finden"
+                  class:list={['text-sm font-semibold flex items-center gap-1.5 transition-opacity hover:opacity-70', accent.text]}
+                >
+                  Jetzt vergleichen
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</div>

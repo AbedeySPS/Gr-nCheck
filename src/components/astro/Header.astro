@@ -1,29 +1,56 @@
 ---
-// Header Komponente — Statisch (kein JS im Browser)
-interface Props {
-  siteName?: string;
-}
-const { siteName = 'GrünCheck' } = Astro.props;
+import { NAV_ITEMS } from '../../lib/constants';
+import MobileNav from '../react/MobileNav';
+
+const navItems = NAV_ITEMS.map(item => ({ label: item.label, href: item.href }));
 ---
 
-<header class="fixed top-0 w-full bg-white/90 backdrop-blur-sm border-b border-gray-100 z-40">
-  <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-    <a href="/" class="text-xl font-bold">
-      {siteName}
+<header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-zinc-100/80">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="GrünCheck Startseite">
+      <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center transition-all duration-200 group-hover:scale-[1.05] group-hover:bg-emerald-700">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </div>
+      <span class="text-[1.1rem] font-bold text-zinc-900 tracking-tight">
+        Grün<span class="text-emerald-600">Check</span>
+      </span>
     </a>
 
     <!-- Desktop Navigation -->
-    <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
-      <li><a href="#leistungen" class="hover:text-blue-600 transition-colors">Leistungen</a></li>
-      <li><a href="#ueber-uns" class="hover:text-blue-600 transition-colors">Über uns</a></li>
-      <li><a href="#kontakt" class="hover:text-blue-600 transition-colors">Kontakt</a></li>
-    </ul>
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class="px-3.5 py-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 rounded-lg transition-all duration-150"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
 
-    <!-- CTA Button -->
-    <a href="#kontakt" class="hidden md:block bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
-      Kontakt
-    </a>
+    <!-- Desktop CTA -->
+    <div class="hidden lg:flex items-center gap-3 shrink-0">
+      <a
+        href="tel:+499111234567"
+        class="text-sm text-zinc-500 hover:text-zinc-900 transition-colors"
+      >
+        +49 911 123 4567
+      </a>
+      <a
+        href="#anbieter-finden"
+        class="bg-emerald-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-emerald-700 transition-colors duration-150 active:scale-[0.98]"
+      >
+        Anbieter finden
+      </a>
+    </div>
 
-    <!-- TODO: Mobile Navigation (React-Komponente mit client:load) -->
-  </nav>
+    <!-- Mobile Nav -->
+    <MobileNav client:load navItems={navItems} />
+
+  </div>
 </header>

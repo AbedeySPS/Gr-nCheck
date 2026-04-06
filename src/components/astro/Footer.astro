@@ -1,36 +1,113 @@
 ---
 const currentYear = new Date().getFullYear();
+
+const services = [
+  { label: 'Solaranlagen', href: '#solaranlagen' },
+  { label: 'Wärmepumpen', href: '#waermepumpen' },
+  { label: 'Energieberatung', href: '#energieberatung' },
+];
+
+const company = [
+  { label: 'So funktioniert\'s', href: '#wie-es-funktioniert' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Kontakt', href: '#kontakt' },
+];
+
+const legal = [
+  { label: 'Impressum', href: '/impressum' },
+  { label: 'Datenschutz', href: '/datenschutz' },
+];
 ---
 
-<footer class="bg-gray-900 text-gray-300 py-12 px-6">
-  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-    <div>
-      <h3 class="text-white font-bold text-lg mb-3">GrünCheck</h3>
-      <p class="text-sm text-gray-400">
-        Vergleichsportal für Solarnlagen-, Wärmepumpen und Energieberater anbieter in Nürnberg
+<footer class="bg-zinc-950 text-zinc-400 pt-16 pb-10 px-6">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12 pb-12 border-b border-zinc-800">
+
+      <!-- Brand -->
+      <div>
+        <a href="/" class="flex items-center gap-2.5 mb-4 group" aria-label="GrünCheck Startseite">
+          <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center group-hover:bg-emerald-500 transition-colors">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <span class="text-white font-bold tracking-tight">Grün<span class="text-emerald-500">Check</span></span>
+        </a>
+        <p class="text-sm leading-relaxed text-zinc-500 max-w-[32ch]">
+          Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in Nürnberg.
+        </p>
+        <div class="mt-6 space-y-1.5 text-sm">
+          <a href="mailto:info@gruencheck.de" class="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            info@gruencheck.de
+          </a>
+          <a href="tel:+499111234567" class="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.64 2.8h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.4a16 16 0 0 0 6.29 6.29l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            +49 911 123 4567
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="text-white text-sm font-semibold mb-4">Leistungen</h3>
+        <ul class="space-y-2.5">
+          {services.map(item => (
+            <li>
+              <a href={item.href} class="text-sm text-zinc-500 hover:text-white transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h3 class="text-white text-sm font-semibold mb-4">Unternehmen</h3>
+        <ul class="space-y-2.5">
+          {company.map(item => (
+            <li>
+              <a href={item.href} class="text-sm text-zinc-500 hover:text-white transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="text-white text-sm font-semibold mb-4">Rechtliches</h3>
+        <ul class="space-y-2.5">
+          {legal.map(item => (
+            <li>
+              <a href={item.href} class="text-sm text-zinc-500 hover:text-white transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-zinc-600">
+      <p>&copy; {currentYear} GrünCheck. Alle Rechte vorbehalten.</p>
+      <p>
+        Entwickelt von{' '}
+        <a href="https://novexa.de" class="text-zinc-500 hover:text-white transition-colors" rel="noopener noreferrer">
+          Novexa
+        </a>
       </p>
     </div>
 
-    <div>
-      <h4 class="text-white font-semibold mb-3">Navigation</h4>
-      <ul class="space-y-2 text-sm">
-        <li><a href="#leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
-        <li><a href="#ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
-        <li><a href="#kontakt" class="hover:text-white transition-colors">Kontakt</a></li>
-      </ul>
-    </div>
-
-    <div>
-      <h4 class="text-white font-semibold mb-3">Rechtliches</h4>
-      <ul class="space-y-2 text-sm">
-        <li><a href="/impressum" class="hover:text-white transition-colors">Impressum</a></li>
-        <li><a href="/datenschutz" class="hover:text-white transition-colors">Datenschutz</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="max-w-6xl mx-auto mt-8 pt-8 border-t border-gray-800 text-sm text-gray-500 flex flex-col md:flex-row justify-between">
-    <p>&copy; {currentYear} GrünCheck. Alle Rechte vorbehalten.</p>
-    <p>Website von <a href="https://novexa.de" class="text-gray-400 hover:text-white transition-colors">Novexa</a></p>
   </div>
 </footer>

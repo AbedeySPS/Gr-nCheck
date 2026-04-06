@@ -1,16 +1,136 @@
 // ── Kundendaten ──
 export const SITE = {
   name: 'GrünCheck',
-  industry: 'Vergleichsportal für Solarnlagen-, Wärmepumpen und Energieberater anbieter',
+  tagline: 'Erneuerbare Energie vergleichen & sparen',
+  industry: 'Vergleichsportal für Solaranlagen, Wärmepumpen und Energieberatung',
   city: 'Nürnberg',
-  url: 'https://www.example.de', // TODO: Anpassen
-  email: 'info@example.de',       // TODO: Anpassen
-  phone: '+49-XXX-XXXXXXX',       // TODO: Anpassen
+  url: 'https://www.gruencheck.de',
+  email: 'info@gruencheck.de',
+  phone: '+49 911 123 4567',
 } as const;
 
 // ── Navigation ──
 export const NAV_ITEMS = [
-  { label: 'Leistungen', href: '#leistungen' },
-  { label: 'Über uns', href: '#ueber-uns' },
-  { label: 'Kontakt', href: '#kontakt' },
+  { label: 'Solaranlagen', href: '#solaranlagen' },
+  { label: 'Wärmepumpen', href: '#waermepumpen' },
+  { label: 'Energieberatung', href: '#energieberatung' },
+  { label: 'So funktioniert\'s', href: '#wie-es-funktioniert' },
+] as const;
+
+// ── Services ──
+export const SERVICES = [
+  {
+    id: 'solar',
+    slug: 'solaranlagen',
+    title: 'Solaranlagen',
+    subtitle: 'Photovoltaik & Batteriespeicher',
+    description:
+      'Vergleichen Sie geprüfte Solaranlagen-Anbieter in Ihrer Region. Von der Planung über die Installation bis zur Wartung — wir helfen Ihnen, den richtigen Partner für Ihre Photovoltaikanlage zu finden.',
+    benefits: [
+      'Bis zu 30% Stromkosten sparen',
+      'Staatliche Förderung nutzen',
+      'Überschuss ins Netz einspeisen',
+      'Kombination mit Batteriespeicher',
+    ],
+    stats: { value: '23', unit: 'geprüfte Anbieter', suffix: '+' },
+    color: 'amber',
+  },
+  {
+    id: 'waermepumpe',
+    slug: 'waermepumpen',
+    title: 'Wärmepumpen',
+    subtitle: 'Luft-Wasser & Erdwärme',
+    description:
+      'Finden Sie den passenden Wärmepumpen-Fachbetrieb in Nürnberg und Umgebung. Ob Luft-Wasser-, Sole-Wasser- oder Luft-Luft-Wärmepumpe — wir vergleichen Angebote transparent und kostenlos.',
+    benefits: [
+      'Bis zu 75% der Wärme kostenlos',
+      'Bis zu 70% Förderung (BEG)',
+      'Unabhängig von Gaspreisen',
+      'Kühlfunktion im Sommer',
+    ],
+    stats: { value: '18', unit: 'geprüfte Anbieter', suffix: '+' },
+    color: 'blue',
+  },
+  {
+    id: 'energieberatung',
+    slug: 'energieberatung',
+    title: 'Energieberatung',
+    subtitle: 'Sanierung & Förderberatung',
+    description:
+      'Erfahrene Energieberater zeigen Ihnen, wo Ihr Gebäude Energie verliert und welche Maßnahmen sich lohnen. Professionelle Beratung für Sanierung, Förderanträge und Effizienzsteigerung.',
+    benefits: [
+      'Fördermittel bis 80% möglich',
+      'Unabhängige Beratung',
+      'Individueller Sanierungsfahrplan',
+      'BAFA-zertifizierte Berater',
+    ],
+    stats: { value: '12', unit: 'geprüfte Berater', suffix: '+' },
+    color: 'emerald',
+  },
+] as const;
+
+// ── Stats ──
+export const STATS = [
+  { value: '53', suffix: '+', label: 'Geprüfte Anbieter' },
+  { value: '1.284', suffix: '', label: 'Erfolgreiche Vergleiche' },
+  { value: '4,8', suffix: '★', label: 'Kundenbewertung' },
+  { value: '100', suffix: '%', label: 'Kostenlos & unverbindlich' },
+] as const;
+
+// ── FAQ ──
+export const FAQ_ITEMS = [
+  {
+    question: 'Wie funktioniert GrünCheck?',
+    answer:
+      'GrünCheck ist ein kostenloses Vergleichsportal: Sie wählen die gewünschte Kategorie (Solar, Wärmepumpe oder Energieberatung), geben Ihre Postleitzahl ein und erhalten innerhalb kurzer Zeit passende, geprüfte Anbieter aus Ihrer Region.',
+  },
+  {
+    question: 'Was kostet der Vergleich auf GrünCheck?',
+    answer:
+      'Unser Service ist für Verbraucher vollständig kostenlos und unverbindlich. Sie zahlen nichts für den Vergleich und sind zu nichts verpflichtet. Die Finanzierung erfolgt durch Provisionen der Anbieter, wenn ein Vertrag zustande kommt.',
+  },
+  {
+    question: 'Wie werden die Anbieter auf GrünCheck geprüft?',
+    answer:
+      'Wir prüfen jeden Anbieter sorgfältig: Gewerbeschein, Fachbetrieb-Zertifizierungen, Bewertungen, Versicherungsschutz und Referenzprojekte. Nur geprüfte Betriebe werden in unserer Datenbank gelistet.',
+  },
+  {
+    question: 'Welche Regionen werden abgedeckt?',
+    answer:
+      'Aktuell decken wir Nürnberg, Fürth, Erlangen, Schwabach sowie die umliegenden Landkreise ab. Unser Netzwerk wächst kontinuierlich — sprechen Sie uns an, wenn Ihre Region noch nicht abgedeckt ist.',
+  },
+  {
+    question: 'Wie hoch ist die staatliche Förderung für Wärmepumpen?',
+    answer:
+      'Über das Bundesförderungsprogramm für effiziente Gebäude (BEG) erhalten Sie bis zu 70% der Investitionskosten gefördert. Die genaue Höhe hängt von Ihrer Einkommenssituation, dem Gebäudetyp und der Art der Wärmepumpe ab. Unsere Anbieter beraten Sie kostenfrei.',
+  },
+  {
+    question: 'Lohnt sich eine Solaranlage in Nürnberg?',
+    answer:
+      'Ja — Nürnberg gehört zu den sonnenreichsten Städten Deutschlands mit rund 1.700 Sonnenstunden pro Jahr. Eine typische 10-kWp-Anlage amortisiert sich in 8–12 Jahren und produziert danach für 15–20 Jahre kostenlosen Strom.',
+  },
+  {
+    question: 'Was ist ein individueller Sanierungsfahrplan (iSFP)?',
+    answer:
+      'Der iSFP ist ein staatlich geförderter Beratungsbericht, der Ihnen Schritt für Schritt zeigt, wie Sie Ihr Gebäude energetisch sanieren können. BAFA fördert die Erstellung mit bis zu 80% der Beratungskosten. Unsere Energieberater erstellen den iSFP für Sie.',
+  },
+] as const;
+
+// ── How it works steps ──
+export const STEPS = [
+  {
+    number: '01',
+    title: 'Kategorie wählen',
+    description: 'Solaranlage, Wärmepumpe oder Energieberatung — wählen Sie, was Sie interessiert.',
+  },
+  {
+    number: '02',
+    title: 'PLZ eingeben',
+    description: 'Geben Sie Ihre Postleitzahl ein, damit wir Anbieter in Ihrer Nähe finden.',
+  },
+  {
+    number: '03',
+    title: 'Angebote vergleichen',
+    description: 'Erhalten Sie passende, geprüfte Anbieter und holen Sie sich kostenlose Angebote.',
+  },
 ] as const;

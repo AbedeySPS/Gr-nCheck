@@ -9,9 +9,34 @@ interface Props {
 
 const {
   title,
-  description = 'GrünCheck in Nürnberg — Vergleichsportal für Solarnlagen-, Wärmepumpen und Energieberater anbieter',
+  description = 'GrünCheck – Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in Nürnberg und Umgebung. Unabhängig, geprüft, kostenlos.',
   ogImage = '/images/og-default.jpg'
 } = Astro.props;
+
+const fullTitle = title === 'GrünCheck' ? title : `${title} | GrünCheck`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "GrünCheck",
+  "description": "Vergleichsportal für Solaranlagen-, Wärmepumpen- und Energieberater-Anbieter in Nürnberg",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Nürnberg",
+    "addressRegion": "Bayern",
+    "addressCountry": "DE"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Nürnberg"
+  },
+  "serviceType": [
+    "Solaranlagenvergleich",
+    "Wärmepumpenvergleich",
+    "Energieberatungsvergleich"
+  ],
+  "priceRange": "Kostenlos"
+};
 ---
 
 <!DOCTYPE html>
@@ -19,23 +44,33 @@ const {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title}</title>
+  <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  <meta name="robots" content="index, follow" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content={title} />
+  <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="GrünCheck" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!-- Fonts (Google Fonts Beispiel — anpassen) -->
+  <!-- Fonts: Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 </head>
-<body class="min-h-screen bg-white text-gray-900 antialiased">
+<body class="min-h-screen bg-white text-zinc-900 antialiased font-sans">
   <slot />
 </body>
 </html>

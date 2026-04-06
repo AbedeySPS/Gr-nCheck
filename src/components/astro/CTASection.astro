@@ -1,0 +1,65 @@
+---
+---
+
+<section class="py-24 px-6 bg-emerald-600 relative overflow-hidden" aria-label="Jetzt starten">
+  <!-- Background texture -->
+  <div
+    class="absolute inset-0 pointer-events-none opacity-10"
+    style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 32px 32px;"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Glow -->
+  <div
+    class="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full pointer-events-none"
+    style="background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center">
+
+      <!-- Copy -->
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
+          Jetzt kostenlos Anbieter vergleichen
+        </h2>
+        <p class="text-emerald-100 text-base leading-relaxed max-w-[50ch]">
+          Starten Sie noch heute den Vergleich — kostenlos, unverbindlich und in wenigen Minuten.
+          Über 53 geprüfte Anbieter warten auf Ihre Anfrage.
+        </p>
+
+        <!-- Trust row -->
+        <ul class="flex flex-wrap gap-5 mt-6 text-sm text-emerald-100">
+          {[
+            'Kostenlos & unverbindlich',
+            'Geprüfte Anbieter',
+            'Keine versteckten Gebühren',
+          ].map(item => (
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- CTA -->
+      <div class="flex flex-col gap-3 shrink-0">
+        <a
+          href="#anbieter-finden"
+          class="inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-8 py-4 rounded-xl text-sm font-bold hover:bg-emerald-50 active:scale-[0.98] transition-all shadow-[0_8px_24px_rgba(0,0,0,0.15)]"
+        >
+          Vergleich starten
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <p class="text-center text-xs text-emerald-200">Kein Account erforderlich</p>
+      </div>
+
+    </div>
+  </div>
+</section>
