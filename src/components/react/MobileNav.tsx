@@ -47,7 +47,7 @@ export default function MobileNav({ navItems }: Props) {
           </nav>
           <div className="mt-2 pt-2 border-t border-zinc-100 px-1">
             <a
-              href="#anbieter-finden"
+              href="/anfrage"
               onClick={() => setOpen(false)}
               className="block py-2.5 px-3.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors text-center"
             >

@@ -44,9 +44,8 @@ export default function ProviderSearch() {
   const [plz, setPlz] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleCategorySelect = (id: CategoryId) => {
-    setSelected(id);
-    setStep('plz');
+  const handleCategorySelect = (_id: CategoryId) => {
+    window.location.href = '/anfrage';
   };
 
   const handleBack = () => {
