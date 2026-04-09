@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/astro/Header.astro';
+import Footer from '../components/astro/Footer.astro';
+---
+
+<BaseLayout title="Cookie-Richtlinien — GrünCheck" description="Informationen zur Verwendung von Cookies auf der GrünCheck-Website.">
+  <Header />
+  <main class="pt-24 pb-20 px-6 max-w-3xl mx-auto">
+    <div class="prose prose-zinc max-w-none">
+
+      <h1 class="text-3xl font-bold text-zinc-900 mb-8">Cookie-Hinweis</h1>
+
+      <section class="mb-8">
+        <p class="text-zinc-600 leading-relaxed">
+          Diese Website verwendet Cookies und ähnliche Technologien, um die Funktion der Website sicherzustellen, Inhalte zu personalisieren und die Nutzung unserer Website zu analysieren.
+        </p>
+        <p class="text-zinc-600 leading-relaxed mt-3">
+          Einige Cookies sind technisch notwendig, während andere uns helfen, diese Website und Ihre Erfahrung zu verbessern.
+        </p>
+        <p class="text-zinc-600 leading-relaxed mt-3">
+          Mit Klick auf „Alle akzeptieren" stimmen Sie der Verwendung von Cookies zu. Sie können Ihre Einwilligung jederzeit widerrufen oder Ihre Einstellungen anpassen.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-lg font-semibold text-zinc-800 mb-3">Technisch notwendige Cookies</h2>
+        <p class="text-zinc-600 leading-relaxed">
+          Diese Cookies sind für die Grundfunktionen der Website erforderlich und können nicht deaktiviert werden. Sie speichern z. B. Ihre Cookie-Präferenzen.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-lg font-semibold text-zinc-800 mb-3">Analyse-Cookies</h2>
+        <p class="text-zinc-600 leading-relaxed">
+          Diese Cookies helfen uns zu verstehen, wie Besucher unsere Website nutzen. Wir verwenden Google Analytics zur Auswertung. Diese Cookies werden nur mit Ihrer ausdrücklichen Einwilligung gesetzt.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <p class="text-zinc-600 leading-relaxed">
+          Weitere Informationen finden Sie in unserer{' '}
+          <a href="/datenschutz" class="text-emerald-600 hover:text-emerald-700">Datenschutzerklärung</a>.
+        </p>
+      </section>
+
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
