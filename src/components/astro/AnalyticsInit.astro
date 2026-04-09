@@ -1,0 +1,34 @@
+---
+// Initialisiert Google Analytics 4 nach Consent-Prüfung.
+// Kein Script wird geladen solange PUBLIC_GA_MEASUREMENT_ID leer ist.
+---
+<script>
+  import { initializeAnalytics, trackPageView, trackEvent, isAnalyticsAllowed, GA_EVENTS } from '../../lib/analytics';
+
+  // Beim Seitenload: tracken wenn Consent bereits vorhanden
+  initializeAnalytics();
+  trackPageView();
+
+  // Wenn User im Cookie-Banner Consent erteilt oder widerruft:
+  window.addEventListener('gruencheck:consent-updated', () => {
+    if (isAnalyticsAllowed()) {
+      initializeAnalytics();
+      trackPageView();
+    } else {
+      // Consent widerrufen → GA4 Consent Mode auf denied setzen
+      (window as any).gtag?.('consent', 'update', {
+        analytics_storage: 'denied',
+      });
+    }
+  });
+
+  // CTA-Klick-Tracking via Event-Delegation (für statische Astro-Links)
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement).closest('a[href]') as HTMLAnchorElement | null;
+    if (!target) return;
+    const href = target.getAttribute('href') ?? '';
+    if (href.startsWith('/anfrage')) {
+      trackEvent(GA_EVENTS.CTA_CLICK, { destination: href });
+    }
+  });
+</script>

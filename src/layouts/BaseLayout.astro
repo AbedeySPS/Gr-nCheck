@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import CookieBanner from '../components/react/CookieBanner';
+import AnalyticsInit from '../components/astro/AnalyticsInit.astro';
 
 interface Props {
   title: string;
@@ -74,5 +75,6 @@ const jsonLd = {
 <body class="min-h-screen bg-white text-zinc-900 antialiased font-sans">
   <slot />
   <CookieBanner client:load />
+  <AnalyticsInit />
 </body>
 </html>

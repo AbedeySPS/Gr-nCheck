@@ -1,0 +1,99 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// GrünCheck — Google Analytics 4 Utility
+//
+// AKTIVIERUNG: PUBLIC_GA_MEASUREMENT_ID in .env eintragen (Format: G-XXXXXXXXXX)
+// Solange die ID leer ist, lädt kein Script und wird nichts gesendet.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const GA_ID: string = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '';
+const CONSENT_KEY = 'gruencheck_cookie_consent';
+
+// ── Consent prüfen ────────────────────────────────────────────────────────────
+
+/**
+ * Gibt true zurück, wenn:
+ * - Eine gültige Measurement ID konfiguriert ist, UND
+ * - Der Nutzer Analytics-Cookies explizit akzeptiert hat.
+ */
+export function isAnalyticsAllowed(): boolean {
+  if (!GA_ID) return false;
+  try {
+    const saved = localStorage.getItem(CONSENT_KEY);
+    if (!saved) return false;
+    return JSON.parse(saved)?.prefs?.analytics === true;
+  } catch {
+    return false;
+  }
+}
+
+// ── Initialisierung ───────────────────────────────────────────────────────────
+
+let initialized = false;
+
+/**
+ * Lädt das GA4-Script dynamisch ins DOM.
+ * Verhindert doppelte Initialisierung und doppelte Script-Einbindung.
+ * Ohne gültige ID oder Consent passiert nichts.
+ */
+export function initializeAnalytics(): void {
+  if (!isAnalyticsAllowed() || initialized) return;
+  initialized = true;
+
+  // dataLayer & gtag stub initialisieren
+  (window as any).dataLayer = (window as any).dataLayer ?? [];
+  function gtag(..._args: unknown[]) {
+    (window as any).dataLayer.push(arguments);
+  }
+  (window as any).gtag = gtag;
+
+  gtag('js', new Date());
+  gtag('config', GA_ID, {
+    anonymize_ip: true,        // IP-Anonymisierung (DSGVO)
+    send_page_view: false,     // Manuelles page_view-Tracking — kein Auto-Fire
+  });
+
+  // GA4-Script-Tag dynamisch einfügen
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(script);
+}
+
+// ── Tracking-Funktionen ───────────────────────────────────────────────────────
+
+/**
+ * Sendet einen page_view Event.
+ * Ohne ID oder Consent: stiller No-Op.
+ */
+export function trackPageView(path?: string): void {
+  if (!isAnalyticsAllowed()) return;
+  initializeAnalytics();
+  (window as any).gtag?.('event', 'page_view', {
+    page_path: path ?? window.location.pathname,
+  });
+}
+
+/**
+ * Sendet ein benutzerdefiniertes Event.
+ * WICHTIG: Keine personenbezogenen Daten (Name, E-Mail, Telefon, PLZ) übergeben.
+ * Ohne ID oder Consent: stiller No-Op.
+ */
+export function trackEvent(
+  name: string,
+  params?: Record<string, string | number | boolean>
+): void {
+  if (!isAnalyticsAllowed()) return;
+  initializeAnalytics();
+  (window as any).gtag?.('event', name, params ?? {});
+}
+
+// ── Vordefinierte Event-Namen ─────────────────────────────────────────────────
+// Für konsistente Benennung in allen Komponenten
+
+export const GA_EVENTS = {
+  FORM_START: 'form_start',
+  FORM_SUBMIT: 'form_submit',
+  CALCULATOR_START: 'calculator_start',
+  CALCULATOR_COMPLETE: 'calculator_complete',
+  CTA_CLICK: 'cta_click',
+} as const;

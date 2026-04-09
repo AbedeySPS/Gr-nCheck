@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { trackEvent, GA_EVENTS } from '../../lib/analytics';
 import {
   PV_STEPS,
   HEAT_PUMP_STEPS,
@@ -282,6 +283,7 @@ function PvResultsPanel({
         </button>
         <a
           href={CTA_HREFS.pv}
+          onClick={() => trackEvent(GA_EVENTS.CTA_CLICK, { destination: CTA_HREFS.pv, source: 'calculator_pv' })}
           className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition-all active:scale-[0.98]"
         >
           Jetzt Angebot erhalten
@@ -353,6 +355,7 @@ function HeatPumpResultsPanel({
         </button>
         <a
           href={CTA_HREFS.heatpump}
+          onClick={() => trackEvent(GA_EVENTS.CTA_CLICK, { destination: CTA_HREFS.heatpump, source: 'calculator_heatpump' })}
           className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition-all active:scale-[0.98]"
         >
           Jetzt Angebot erhalten
@@ -385,6 +388,7 @@ function PvCalculator({ onBack }: { onBack: () => void }) {
       if (step < TOTAL) {
         setStep((p) => p + 1);
       } else {
+        trackEvent(GA_EVENTS.CALCULATOR_COMPLETE, { calculator_type: 'pv' });
         setShowResults(true);
       }
     }, 150);
@@ -503,6 +507,7 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
       if (step < TOTAL) {
         setStep((p) => p + 1);
       } else {
+        trackEvent(GA_EVENTS.CALCULATOR_COMPLETE, { calculator_type: 'heatpump' });
         setShowResults(true);
       }
     }, 150);
@@ -659,14 +664,14 @@ export default function SavingsCalculator({ showHeader = true }: { showHeader?: 
               title="Photovoltaik"
               description="Ermitteln Sie, wie viel Stromkosten Sie mit einer PV-Anlage einsparen können."
               buttonLabel="PV berechnen"
-              onSelect={() => setView('pv')}
+              onSelect={() => { trackEvent(GA_EVENTS.CALCULATOR_START, { calculator_type: 'pv' }); setView('pv'); }}
             />
             <SelectorCard
               icon={<HeatIcon />}
               title="Wärmepumpe"
               description="Berechnen Sie Ihr Einsparpotenzial beim Umstieg auf eine Wärmepumpe."
               buttonLabel="Wärmepumpe berechnen"
-              onSelect={() => setView('heatpump')}
+              onSelect={() => { trackEvent(GA_EVENTS.CALCULATOR_START, { calculator_type: 'heatpump' }); setView('heatpump'); }}
             />
           </div>
         </div>

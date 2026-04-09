@@ -48,7 +48,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
 export default function CookieBanner() {
   const [state, setState] = useState<ConsentState>('pending');
   const [showCustom, setShowCustom] = useState(false);
-  const [analyticsEnabled, setAnalyticsEnabled] = useState(true);
+  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -66,6 +66,7 @@ export default function CookieBanner() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: newState, prefs }));
     setState(newState);
     setVisible(false);
+    window.dispatchEvent(new CustomEvent('gruencheck:consent-updated'));
   }
 
   function handleAcceptAll() {

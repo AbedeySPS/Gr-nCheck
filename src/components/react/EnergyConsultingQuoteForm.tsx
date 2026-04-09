@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { trackEvent, GA_EVENTS } from '../../lib/analytics';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -447,10 +448,12 @@ export default function EnergyConsultingQuoteForm() {
     setIsSubmitting(true);
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsSubmitting(false);
+    trackEvent(GA_EVENTS.FORM_SUBMIT, { form_type: 'energy_consulting' });
     setShowSuccess(true);
   }
 
   function handleOptionSelect(field: keyof FormData, value: string) {
+    if (currentStep === 1) trackEvent(GA_EVENTS.FORM_START, { form_type: 'energy_consulting' });
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors({});
     setTimeout(() => {
