@@ -93,7 +93,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
           ]}>
 
             <!-- Content -->
-            <div>
+            <div class="reveal">
               <!-- Label -->
               <div class:list={['inline-flex items-center gap-2.5 px-4 py-2 rounded-xl border text-sm font-semibold mb-6', accent.bg, accent.border, accent.text]}>
                 <span class:list={['w-9 h-9 rounded-lg flex items-center justify-center', accent.iconBg]} set:html={icon} />
@@ -133,7 +133,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
             </div>
 
             <!-- Visual card -->
-            <div>
+            <div class="reveal reveal-delay-1">
               <div class:list={['rounded-[2rem] border p-10 h-full min-h-[360px] flex flex-col justify-between', accent.bg, accent.border]}>
                 <!-- Top: stat -->
                 <div>
