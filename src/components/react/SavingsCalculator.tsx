@@ -402,6 +402,7 @@ function PvCalculator({ onBack }: { onBack: () => void }) {
     setData({ consumption: null, roofArea: null, buildingType: null, systemSize: null });
     setStep(1);
     setShowResults(false);
+    onBack();
   }
 
   if (showResults && data.consumption && data.roofArea && data.buildingType && data.systemSize) {
@@ -519,6 +520,7 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
     setData({ heatingType: null, consumption: null, buildingType: null, heatingDistribution: null });
     setStep(1);
     setShowResults(false);
+    onBack();
   }
 
   if (
