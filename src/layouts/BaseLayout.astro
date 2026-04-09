@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CookieBanner from '../components/react/CookieBanner';
 
 interface Props {
   title: string;
@@ -72,5 +73,6 @@ const jsonLd = {
 </head>
 <body class="min-h-screen bg-white text-zinc-900 antialiased font-sans">
   <slot />
+  <CookieBanner client:load />
 </body>
 </html>
