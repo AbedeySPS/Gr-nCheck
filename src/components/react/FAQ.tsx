@@ -77,14 +77,16 @@ function FAQItem({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boolean; o
       </button>
 
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+          isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
         }`}
         aria-hidden={!isOpen}
       >
-        <p className="text-sm text-zinc-500 leading-relaxed pb-5 max-w-[60ch]">
-          {item.answer}
-        </p>
+        <div className="overflow-hidden">
+          <p className={`text-sm text-zinc-500 leading-relaxed pb-5 max-w-[60ch] transition-opacity duration-200 ${isOpen ? 'opacity-100 delay-100' : 'opacity-0 delay-0'}`}>
+            {item.answer}
+          </p>
+        </div>
       </div>
     </div>
   );
