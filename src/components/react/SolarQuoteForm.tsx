@@ -568,7 +568,16 @@ export default function SolarQuoteForm() {
       return;
     }
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      const res = await fetch('/api/anfrage-solar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, referenceNumber: referenceNumber }),
+      });
+      if (!res.ok) throw new Error('Server error');
+    } catch (e) {
+      console.error(e);
+    }
     setIsSubmitting(false);
     trackEvent(GA_EVENTS.FORM_SUBMIT, { form_type: 'solar' });
     setScreen('success');
