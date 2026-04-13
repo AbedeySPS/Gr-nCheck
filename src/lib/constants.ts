@@ -4,7 +4,7 @@ export const SITE = {
   tagline: 'Erneuerbare Energie vergleichen & sparen',
   industry: 'Vergleichsportal für Solaranlagen, Wärmepumpen und Energieberatung',
   city: 'Nürnberg',
-  url: 'https://www.gruencheck.de',
+  url: 'https://www.xn--grncheck-75a.de',
   email: 'info@gruencheck.de',
   phone: '+49 911 123 4567',
 } as const;

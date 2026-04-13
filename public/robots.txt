@@ -4,4 +4,4 @@ Allow: /
 # API-Routen nicht indexieren
 Disallow: /api/
 
-Sitemap: https://www.gruencheck.de/sitemap-index.xml
+Sitemap: https://www.xn--grncheck-75a.de/sitemap-index.xml

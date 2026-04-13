@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://www.gruencheck.de',
+  site: 'https://www.xn--grncheck-75a.de',
   output: 'server',
   adapter: vercel(),
   integrations: [react(), sitemap()],
