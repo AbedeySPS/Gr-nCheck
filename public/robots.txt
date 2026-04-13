@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# API-Routen nicht indexieren
+Disallow: /api/
+
+Sitemap: https://www.gruencheck.de/sitemap-index.xml

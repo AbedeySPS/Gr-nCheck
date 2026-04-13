@@ -12,16 +12,20 @@ interface Props {
 const {
   title,
   description = 'GrünCheck – Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in Nürnberg und Umgebung. Unabhängig, geprüft, kostenlos.',
-  ogImage = '/images/og-default.jpg'
+  ogImage,
 } = Astro.props;
 
 const fullTitle = title === 'GrünCheck' ? title : `${title} | GrünCheck`;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "GrünCheck",
   "description": "Vergleichsportal für Solaranlagen-, Wärmepumpen- und Energieberater-Anbieter in Nürnberg",
+  "url": Astro.site?.href,
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Nürnberg",
@@ -50,13 +54,17 @@ const jsonLd = {
   <meta name="description" content={description} />
   <meta name="robots" content="index, follow" />
 
+  <!-- Canonical -->
+  <link rel="canonical" href={canonicalURL.href} />
+
   <!-- Open Graph -->
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content={ogImage} />
+  <meta property="og:url" content={canonicalURL.href} />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:site_name" content="GrünCheck" />
+  {ogImageURL && <meta property="og:image" content={ogImageURL} />}
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
