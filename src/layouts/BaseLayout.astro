@@ -7,15 +7,17 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  noSuffix?: boolean;
 }
 
 const {
   title,
   description = 'GrünCheck – Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in Nürnberg und Umgebung. Unabhängig, geprüft, kostenlos.',
   ogImage,
+  noSuffix = false,
 } = Astro.props;
 
-const fullTitle = title === 'GrünCheck' ? title : `${title} | GrünCheck`;
+const fullTitle = noSuffix || title === 'GrünCheck' ? title : `${title} | GrünCheck`;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site).href : undefined;
