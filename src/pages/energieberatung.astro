@@ -1,0 +1,347 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/astro/Header.astro';
+import Footer from '../components/astro/Footer.astro';
+import FAQ from '../components/react/FAQ';
+
+const faqItems = [
+  {
+    question: 'Was ist der Unterschied zwischen Energieausweis und Energieberatung?',
+    answer:
+      'Ein Energieausweis ist ein standardisiertes Dokument, das beim Verkauf oder der Vermietung gesetzlich vorgeschrieben ist und einen Überblick über den Energieverbrauch gibt. Eine Energieberatung ist individuell: Der Berater analysiert Ihr Gebäude vor Ort, erklärt konkrete Schwachstellen und empfiehlt priorisierte Maßnahmen.',
+  },
+  {
+    question: 'Was ist ein individueller Sanierungsfahrplan (iSFP)?',
+    answer:
+      'Der iSFP ist ein detaillierter Beratungsbericht, der zeigt, wie Ihr Gebäude durch aufeinander aufbauende Maßnahmen energetisch optimiert werden kann. Die Erstellung wird durch BAFA staatlich gefördert. Mit einem gültigen iSFP können Sie beim Abruf von BEG-Förderungen zusätzliche Boni erhalten.',
+  },
+  {
+    question: 'Muss ein Energieberater zertifiziert sein?',
+    answer:
+      'Für die Antragstellung bei BAFA und KfW sowie für die Ausstellung bestimmter Dokumente muss der Berater als Energieeffizienz-Experte (EEE) qualifiziert und in der Expertenliste des BAFA eingetragen sein. GrünCheck vermittelt ausschließlich BAFA-zugelassene Berater.',
+  },
+  {
+    question: 'Wie läuft eine Energieberatung vor Ort ab?',
+    answer:
+      'Der Berater begutachtet das Gebäude von innen und außen: Er prüft Dämmung, Heizungsanlage, Fenster, Lüftung und mögliche Wärmebrücken. Nach der Begehung wertet er die Daten aus und erstellt einen Bericht mit priorisierten Empfehlungen und — sofern beauftragt — dem individuellen Sanierungsfahrplan.',
+  },
+  {
+    question: 'Lohnt sich eine Energieberatung auch für neuere Gebäude?',
+    answer:
+      'Ja, auch neuere Gebäude können von einer Energieberatung profitieren, etwa wenn der Heizenergieverbrauch höher als erwartet ist, ein Systemwechsel (z.B. zur Wärmepumpe) geplant wird oder Fördermittel für einzelne Sanierungsmaßnahmen beantragt werden sollen.',
+  },
+  {
+    question: 'Welche Sanierungsmaßnahmen werden staatlich gefördert?',
+    answer:
+      'Über das Bundesförderungsprogramm für effiziente Gebäude (BEG) werden u.a. Dach- und Wanddämmung, Fenstererneuerung, Heizungsaustausch sowie kontrollierte Lüftungsanlagen gefördert. Die genauen Programme, Voraussetzungen und aktuellen Konditionen erläutert Ihnen Ihr Energieberater.',
+  },
+];
+
+const leistungen = [
+  {
+    title: 'Gebäudeanalyse',
+    text: 'Systematische Prüfung von Gebäudehülle, Heizungsanlage, Warmwasserbereitung, Lüftung und möglichen Wärmebrücken.',
+  },
+  {
+    title: 'Individueller Sanierungsfahrplan (iSFP)',
+    text: 'Staatlich geförderter Stufenplan, der zeigt, in welcher Reihenfolge Sanierungsmaßnahmen den größten Effekt erzielen.',
+  },
+  {
+    title: 'Förderberatung',
+    text: 'Identifikation passender Förderprogramme von BAFA, KfW und kommunalen Stellen — mit Unterstützung bei der Antragstellung.',
+  },
+  {
+    title: 'Energieausweis',
+    text: 'Erstellung bedarfs- oder verbrauchsbasierter Energieausweise für Verkauf, Vermietung oder zur Dokumentation.',
+  },
+];
+---
+
+<BaseLayout
+  title="Energieberatung Nürnberg – Berater finden"
+  description="Unabhängige BAFA-zugelassene Energieberater in Nürnberg finden. GrünCheck vermittelt qualifizierte Berater für Sanierung, individuellen Sanierungsfahrplan und Förderberatung."
+>
+  <Header />
+
+  <main>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 px-6 bg-zinc-50 overflow-hidden">
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background-image: radial-gradient(circle, #d4d4d8 1px, transparent 1px); background-size: 40px 40px; opacity: 0.3;"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full pointer-events-none"
+        style="background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          Nürnberg & Umgebung — BAFA-zugelassene Berater
+        </div>
+
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6">
+          Energieberatung in Nürnberg —<br class="hidden sm:block" />
+          <span class="text-emerald-600">BAFA-zugelassene Berater</span><br class="hidden sm:block" />
+          kostenlos finden
+        </h1>
+
+        <p class="text-lg text-zinc-500 leading-relaxed max-w-[52ch] mb-10">
+          GrünCheck vermittelt qualifizierte, BAFA-zugelassene Energieberater in Nürnberg
+          und Umgebung — für Gebäudeanalyse, Sanierungsfahrplan und Förderberatung.
+        </p>
+
+        <a
+          href="/anfrage-energieberatung"
+          class="inline-flex items-center justify-center gap-2 bg-emerald-600 text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 active:scale-[0.98] transition-all"
+        >
+          Berater anfragen
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-20 px-6 bg-white">
+      <div class="max-w-4xl mx-auto reveal">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+          Was bringt eine professionelle Energieberatung?
+        </h2>
+        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+          <p>
+            Eine qualifizierte Energieberatung analysiert den energetischen Zustand Ihres
+            Gebäudes und zeigt konkrete Schwachstellen auf: Wo geht Wärme verloren? Welche
+            Maßnahmen haben den größten Effekt? Welche Investitionen lohnen sich zuerst?
+          </p>
+          <p>
+            Das Ergebnis ist kein allgemeiner Ratgeber, sondern ein individueller Plan für
+            Ihr Gebäude — auf Wunsch in Form des staatlich geförderten individuellen
+            Sanierungsfahrplans (iSFP). Dieser zeigt Schritt für Schritt, wie Sie Ihr
+            Gebäude durch aufeinander abgestimmte Maßnahmen energetisch verbessern können.
+          </p>
+          <p>
+            Darüber hinaus ist eine Energieberatung durch einen BAFA-zugelassenen Experten
+            häufig Voraussetzung für staatliche Fördermittel — etwa beim Heizungsaustausch
+            oder der Gebäudesanierung. GrünCheck vermittelt qualifizierte Berater aus
+            Nürnberg und Umgebung, die beide Seiten kennen: die Technik und die Förderung.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leistungen -->
+    <section class="py-20 px-6 bg-zinc-50">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Leistungen</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
+            Was umfasst eine Energieberatung?
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {leistungen.map((item, i) => (
+            <div class:list={['bg-white border border-emerald-100 rounded-xl p-6 reveal', i % 2 === 1 && 'reveal-delay-1']}>
+              <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </div>
+              <h3 class="text-sm font-bold text-zinc-900 mb-2">{item.title}</h3>
+              <p class="text-sm text-zinc-500 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Für wen -->
+    <section class="py-20 px-6 bg-white">
+      <div class="max-w-4xl mx-auto reveal">
+        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Zielgruppe</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+          Für wen lohnt sich eine Energieberatung besonders?
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-zinc-500 leading-relaxed">
+          {[
+            'Eigentümer älterer Gebäude, die eine Sanierung planen',
+            'Käufer von Bestandsimmobilien vor der ersten Renovierung',
+            'Eigentümer, die den Heizkessel austauschen möchten',
+            'Haushalte mit auffällig hohem Heizkostenverbrauch',
+            'Eigentümer, die Fördermittel für Sanierungsmaßnahmen beantragen möchten',
+            'Vermieter, die die Energieeffizienzklasse ihres Gebäudes verbessern wollen',
+          ].map((text, i) => (
+            <div class:list={['flex items-start gap-3 p-4 bg-zinc-50 rounded-xl reveal', i % 2 === 1 && 'reveal-delay-1']}>
+              <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+              <span>{text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Kosten -->
+    <section class="py-20 px-6 bg-zinc-50">
+      <div class="max-w-4xl mx-auto reveal">
+        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Kosten</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+          Was kostet eine Energieberatung in Nürnberg?
+        </h2>
+        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+          <p>
+            Die Kosten einer Energieberatung richten sich nach Gebäudegröße, Umfang der
+            Beratung und dem beauftragten Berater. Für eine vollständige Vor-Ort-Beratung
+            mit Gebäudeanalyse und individuellem Sanierungsfahrplan (iSFP) entstehen
+            Honorarkosten, die jedoch durch staatliche Förderprogramme erheblich reduziert
+            werden können.
+          </p>
+          <p>
+            Die konkrete Kostenauskunft erhalten Sie direkt von den Beratern auf GrünCheck.
+            Über GrünCheck anfragen ist kostenlos und unverbindlich.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablauf -->
+    <section class="py-20 px-6 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Ablauf</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
+            Vom Erstkontakt zum Beratungsbericht
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+          {[
+            {
+              step: '01',
+              title: 'Anfrage stellen',
+              text: 'Gebäudetyp, Postleitzahl und Beratungsziel angeben.',
+            },
+            {
+              step: '02',
+              title: 'Berater auswählen',
+              text: 'GrünCheck schlägt BAFA-zugelassene Berater aus Nürnberg vor.',
+            },
+            {
+              step: '03',
+              title: 'Vor-Ort-Termin',
+              text: 'Gebäudebegehung und Datenaufnahme durch den Berater.',
+            },
+            {
+              step: '04',
+              title: 'Bericht & Förderung',
+              text: 'Sie erhalten den Beratungsbericht und Unterstützung bei Förderanträgen.',
+            },
+          ].map((item, i) => (
+            <div class:list={[
+              'bg-zinc-50 border border-zinc-100 rounded-xl p-5 reveal',
+              i === 1 && 'reveal-delay-1',
+              i === 2 && 'reveal-delay-2',
+              i === 3 && 'reveal-delay-3',
+            ]}>
+              <div class="text-2xl font-bold text-zinc-200 tracking-tighter font-mono mb-3">{item.step}</div>
+              <h3 class="text-sm font-semibold text-zinc-900 mb-1.5">{item.title}</h3>
+              <p class="text-xs text-zinc-500 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Förderung -->
+    <section class="py-20 px-6 bg-zinc-50">
+      <div class="max-w-4xl mx-auto reveal">
+        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Förderung</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+          Welche Förderung gibt es für Energieberatung?
+        </h2>
+        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+          <p>
+            Energieberatungen können über das BAFA-Programm „Bundesförderung für
+            Energieberatung für Wohngebäude" (BEW) bezuschusst werden — insbesondere
+            dann, wenn der individuelle Sanierungsfahrplan (iSFP) Bestandteil der
+            Beratung ist.
+          </p>
+          <p>
+            Voraussetzung ist, dass der Berater in der BAFA-Expertenliste eingetragen ist.
+            Die genauen Förderhöhen und Antragsbedingungen variieren je nach Programmstand —
+            Ihr Berater informiert Sie dazu im Erstgespräch.
+          </p>
+          <p>
+            In einigen Fällen bieten auch Kommunen wie die Stadt Nürnberg ergänzende
+            lokale Förderprogramme an. Fragen Sie Ihren Berater gezielt danach.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-6 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-[40fr_60fr] gap-12 items-start">
+          <div class="lg:sticky lg:top-28 reveal">
+            <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">FAQ</p>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-4">
+              Häufige Fragen zur Energieberatung
+            </h2>
+            <p class="text-zinc-500 text-sm leading-relaxed">
+              Weitere Fragen? Schreiben Sie uns direkt.
+            </p>
+            <a
+              href="mailto:info@gruencheck.de"
+              class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
+            >
+              Frage stellen
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <FAQ items={faqItems} client:visible />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 px-6 bg-emerald-600 relative overflow-hidden" aria-label="Jetzt anfragen">
+      <div
+        class="absolute inset-0 pointer-events-none opacity-10"
+        style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 32px 32px;"
+        aria-hidden="true"
+      ></div>
+      <div class="relative max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight mb-4">
+          Jetzt BAFA-zugelassenen Energieberater in Nürnberg finden
+        </h2>
+        <p class="text-emerald-100 text-base mb-8 max-w-[48ch] mx-auto leading-relaxed">
+          Stellen Sie Ihre Anfrage — kostenlos und unverbindlich.
+          Qualifizierte Berater aus Nürnberg melden sich bei Ihnen.
+        </p>
+        <a
+          href="/anfrage-energieberatung"
+          class="inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-8 py-4 rounded-xl text-sm font-bold hover:bg-emerald-50 active:scale-[0.98] transition-all shadow-lg"
+        >
+          Berater anfragen
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <p class="text-emerald-200 text-xs mt-5">Kein Account erforderlich</p>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</BaseLayout>

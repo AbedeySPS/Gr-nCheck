@@ -5,7 +5,7 @@ interface FAQItem {
   answer: string;
 }
 
-const items: FAQItem[] = [
+const DEFAULT_ITEMS: FAQItem[] = [
   {
     question: 'Wie funktioniert GrünCheck?',
     answer:
@@ -92,7 +92,11 @@ function FAQItem({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boolean; o
   );
 }
 
-export default function FAQ() {
+interface FAQProps {
+  items?: FAQItem[];
+}
+
+export default function FAQ({ items = DEFAULT_ITEMS }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {

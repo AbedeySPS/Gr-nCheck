@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/astro/Header.astro';
+import Footer from '../components/astro/Footer.astro';
+import FAQ from '../components/react/FAQ';
+
+const faqItems = [
+  {
+    question: 'Welche Wärmepumpe eignet sich für Altbauten?',
+    answer:
+      'Ältere Gebäude mit höherer Heizlast benötigen eine stärker dimensionierte Wärmepumpe, oft verbunden mit einer Anpassung der Heizkörper oder der Dämmung. Luft-Wasser-Wärmepumpen sind häufig die wirtschaftlichste Lösung, wenn die Gebäudehülle ausreichend gedämmt ist. Ein Fachbetrieb beurteilt die Machbarkeit für Ihren Altbau im Rahmen einer kostenlosen Erstberatung.',
+  },
+  {
+    question: 'Wie laut ist eine Außeneinheit?',
+    answer:
+      'Moderne Luft-Wasser-Wärmepumpen erzeugen im Betrieb Schallpegel zwischen 40 und 60 dB(A) — vergleichbar mit einem Gespräch in normaler Lautstärke. Abstände zu Grundstücksgrenzen und zur Gebäudefassade sind bei der Planung zu beachten. Ihr Fachbetrieb plant die Aufstellung entsprechend der geltenden Abstandsregelungen.',
+  },
+  {
+    question: 'Kann eine Wärmepumpe auch kühlen?',
+    answer:
+      'Viele Wärmepumpen können im Sommer reversibel betrieben werden und Innenräume kühlen — dies wird als „passive" oder „aktive Kühlung" bezeichnet, je nach Systemaufbau. Ob Ihr Modell und Heizsystem diese Funktion unterstützen, klärt Ihr Fachbetrieb.',
+  },
+  {
+    question: 'Brauche ich zwingend eine Fußbodenheizung?',
+    answer:
+      'Eine Fußbodenheizung ist ideal, weil sie mit niedrigen Vorlauftemperaturen arbeitet — genau dort ist eine Wärmepumpe am effizientesten. Mit angepassten, größeren Heizkörpern ist ein wirtschaftlicher Betrieb aber auch im Bestand ohne Fußbodenheizung möglich.',
+  },
+  {
+    question: 'Wie wird eine Wärmepumpe richtig ausgelegt?',
+    answer:
+      'Die Auslegung richtet sich nach der Heizlast des Gebäudes, also dem Wärmebedarf bei sehr niedrigen Außentemperaturen. Eine zu kleine Anlage schafft die Beheizung nicht, eine zu große arbeitet ineffizient. Qualifizierte Fachbetriebe führen eine Heizlastberechnung nach DIN EN 12831 durch.',
+  },
+  {
+    question: 'Was kostet der Betrieb einer Wärmepumpe?',
+    answer:
+      'Die laufenden Stromkosten hängen von der Jahresarbeitszahl (JAZ) der Anlage, dem Wärmebedarf des Gebäudes und dem Strompreis ab. In Kombination mit einer Photovoltaikanlage kann selbst erzeugter Strom den Betrieb deutlich günstiger machen.',
+  },
+];
+
+const types = [
+  {
+    title: 'Luft-Wasser-Wärmepumpe',
+    text: 'Entzieht der Außenluft Wärmeenergie. Keine Bohrung nötig, einfache Installation. Geeignet als Einstieg und für die meisten Wohngebäude.',
+    badge: 'Am häufigsten verbaut',
+  },
+  {
+    title: 'Sole-Wasser-Wärmepumpe',
+    text: 'Nutzt die konstante Temperatur des Erdreichs über Erdsonden oder Flächenkollektoren. Hohe Effizienz, aber Erdbohrung oder ausreichend Grundstücksfläche erforderlich.',
+    badge: 'Höchste Effizienz',
+  },
+  {
+    title: 'Luft-Luft-Wärmepumpe',
+    text: 'Heizt und kühlt Innenräume über Luft, kein Warmwassersystem. Eher für gut gedämmte Neubauten oder als Ergänzung geeignet.',
+    badge: 'Heizen & Kühlen',
+  },
+];
+---
+
+<BaseLayout
+  title="Wärmepumpe Nürnberg – Anbieter vergleichen"
+  description="Geprüfte Wärmepumpen-Fachbetriebe in Nürnberg vergleichen. GrünCheck findet den passenden Anbieter für Luft-Wasser-, Sole-Wasser- oder Luft-Luft-Wärmepumpe — kostenlos anfragen."
+>
+  <Header />
+
+  <main>
+
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 px-6 bg-zinc-50 overflow-hidden">
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background-image: radial-gradient(circle, #d4d4d8 1px, transparent 1px); background-size: 40px 40px; opacity: 0.3;"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full pointer-events-none"
+        style="background: radial-gradient(circle, rgba(14,165,233,0.1) 0%, transparent 70%);"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-sky-50 border border-sky-200 text-sky-700 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-500" aria-hidden="true"></span>
+          Nürnberg & Umgebung — kostenlos & unverbindlich
+        </div>
+
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6">
+          Wärmepumpe in Nürnberg<br class="hidden sm:block" />
+          <span class="text-sky-500">installieren lassen —</span><br class="hidden sm:block" />
+          den richtigen Fachbetrieb finden
+        </h1>
+
+        <p class="text-lg text-zinc-500 leading-relaxed max-w-[52ch] mb-10">
+          GrünCheck vergleicht geprüfte Wärmepumpen-Fachbetriebe in Nürnberg und Umgebung.
+          Erhalten Sie mehrere Angebote und vergleichen Sie kostenlos — unverbindlich.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="/anfrage-waermepumpe"
+            class="inline-flex items-center justify-center gap-2 bg-emerald-600 text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-emerald-700 active:scale-[0.98] transition-all"
+          >
+            Kostenlos anfragen
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a
+            href="/rechner"
+            class="inline-flex items-center justify-center gap-2 bg-white border border-zinc-200 text-zinc-700 px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-zinc-50 active:scale-[0.98] transition-all"
+          >
+            Einsparrechner
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="py-20 px-6 bg-white">
+      <div class="max-w-4xl mx-auto reveal">
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+          Wärmepumpe oder herkömmliche Heizung — was passt?
+        </h2>
+        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+          <p>
+            Eine Wärmepumpe entzieht der Außenluft, dem Erdreich oder dem Grundwasser Wärmeenergie
+            und wandelt sie in Heizwärme und Warmwasser um. Das macht sie unabhängig von fossilen
+            Brennstoffen wie Gas oder Öl — und damit zukunftssicher im Sinne des
+            Gebäudeenergiegesetzes (GEG).
+          </p>
+          <p>
+            Ob eine Wärmepumpe für Ihr Gebäude die richtige Entscheidung ist, hängt von mehreren
+            Faktoren ab: dem Zustand der Gebäudehülle, dem vorhandenen Heizsystem, der
+            Grundstücksgröße und den Möglichkeiten zur Außenaufstellung oder Erdbohrung.
+            Nicht jede Wärmepumpe ist für jeden Gebäudetyp gleichermaßen geeignet.
+          </p>
+          <p>
+            GrünCheck vermittelt Ihnen in Nürnberg und Umgebung geprüfte Wärmepumpen-Fachbetriebe,
+            die Ihre Situation vor Ort bewerten und ein konkretes, vergleichbares Angebot erstellen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typen -->
+    <section class="py-20 px-6 bg-zinc-50">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Wärmepumpentypen</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
+            Welche Wärmepumpe eignet sich für Sie?
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {types.map((type, i) => (
+            <div class:list={['bg-white border border-sky-100 rounded-xl p-6 reveal', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2']}>
+              <div class="inline-flex text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-full mb-4">
+                {type.badge}
+              </div>
+              <h3 class="text-sm font-bold text-zinc-900 mb-2">{type.title}</h3>
+              <p class="text-sm text-zinc-500 leading-relaxed">{type.text}</p>
+            </div>
+          ))}
+        </div>
+        <p class="text-sm text-zinc-400 mt-6 reveal">
+          Welcher Typ für Ihr Gebäude am besten geeignet ist, klärt ein qualifizierter Fachbetrieb
+          nach einer Vor-Ort-Beurteilung.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kosten -->
+    <section class="py-20 px-6 bg-white">
+      <div class="max-w-4xl mx-auto reveal">
+        <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Wirtschaftlichkeit</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+          Was kostet eine Wärmepumpe?
+        </h2>
+        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+          <p>
+            Die Investitionskosten variieren je nach Wärmepumpentyp, Gebäudegröße und notwendigen
+            Anpassungen am vorhandenen Heizsystem. Eine Luft-Wasser-Wärmepumpe ist in der Regel
+            günstiger zu installieren als eine Erdwärmepumpe, die eine Bohrung erfordert.
+          </p>
+          <p>
+            Eine Wärmepumpe arbeitet am effizientesten in Gebäuden mit niedrigem Wärmebedarf und
+            Flächenheizung. Ältere Gebäude mit hohen Vorlauftemperaturen benötigen möglicherweise
+            vorbereitende Maßnahmen wie eine verbesserte Dämmung oder den Austausch von Heizkörpern.
+          </p>
+          <p>
+            Für eine belastbare Kostenaussage empfiehlt sich der Vergleich mehrerer Fachbetriebe.
+            GrünCheck verbindet Sie dafür mit geprüften Wärmepumpen-Installateuren aus der Region.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablauf -->
+    <section class="py-20 px-6 bg-zinc-50">
+      <div class="max-w-4xl mx-auto">
+        <div class="mb-12 reveal">
+          <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Ablauf</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
+            So läuft Ihre Wärmepumpen-Anfrage ab
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              step: '01',
+              title: 'Anfrage stellen',
+              text: 'Kurzformular: Gebäudetyp, Postleitzahl und aktuelles Heizsystem angeben.',
+            },
+            {
+              step: '02',
+              title: 'Angebote erhalten',
+              text: 'Geprüfte Fachbetriebe aus Nürnberg melden sich und erarbeiten individuelle Angebote inklusive Heizlastberechnung.',
+            },
+            {
+              step: '03',
+              title: 'Vergleichen & entscheiden',
+              text: 'Angebote direkt vergleichen, offene Fragen klären und unverbindlich entscheiden.',
+            },
+          ].map((item, i) => (
+            <div class:list={['bg-white border border-zinc-100 rounded-xl p-6 reveal', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2']}>
+              <div class="text-3xl font-bold text-zinc-200 tracking-tighter font-mono mb-4">{item.step}</div>
+              <h3 class="text-sm font-semibold text-zinc-900 mb-2">{item.title}</h3>
+              <p class="text-sm text-zinc-500 leading-relaxed">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Förderung -->
+    <section class="py-20 px-6 bg-white">
+      <div class="max-w-4xl mx-auto reveal">
+        <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Förderung</p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+          Gibt es Förderung für Wärmepumpen?
+        </h2>
+        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+          <p>
+            Für den Einbau einer Wärmepumpe stehen staatliche Fördermittel zur Verfügung.
+            Das Bundesförderungsprogramm für effiziente Gebäude (BEG) des BAFA unterstützt
+            die Anschaffung von Wärmepumpen als klimafreundliche Heizungssysteme.
+          </p>
+          <p>
+            Die genauen Förderkonditionen sind einkommens- und situationsabhängig und werden
+            regelmäßig angepasst. Eine verlässliche Auskunft über aktuell gültige Programme
+            erhalten Sie bei der Antragstellung durch Ihren Fachbetrieb — GrünCheck-Anbieter
+            unterstützen bei der Förderbeantragung.
+          </p>
+          <p>
+            Darüber hinaus können je nach Situation KfW-Förderkredite in Anspruch genommen
+            werden. Sprechen Sie Ihren Anbieter direkt darauf an.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-6 bg-zinc-50">
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-[40fr_60fr] gap-12 items-start">
+          <div class="lg:sticky lg:top-28 reveal">
+            <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">FAQ</p>
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-4">
+              Häufige Fragen zur Wärmepumpe
+            </h2>
+            <p class="text-zinc-500 text-sm leading-relaxed">
+              Weitere Fragen? Schreiben Sie uns direkt.
+            </p>
+            <a
+              href="mailto:info@gruencheck.de"
+              class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-sky-600 hover:text-sky-700 transition-colors"
+            >
+              Frage stellen
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <FAQ items={faqItems} client:visible />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 px-6 bg-emerald-600 relative overflow-hidden" aria-label="Jetzt anfragen">
+      <div
+        class="absolute inset-0 pointer-events-none opacity-10"
+        style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 32px 32px;"
+        aria-hidden="true"
+      ></div>
+      <div class="relative max-w-4xl mx-auto text-center">
+        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight mb-4">
+          Jetzt geprüfte Wärmepumpen-Fachbetriebe in Nürnberg finden
+        </h2>
+        <p class="text-emerald-100 text-base mb-8 max-w-[48ch] mx-auto leading-relaxed">
+          Stellen Sie Ihre Anfrage — kostenlos, unverbindlich und ohne Registrierung.
+          Fachbetriebe aus Nürnberg erstellen Ihnen individuelle Angebote.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
+          <a
+            href="/anfrage-waermepumpe"
+            class="inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-8 py-4 rounded-xl text-sm font-bold hover:bg-emerald-50 active:scale-[0.98] transition-all shadow-lg"
+          >
+            Kostenlos anfragen
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a
+            href="/rechner"
+            class="inline-flex items-center justify-center gap-2 bg-emerald-700 text-white px-8 py-4 rounded-xl text-sm font-semibold hover:bg-emerald-800 active:scale-[0.98] transition-all"
+          >
+            Einsparrechner
+          </a>
+        </div>
+        <p class="text-emerald-200 text-xs mt-5">Kein Account erforderlich</p>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</BaseLayout>

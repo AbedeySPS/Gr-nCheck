@@ -11,10 +11,10 @@ export const SITE = {
 
 // ── Navigation ──
 export const NAV_ITEMS = [
-  { label: 'Solaranlagen', href: '#solaranlagen' },
-  { label: 'Wärmepumpen', href: '#waermepumpen' },
-  { label: 'Energieberatung', href: '#energieberatung' },
-  { label: 'So funktioniert\'s', href: '#wie-es-funktioniert' },
+  { label: 'Photovoltaik', href: '/photovoltaik' },
+  { label: 'Wärmepumpen', href: '/waermepumpe' },
+  { label: 'Energieberatung', href: '/energieberatung' },
+  { label: 'So funktioniert\'s', href: '/#wie-es-funktioniert' },
 ] as const;
 
 // ── Services ──

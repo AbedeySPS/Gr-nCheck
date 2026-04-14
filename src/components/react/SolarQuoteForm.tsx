@@ -526,8 +526,12 @@ function SuccessScreen({ referenceNumber }: { referenceNumber: string }) {
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-export default function SolarQuoteForm() {
-  const [screen, setScreen] = useState<Screen>('category');
+interface SolarQuoteFormProps {
+  initialScreen?: 'category' | 'form';
+}
+
+export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuoteFormProps) {
+  const [screen, setScreen] = useState<Screen>(initialScreen);
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
@@ -545,7 +549,11 @@ export default function SolarQuoteForm() {
   function handleBack() {
     setErrors({});
     if (currentStep === 1) {
-      setScreen('category');
+      if (initialScreen === 'form') {
+        window.location.href = '/anfrage';
+      } else {
+        setScreen('category');
+      }
     } else {
       setCurrentStep((prev) => prev - 1);
     }
