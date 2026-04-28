@@ -623,7 +623,7 @@ function SelectorCard({
       </div>
       <button
         type="button"
-        className="mt-auto w-full bg-emerald-600 text-white py-3 px-5 rounded-xl text-sm font-bold hover:bg-emerald-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+        className="mt-auto w-full bg-emerald-700 text-white py-3 px-5 rounded-xl text-sm font-bold hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
         onClick={(e) => { e.stopPropagation(); onSelect(); }}
       >
         {buttonLabel}
