@@ -7,20 +7,22 @@
 
 /** Photovoltaik Rechenparameter */
 export const PV_PARAMS = {
-  /** Strompreis in €/kWh (Haushaltsdurchschnitt Deutschland 2024) */
-  electricityPrice: 0.30,
+  /** Strompreis in €/kWh */
+  electricityPrice: 0.34,
   /** PV-Ertrag in kWh pro kWp pro Jahr (Region Nürnberg) */
   pvYieldPerKwp: 950,
   /** Eigenverbrauchsquote (ohne Batteriespeicher) */
   selfConsumptionRate: 0.30,
-  /** Einspeisevergütung in €/kWh (EEG 2024, Anlagen < 10 kWp) */
-  feedInTariff: 0.082,
+  /** Eigenverbrauchsquote (mit Batteriespeicher) */
+  selfConsumptionRateWithStorage: 0.60,
+  /** Einspeisevergütung in €/kWh */
+  feedInTariff: 0.0778,
 } as const;
 
 /** Wärmepumpe Rechenparameter */
 export const HEAT_PUMP_PARAMS = {
   /** Heizölpreis in €/Liter */
-  oilPrice: 0.95,
+  oilPrice: 1.30,
   /** Heizwert Heizöl in kWh/Liter */
   oilCalorificValue: 10,
   /** Wirkungsgrad Ölkessel */
@@ -30,12 +32,12 @@ export const HEAT_PUMP_PARAMS = {
   /** Wirkungsgrad Gasheizung */
   boilerEfficiencyGas: 0.90,
   /** Strompreis für Wärmepumpe in €/kWh */
-  electricityPrice: 0.30,
-  /** COP (Jahresarbeitszahl) je nach Wärmeübertragung */
-  copByDistribution: {
-    heizkoerper: 2.8,          // Heizkörper: niedrigere Vorlauftemperatur nötig
-    fussbodenheizung: 3.8,     // Fußbodenheizung: optimal für WP
-    beides: 3.3,               // Kombination: Mittelwert
+  electricityPrice: 0.26,
+  /** JAZ (Jahresarbeitszahl) je nach Wärmeübertragung */
+  jazByDistribution: {
+    heizkoerper: 3.0,
+    fussbodenheizung: 3.8,
+    beides: 3.4,
   },
 } as const;
 
@@ -139,7 +141,7 @@ export const HEAT_PUMP_STEPS: StepDefinition[] = [
   {
     id: 3,
     question: 'Welchen Gebäudetyp bewohnen Sie?',
-    subTitle: 'Der Gebäudetyp beeinflusst Ihren Wärmebedarf.',
+    subTitle: 'Diese Angabe hilft später bei der Einordnung Ihrer Anfrage.',
     field: 'buildingType',
     columns: 2,
     options: [
@@ -201,9 +203,9 @@ export interface PvResults {
   annualGeneration: number;   // kWh/Jahr
   selfConsumption: number;    // kWh/Jahr
   feedIn: number;             // kWh/Jahr
-  annualSavings: number;      // €/Jahr
-  savings10: number;          // €
-  savings20: number;          // €
+  annualBenefit: number;      // €/Jahr
+  benefit10: number;          // €
+  benefit20: number;          // €
 }
 
 export function calculatePv(inputs: PvInputs): PvResults {
@@ -217,16 +219,16 @@ export function calculatePv(inputs: PvInputs): PvResults {
   const costWithoutPv = inputs.consumption * p.electricityPrice;
   const savedCost = selfConsumption * p.electricityPrice;
   const feedInRevenue = feedIn * p.feedInTariff;
-  const annualSavings = savedCost + feedInRevenue;
+  const annualBenefit = savedCost + feedInRevenue;
 
   return {
     costWithoutPv: Math.round(costWithoutPv),
     annualGeneration: Math.round(annualGeneration),
     selfConsumption: Math.round(selfConsumption),
     feedIn: Math.round(feedIn),
-    annualSavings: Math.round(annualSavings),
-    savings10: Math.round(annualSavings * 10),
-    savings20: Math.round(annualSavings * 20),
+    annualBenefit: Math.round(annualBenefit),
+    benefit10: Math.round(annualBenefit * 10),
+    benefit20: Math.round(annualBenefit * 20),
   };
 }
 
@@ -243,11 +245,13 @@ export interface HeatPumpResults {
   annualSavings: number;     // €/Jahr
   savings10: number;         // €
   savings20: number;         // €
+  heatDemand: number;        // kWh/Jahr
+  heatPumpElectricity: number; // kWh/Jahr
 }
 
 export function calculateHeatPump(inputs: HeatPumpInputs): HeatPumpResults {
   const p = HEAT_PUMP_PARAMS;
-  const cop = p.copByDistribution[inputs.heatingDistribution];
+  const jaz = p.jazByDistribution[inputs.heatingDistribution];
 
   let currentCost: number;
   let heatEnergy: number; // kWh Wärmebedarf
@@ -260,8 +264,8 @@ export function calculateHeatPump(inputs: HeatPumpInputs): HeatPumpResults {
     heatEnergy = inputs.consumption * p.boilerEfficiencyGas;
   }
 
-  const hpElectricity = heatEnergy / cop;
-  const newCost = hpElectricity * p.electricityPrice;
+  const heatPumpElectricity = heatEnergy / jaz;
+  const newCost = heatPumpElectricity * p.electricityPrice;
   const annualSavings = currentCost - newCost;
 
   return {
@@ -270,6 +274,8 @@ export function calculateHeatPump(inputs: HeatPumpInputs): HeatPumpResults {
     annualSavings: Math.round(annualSavings),
     savings10: Math.round(annualSavings * 10),
     savings20: Math.round(annualSavings * 20),
+    heatDemand: Math.round(heatEnergy),
+    heatPumpElectricity: Math.round(heatPumpElectricity),
   };
 }
 

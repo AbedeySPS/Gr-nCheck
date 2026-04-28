@@ -214,6 +214,21 @@ function ResultHighlight({
   );
 }
 
+function CalculatorDisclaimer() {
+  return (
+    <p className="mt-5 text-xs leading-relaxed text-zinc-400">
+      Unverbindlicher Richtwert zur Orientierung. Die Berechnung basiert auf pauschalen Annahmen zu Energiepreisen, Wirkungsgraden und Jahresarbeitszahlen. Tatsächliche Werte können je nach Gebäudezustand, Vorlauftemperatur, Dämmstandard, Nutzerverhalten, Tarif und Anlagenplanung abweichen.
+    </p>
+  );
+}
+
+function getSavingsDisplay(value: number, positiveLabel: string, negativeLabel: string) {
+  return {
+    label: value >= 0 ? positiveLabel : negativeLabel,
+    value: formatEuro(Math.abs(value)),
+  };
+}
+
 // ── PV Results Panel ──────────────────────────────────────────────────────────
 
 function PvResultsPanel({
@@ -258,17 +273,17 @@ function PvResultsPanel({
 
       <div className="grid grid-cols-3 gap-3 mb-8">
         <ResultHighlight
-          label="Ersparnis / Jahr"
-          value={formatEuro(results.annualSavings)}
+          label="Vorteil / Jahr"
+          value={formatEuro(results.annualBenefit)}
           accent
         />
         <ResultHighlight
           label="Über 10 Jahre"
-          value={formatEuro(results.savings10)}
+          value={formatEuro(results.benefit10)}
         />
         <ResultHighlight
           label="Über 20 Jahre"
-          value={formatEuro(results.savings20)}
+          value={formatEuro(results.benefit20)}
         />
       </div>
 
@@ -290,6 +305,8 @@ function PvResultsPanel({
           <ArrowRightIcon />
         </a>
       </div>
+
+      <CalculatorDisclaimer />
     </div>
   );
 }
@@ -305,6 +322,22 @@ function HeatPumpResultsPanel({
   subtitle: string;
   onReset: () => void;
 }) {
+  const annualDisplay = getSavingsDisplay(
+    results.annualSavings,
+    'Ersparnis pro Jahr',
+    'Mögliche Mehrkosten pro Jahr'
+  );
+  const tenYearDisplay = getSavingsDisplay(
+    results.savings10,
+    'Ersparnis über 10 Jahre',
+    'Mögliche Mehrkosten über 10 Jahre'
+  );
+  const twentyYearDisplay = getSavingsDisplay(
+    results.savings20,
+    'Ersparnis über 20 Jahre',
+    'Mögliche Mehrkosten über 20 Jahre'
+  );
+
   return (
     <div className="animate-fade-in-up">
       <div className="text-center mb-8">
@@ -326,21 +359,29 @@ function HeatPumpResultsPanel({
           label="Neue Heizkosten / Jahr"
           value={formatEuro(results.newCost)}
         />
+        <ResultMetric
+          label="Wärmebedarf / Jahr"
+          value={formatNumber(results.heatDemand, 'kWh')}
+        />
+        <ResultMetric
+          label="Wärmepumpenstrom / Jahr"
+          value={formatNumber(results.heatPumpElectricity, 'kWh')}
+        />
       </div>
 
       <div className="grid grid-cols-3 gap-3 mb-8">
         <ResultHighlight
-          label="Ersparnis / Jahr"
-          value={formatEuro(results.annualSavings)}
+          label={annualDisplay.label}
+          value={annualDisplay.value}
           accent
         />
         <ResultHighlight
-          label="Über 10 Jahre"
-          value={formatEuro(results.savings10)}
+          label={tenYearDisplay.label}
+          value={tenYearDisplay.value}
         />
         <ResultHighlight
-          label="Über 20 Jahre"
-          value={formatEuro(results.savings20)}
+          label={twentyYearDisplay.label}
+          value={twentyYearDisplay.value}
         />
       </div>
 
@@ -362,6 +403,8 @@ function HeatPumpResultsPanel({
           <ArrowRightIcon />
         </a>
       </div>
+
+      <CalculatorDisclaimer />
     </div>
   );
 }
