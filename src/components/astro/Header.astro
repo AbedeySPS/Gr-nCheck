@@ -10,14 +10,15 @@ const navItems = NAV_ITEMS.map(item => ({ label: item.label, href: item.href }))
 
     <!-- Logo -->
     <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="GrünCheck Startseite">
-      <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center transition-all duration-200 group-hover:scale-[1.05] group-hover:bg-emerald-700">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
-          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-        </svg>
-      </div>
-      <span class="text-[1.1rem] font-bold text-zinc-900 tracking-tight">
-        Grün<span class="text-emerald-600">Check</span>
+      <img
+        src="/images/gruencheck-logo.webp"
+        alt=""
+        width="36"
+        height="36"
+        class="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-[1.05]"
+      />
+      <span class="text-xl font-bold text-zinc-900 tracking-tight">
+        <span class="text-emerald-600">Grün</span><span class="text-zinc-900">Check</span>
       </span>
     </a>
 
