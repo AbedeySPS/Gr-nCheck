@@ -767,7 +767,7 @@ export default function HeatPumpQuoteForm() {
                     value={formData.city}
                     onChange={update('city')}
                     error={errors.city}
-                    placeholder="Nürnberg"
+                    placeholder="Berlin"
                   />
                 </div>
 

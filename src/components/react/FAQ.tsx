@@ -24,7 +24,7 @@ const DEFAULT_ITEMS: FAQItem[] = [
   {
     question: 'Welche Regionen werden abgedeckt?',
     answer:
-      'Aktuell decken wir Nürnberg, Fürth, Erlangen, Schwabach sowie die umliegenden Landkreise ab. Unser Netzwerk wächst kontinuierlich — sprechen Sie uns an, wenn Ihre Region noch nicht abgedeckt ist.',
+      'GrünCheck arbeitet deutschlandweit mit geprüften Fachbetrieben und Energieberatern. Geben Sie einfach Ihre Postleitzahl ein, damit wir passende Anbieter in Ihrer Region finden.',
   },
   {
     question: 'Wie hoch ist die staatliche Förderung für Wärmepumpen?',
@@ -32,9 +32,9 @@ const DEFAULT_ITEMS: FAQItem[] = [
       'Über das Bundesförderungsprogramm für effiziente Gebäude (BEG) erhalten Sie bis zu 70% der Investitionskosten gefördert. Die genaue Höhe hängt von Ihrer Einkommenssituation, dem Gebäudetyp und der Art der Wärmepumpe ab. Unsere Anbieter beraten Sie kostenfrei.',
   },
   {
-    question: 'Lohnt sich eine Solaranlage in Nürnberg?',
+    question: 'Lohnt sich eine Solaranlage in Deutschland?',
     answer:
-      'Ja — Nürnberg gehört zu den sonnenreichsten Städten Deutschlands mit rund 1.700 Sonnenstunden pro Jahr. Eine typische 10-kWp-Anlage amortisiert sich in 8–12 Jahren und produziert danach für 15–20 Jahre kostenlosen Strom.',
+      'Ja — Photovoltaik lohnt sich in vielen Regionen Deutschlands. Entscheidend sind Dachausrichtung, Verschattung, Stromverbrauch und Eigenverbrauchsanteil. Eine typische 10-kWp-Anlage amortisiert sich häufig innerhalb weniger Jahre und liefert danach langfristig günstigen Strom.',
   },
   {
     question: 'Was ist ein individueller Sanierungsfahrplan (iSFP)?',

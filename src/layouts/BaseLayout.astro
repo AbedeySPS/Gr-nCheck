@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title,
-  description = 'GrünCheck – Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in Nürnberg und Umgebung. Unabhängig, geprüft, kostenlos.',
+  description = 'GrünCheck – Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in ganz Deutschland. Unabhängig, geprüft, kostenlos.',
   ogImage,
   noSuffix = false,
 } = Astro.props;
@@ -24,19 +24,13 @@ const ogImageURL = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "Organization",
   "name": "GrünCheck",
-  "description": "Vergleichsportal für Solaranlagen-, Wärmepumpen- und Energieberater-Anbieter in Nürnberg",
+  "description": "Vergleichsportal für Solaranlagen-, Wärmepumpen- und Energieberater-Anbieter in Deutschland",
   "url": Astro.site?.href,
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Nürnberg",
-    "addressRegion": "Bayern",
-    "addressCountry": "DE"
-  },
   "areaServed": {
-    "@type": "City",
-    "name": "Nürnberg"
+    "@type": "Country",
+    "name": "Deutschland"
   },
   "serviceType": [
     "Solaranlagenvergleich",

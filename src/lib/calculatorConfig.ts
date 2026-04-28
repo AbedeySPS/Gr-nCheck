@@ -9,7 +9,7 @@
 export const PV_PARAMS = {
   /** Strompreis in €/kWh */
   electricityPrice: 0.34,
-  /** PV-Ertrag in kWh pro kWp pro Jahr (Region Nürnberg) */
+  /** PV-Ertrag in kWh pro kWp pro Jahr (konservativer Deutschland-Durchschnitt) */
   pvYieldPerKwp: 950,
   /** Eigenverbrauchsquote (ohne Batteriespeicher) */
   selfConsumptionRate: 0.30,

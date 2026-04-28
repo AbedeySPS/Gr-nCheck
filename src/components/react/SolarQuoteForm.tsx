@@ -930,7 +930,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
                     value={formData.city}
                     onChange={update('city')}
                     error={errors.city}
-                    placeholder="Nürnberg"
+                    placeholder="Berlin"
                   />
                 </div>
 
