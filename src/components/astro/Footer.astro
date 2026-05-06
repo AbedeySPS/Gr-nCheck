@@ -21,10 +21,10 @@ const legal = [
 ];
 ---
 
-<footer class="bg-white text-zinc-600 pt-16 pb-10 px-6">
+<footer class="bg-zinc-950 text-zinc-400 pt-16 pb-10 px-6">
   <div class="max-w-7xl mx-auto">
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12 pb-12 border-b border-zinc-200">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-12 pb-12 border-b border-white/10">
 
       <!-- Brand -->
       <div>
@@ -36,15 +36,15 @@ const legal = [
             height="36"
             class="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-[1.05]"
           />
-          <span class="rounded bg-white px-1.5 py-0.5 text-lg font-bold tracking-tight">
-            <span class="text-emerald-600">Grün</span><span class="text-zinc-950">Check</span>
+          <span class="text-lg font-bold tracking-tight">
+            <span class="text-white">Grün</span><span class="text-white">Check</span>
           </span>
         </a>
-        <p class="text-sm leading-relaxed text-zinc-600 max-w-[32ch]">
+        <p class="text-sm leading-relaxed text-zinc-400 max-w-[32ch]">
           Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in ganz Deutschland.
         </p>
         <div class="mt-6 space-y-1.5 text-sm">
-          <a href="mailto:info@gruencheck.de" class="flex items-center gap-2 text-zinc-600 hover:text-emerald-700 transition-colors">
+          <a href="mailto:info@gruencheck.de" class="flex items-center gap-2 text-zinc-300 hover:text-emerald-400 transition-colors">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
@@ -55,11 +55,11 @@ const legal = [
 
       <!-- Services -->
       <div>
-        <h3 class="text-zinc-950 text-sm font-semibold mb-4">Leistungen</h3>
+        <h3 class="text-white text-sm font-semibold mb-4">Leistungen</h3>
         <ul class="space-y-2.5">
           {services.map(item => (
             <li>
-              <a href={item.href} class="text-sm text-zinc-600 hover:text-emerald-700 transition-colors">
+              <a href={item.href} class="text-sm text-zinc-400 hover:text-emerald-400 transition-colors">
                 {item.label}
               </a>
             </li>
@@ -69,11 +69,11 @@ const legal = [
 
       <!-- Company -->
       <div>
-        <h3 class="text-zinc-950 text-sm font-semibold mb-4">Unternehmen</h3>
+        <h3 class="text-white text-sm font-semibold mb-4">Unternehmen</h3>
         <ul class="space-y-2.5">
           {company.map(item => (
             <li>
-              <a href={item.href} class="text-sm text-zinc-600 hover:text-emerald-700 transition-colors">
+              <a href={item.href} class="text-sm text-zinc-400 hover:text-emerald-400 transition-colors">
                 {item.label}
               </a>
             </li>
@@ -83,11 +83,11 @@ const legal = [
 
       <!-- Legal -->
       <div>
-        <h3 class="text-zinc-950 text-sm font-semibold mb-4">Rechtliches</h3>
+        <h3 class="text-white text-sm font-semibold mb-4">Rechtliches</h3>
         <ul class="space-y-2.5">
           {legal.map(item => (
             <li>
-              <a href={item.href} class="text-sm text-zinc-600 hover:text-emerald-700 transition-colors">
+              <a href={item.href} class="text-sm text-zinc-400 hover:text-emerald-400 transition-colors">
                 {item.label}
               </a>
             </li>
@@ -102,7 +102,7 @@ const legal = [
       <p>&copy; {currentYear} GrünCheck. Alle Rechte vorbehalten.</p>
       <p>
         Entwickelt von{' '}
-        <a href="https://novexa.de" class="text-zinc-500 hover:text-emerald-700 underline underline-offset-2 transition-colors" rel="noopener noreferrer">
+        <a href="https://novexa.de" class="text-zinc-400 hover:text-emerald-400 underline underline-offset-2 transition-colors" rel="noopener noreferrer">
           Novexa
         </a>
       </p>
