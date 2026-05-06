@@ -13,12 +13,12 @@ const faqItems = [
   {
     question: 'Was ist ein individueller Sanierungsfahrplan (iSFP)?',
     answer:
-      'Der iSFP ist ein detaillierter Beratungsbericht, der zeigt, wie Ihr Gebäude durch aufeinander aufbauende Maßnahmen energetisch optimiert werden kann. Die Erstellung wird durch BAFA staatlich gefördert. Mit einem gültigen iSFP können Sie beim Abruf von BEG-Förderungen zusätzliche Boni erhalten.',
+      'Der iSFP ist ein detaillierter Beratungsbericht, der zeigt, wie Ihr Gebäude durch aufeinander aufbauende Maßnahmen energetisch optimiert werden kann. Die Energieberatung mit iSFP kann über das BAFA mit 50% Zuschuss bis zu den geltenden Höchstbeträgen gefördert werden, wenn sie durch einen Energieeffizienz-Experten aus der dena-Expertenliste erfolgt.',
   },
   {
     question: 'Muss ein Energieberater zertifiziert sein?',
     answer:
-      'Für die Antragstellung bei BAFA und KfW sowie für die Ausstellung bestimmter Dokumente muss der Berater als Energieeffizienz-Experte (EEE) qualifiziert und in der Expertenliste des BAFA eingetragen sein. GrünCheck vermittelt ausschließlich BAFA-zugelassene Berater.',
+      'Energieberatung ist kein geschützter Begriff. Für geförderte Energieberatung und viele Förderprogramme ist entscheidend, dass der Berater als Energieeffizienz-Experte qualifiziert und in der dena-Energieeffizienz-Expertenliste eingetragen ist.',
   },
   {
     question: 'Wie läuft eine Energieberatung vor Ort ab?',
@@ -44,11 +44,11 @@ const leistungen = [
   },
   {
     title: 'Individueller Sanierungsfahrplan (iSFP)',
-    text: 'Staatlich geförderter Stufenplan, der zeigt, in welcher Reihenfolge Sanierungsmaßnahmen den größten Effekt erzielen.',
+    text: 'Staatlich geförderter Stufenplan, der zeigt, in welcher Reihenfolge Sanierungsmaßnahmen den größten Effekt erzielen können.',
   },
   {
     title: 'Förderberatung',
-    text: 'Identifikation passender Förderprogramme von BAFA, KfW und kommunalen Stellen — mit Unterstützung bei der Antragstellung.',
+    text: 'Identifikation passender Förderprogramme von BAFA, KfW und kommunalen Stellen — mit Unterstützung durch eingetragene Energieeffizienz-Experten.',
   },
   {
     title: 'Energieausweis',
@@ -59,7 +59,7 @@ const leistungen = [
 
 <BaseLayout
   title="Energieberatung Deutschland – Berater finden"
-  description="Unabhängige BAFA-zugelassene Energieberater in Deutschland finden. GrünCheck vermittelt qualifizierte Berater für Sanierung, individuellen Sanierungsfahrplan und Förderberatung."
+  description="Energieeffizienz-Experten aus der dena-Expertenliste in Deutschland finden. GrünCheck vermittelt qualifizierte Berater für Sanierung, iSFP und Förderberatung."
 >
   <Header />
 
@@ -81,18 +81,19 @@ const leistungen = [
       <div class="relative max-w-4xl mx-auto">
         <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-7">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-          Deutschlandweit — BAFA-zugelassene Berater
+          Deutschlandweit — dena-gelistete Experten
         </div>
 
         <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6">
           Energieberatung in Deutschland —<br class="hidden sm:block" />
-          <span class="text-emerald-600">BAFA-zugelassene Berater</span><br class="hidden sm:block" />
+          <span class="text-emerald-600">Energieeffizienz-Experten</span><br class="hidden sm:block" />
           kostenlos finden
         </h1>
 
         <p class="text-lg text-zinc-500 leading-relaxed max-w-[52ch] mb-10">
-          GrünCheck vermittelt qualifizierte, BAFA-zugelassene Energieberater in ganz
-          Deutschland — für Gebäudeanalyse, Sanierungsfahrplan und Förderberatung.
+          GrünCheck vermittelt qualifizierte Energieeffizienz-Experten aus der
+          dena-Expertenliste in ganz Deutschland — für Gebäudeanalyse, Sanierungsfahrplan
+          und Förderberatung.
         </p>
 
         <a
@@ -117,19 +118,22 @@ const leistungen = [
           <p>
             Eine qualifizierte Energieberatung analysiert den energetischen Zustand Ihres
             Gebäudes und zeigt konkrete Schwachstellen auf: Wo geht Wärme verloren? Welche
-            Maßnahmen haben den größten Effekt? Welche Investitionen lohnen sich zuerst?
+            Maßnahmen haben den größten Effekt? Welche Investitionen helfen dabei,
+            <strong class="font-semibold text-emerald-700">Kosten zu senken</strong>?
           </p>
           <p>
             Das Ergebnis ist kein allgemeiner Ratgeber, sondern ein individueller Plan für
             Ihr Gebäude — auf Wunsch in Form des staatlich geförderten individuellen
             Sanierungsfahrplans (iSFP). Dieser zeigt Schritt für Schritt, wie Sie Ihr
-            Gebäude durch aufeinander abgestimmte Maßnahmen energetisch verbessern können.
+            Gebäude durch aufeinander abgestimmte Maßnahmen energetisch verbessern und
+            <strong class="font-semibold text-emerald-700">Förderchancen nutzen</strong>
+            können.
           </p>
           <p>
-            Darüber hinaus ist eine Energieberatung durch einen BAFA-zugelassenen Experten
-            häufig Voraussetzung für staatliche Fördermittel — etwa beim Heizungsaustausch
-            oder der Gebäudesanierung. GrünCheck vermittelt qualifizierte Berater aus
-            Ihrer Region, die beide Seiten kennen: die Technik und die Förderung.
+            Für geförderte Beratungen und viele Förderprogramme sind
+            <strong class="font-semibold text-emerald-700">Energieeffizienz-Experten aus der dena-Expertenliste</strong>
+            relevant. GrünCheck vermittelt qualifizierte Berater aus Ihrer Region, die beide
+            Seiten kennen: die Technik und die staatliche Förderung.
           </p>
         </div>
       </div>
@@ -199,12 +203,14 @@ const leistungen = [
             Die Kosten einer Energieberatung richten sich nach Gebäudegröße, Umfang der
             Beratung und dem beauftragten Berater. Für eine vollständige Vor-Ort-Beratung
             mit Gebäudeanalyse und individuellem Sanierungsfahrplan (iSFP) entstehen
-            Honorarkosten, die jedoch durch staatliche Förderprogramme erheblich reduziert
-            werden können.
+            Honorarkosten, die jedoch durch
+            <strong class="font-semibold text-emerald-700">staatliche Förderprogramme</strong>
+            erheblich reduziert werden können.
           </p>
           <p>
             Die konkrete Kostenauskunft erhalten Sie direkt von den Beratern auf GrünCheck.
-            Über GrünCheck anfragen ist kostenlos und unverbindlich.
+            Über GrünCheck anfragen ist
+            <strong class="font-semibold text-emerald-700">kostenlos und unverbindlich</strong>.
           </p>
         </div>
       </div>
@@ -229,7 +235,7 @@ const leistungen = [
             {
               step: '02',
               title: 'Berater auswählen',
-              text: 'GrünCheck schlägt BAFA-zugelassene Berater aus Ihrer Region vor.',
+              text: 'GrünCheck schlägt Energieeffizienz-Experten aus der dena-Expertenliste vor.',
             },
             {
               step: '03',
@@ -267,18 +273,21 @@ const leistungen = [
         <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
           <p>
             Energieberatungen können über das BAFA-Programm „Bundesförderung für
-            Energieberatung für Wohngebäude" (BEW) bezuschusst werden — insbesondere
+            Energieberatung für Wohngebäude" (EBW) bezuschusst werden — insbesondere
             dann, wenn der individuelle Sanierungsfahrplan (iSFP) Bestandteil der
             Beratung ist.
           </p>
           <p>
-            Voraussetzung ist, dass der Berater in der BAFA-Expertenliste eingetragen ist.
-            Die genauen Förderhöhen und Antragsbedingungen variieren je nach Programmstand —
-            Ihr Berater informiert Sie dazu im Erstgespräch.
+            Aktuell beträgt der Zuschuss 50% des förderfähigen Beratungshonorars, maximal
+            650 Euro bei Ein- oder Zweifamilienhäusern und 850 Euro bei Wohngebäuden ab
+            drei Wohneinheiten. Voraussetzung ist, dass die Beratung durch einen
+            <strong class="font-semibold text-emerald-700">Energieeffizienz-Experten aus der dena-Expertenliste</strong>
+            erfolgt.
           </p>
           <p>
-            In einigen Fällen bieten auch Städte, Gemeinden oder Bundesländer ergänzende
-            lokale Förderprogramme an. Fragen Sie Ihren Berater gezielt danach.
+            Programme und Konditionen können sich ändern. Ihr Berater informiert Sie im
+            Erstgespräch über den aktuellen Stand und mögliche ergänzende Förderprogramme
+            von Städten, Gemeinden oder Bundesländern.
           </p>
         </div>
       </div>
@@ -322,7 +331,7 @@ const leistungen = [
       ></div>
       <div class="relative max-w-4xl mx-auto text-center">
         <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight mb-4">
-          Jetzt BAFA-zugelassenen Energieberater in Deutschland finden
+          Jetzt Energieeffizienz-Experten in Deutschland finden
         </h2>
         <p class="text-emerald-100 text-base mb-8 max-w-[48ch] mx-auto leading-relaxed">
           Stellen Sie Ihre Anfrage — kostenlos und unverbindlich.

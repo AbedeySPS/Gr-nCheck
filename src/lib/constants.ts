@@ -6,7 +6,6 @@ export const SITE = {
   city: 'Deutschland',
   url: 'https://www.xn--grncheck-75a.de',
   email: 'info@gruencheck.de',
-  phone: '+49 911 123 4567',
 } as const;
 
 // ── Navigation ──
@@ -59,10 +58,10 @@ export const SERVICES = [
     description:
       'Erfahrene Energieberater zeigen Ihnen, wo Ihr Gebäude Energie verliert und welche Maßnahmen sich lohnen. Professionelle Beratung für Sanierung, Förderanträge und Effizienzsteigerung.',
     benefits: [
-      'Fördermittel bis 80% möglich',
+      'Bis zu 50% Zuschuss möglich',
       'Unabhängige Beratung',
       'Individueller Sanierungsfahrplan',
-      'BAFA-zertifizierte Berater',
+      'dena-gelistete Energieeffizienz-Experten',
     ],
     stats: { value: '12', unit: 'geprüfte Berater', suffix: '+' },
     color: 'emerald',
@@ -112,7 +111,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Was ist ein individueller Sanierungsfahrplan (iSFP)?',
     answer:
-      'Der iSFP ist ein staatlich geförderter Beratungsbericht, der Ihnen Schritt für Schritt zeigt, wie Sie Ihr Gebäude energetisch sanieren können. BAFA fördert die Erstellung mit bis zu 80% der Beratungskosten. Unsere Energieberater erstellen den iSFP für Sie.',
+      'Der iSFP ist ein staatlich geförderter Beratungsbericht, der Ihnen Schritt für Schritt zeigt, wie Sie Ihr Gebäude energetisch sanieren können. Die Energieberatung mit iSFP kann über das BAFA mit 50% Zuschuss bis zu den geltenden Höchstbeträgen gefördert werden, wenn sie durch einen Energieeffizienz-Experten aus der dena-Expertenliste erfolgt.',
   },
 ] as const;
 
