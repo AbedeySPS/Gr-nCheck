@@ -445,32 +445,23 @@ function CategoryCard({
   description,
   available,
   onSelect,
+  href,
 }: {
   icon: React.ReactNode;
   title: string;
   description: string;
   available: boolean;
   onSelect?: () => void;
+  href?: string;
 }) {
-  return (
-    <div
-      className={`relative rounded-[2rem] border-2 p-8 flex flex-col gap-5 transition-all duration-200 ${
-        available
-          ? 'border-zinc-100 bg-white hover:border-emerald-200 hover:shadow-[0_8px_32px_-8px_rgba(16,185,129,0.15)] cursor-pointer active:scale-[0.99]'
-          : 'border-zinc-100 bg-zinc-50/80 opacity-60'
-      }`}
-      onClick={available ? onSelect : undefined}
-      role={available ? 'button' : undefined}
-      tabIndex={available ? 0 : undefined}
-      onKeyDown={
-        available
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') onSelect?.();
-            }
-          : undefined
-      }
-      aria-label={available ? `${title} anfragen` : `${title} — Demnächst verfügbar`}
-    >
+  const className = `relative rounded-[2rem] border-2 p-8 flex flex-col gap-5 transition-all duration-200 ${
+    available
+      ? 'border-zinc-100 bg-white hover:border-emerald-200 hover:shadow-[0_8px_32px_-8px_rgba(16,185,129,0.15)] cursor-pointer active:scale-[0.99]'
+      : 'border-zinc-100 bg-zinc-50/80 opacity-60'
+  }`;
+
+  const content = (
+    <>
       {!available && (
         <span className="absolute top-4 right-4 bg-zinc-100 text-zinc-400 text-xs font-semibold px-2.5 py-1 rounded-full">
           Demnächst
@@ -491,6 +482,33 @@ function CategoryCard({
           </span>
         </div>
       )}
+    </>
+  );
+
+  if (available && href) {
+    return (
+      <a href={href} className={className} aria-label={`${title} anfragen`}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <div
+      className={className}
+      onClick={available ? onSelect : undefined}
+      role={available ? 'button' : undefined}
+      tabIndex={available ? 0 : undefined}
+      onKeyDown={
+        available
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') onSelect?.();
+            }
+          : undefined
+      }
+      aria-label={available ? `${title} anfragen` : `${title} — Demnächst verfügbar`}
+    >
+      {content}
     </div>
   );
 }
@@ -636,14 +654,14 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             title="Wärmepumpe"
             description="Luft-Wasser oder Erdwärme — für Neubau und Sanierung."
             available
-            onSelect={() => { window.location.href = '/anfrage-waermepumpe'; }}
+            href="/anfrage-waermepumpe"
           />
           <CategoryCard
             icon={<LeafIcon />}
             title="Energieberatung"
             description="Sanierungsfahrplan, Förderberatung und Effizienzanalyse."
             available
-            onSelect={() => { window.location.href = '/anfrage-energieberatung'; }}
+            href="/anfrage-energieberatung"
           />
         </div>
         <div className="flex justify-center gap-6 mt-10 text-xs text-zinc-400">

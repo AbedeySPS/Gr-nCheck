@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   ogImage?: string;
   noSuffix?: boolean;
+  extraJsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description = 'GrünCheck – Kostenloser Vergleich von Solaranlagen-, Wärmepumpen- und Energieberater-Anbietern in ganz Deutschland. Unabhängig, geprüft, kostenlos.',
   ogImage,
   noSuffix = false,
+  extraJsonLd = [],
 } = Astro.props;
 
 const fullTitle = noSuffix || title === 'GrünCheck' ? title : `${title} | GrünCheck`;
@@ -22,7 +24,7 @@ const fullTitle = noSuffix || title === 'GrünCheck' ? title : `${title} | Grün
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 
-const jsonLd = {
+const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "GrünCheck",
@@ -39,6 +41,8 @@ const jsonLd = {
   ],
   "priceRange": "Kostenlos"
 };
+
+const allSchemas = [organizationSchema, ...extraJsonLd];
 ---
 
 <!DOCTYPE html>
@@ -68,7 +72,9 @@ const jsonLd = {
   <link rel="apple-touch-icon" href="/images/gruencheck-logo.png" />
 
   <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {allSchemas.map((schema) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
 </head>
 <body class="min-h-screen bg-white text-zinc-900 antialiased font-sans">
   <slot />

@@ -7,6 +7,7 @@ interface Service {
   slug: string;
   title: string;
   subtitle: string;
+  headline: { lead: string; accent: string };
   description: string;
   benefits: readonly string[];
   stats: { value: string; unit: string; suffix: string };
@@ -18,6 +19,10 @@ const services: Service[] = [
     slug: 'solaranlagen',
     title: 'Solaranlagen',
     subtitle: 'Photovoltaik & Batteriespeicher',
+    headline: {
+      lead: 'Bis zu 30 % Stromkosten sparen',
+      accent: 'mit der passenden Solaranlage',
+    },
     description:
       'Vergleichen Sie geprüfte Solaranlagen-Anbieter in Ihrer Region. Von der Planung über die Installation bis zur Wartung — wir helfen Ihnen, den richtigen Partner für Ihre Photovoltaikanlage zu finden.',
     benefits: [
@@ -33,6 +38,10 @@ const services: Service[] = [
     slug: 'waermepumpen',
     title: 'Wärmepumpen',
     subtitle: 'Luft-Wasser & Erdwärme',
+    headline: {
+      lead: 'Heizen mit bis zu 70 % BEG-Förderung',
+      accent: 'Wärmepumpe statt Öl & Gas',
+    },
     description:
       'Finden Sie den passenden Wärmepumpen-Fachbetrieb in Ihrer Region. Ob Luft-Wasser-, Sole-Wasser- oder Luft-Luft-Wärmepumpe — wir vergleichen Angebote deutschlandweit transparent und kostenlos.',
     benefits: [
@@ -48,6 +57,10 @@ const services: Service[] = [
     slug: 'energieberatung',
     title: 'Energieberatung',
     subtitle: 'Sanierung & Förderberatung',
+    headline: {
+      lead: 'Sanieren mit iSFP & BAFA-Zuschuss',
+      accent: 'unabhängige Energieberatung',
+    },
     description:
       'Erfahrene Energieberater zeigen Ihnen, wo Ihr Gebäude Energie verliert und welche Maßnahmen sich lohnen. Professionelle Beratung für Sanierung, Förderanträge und Effizienzsteigerung.',
     benefits: [
@@ -84,7 +97,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
     return (
       <section
         id={service.slug}
-        class:list={['py-24 px-6', index % 2 !== 0 ? 'bg-zinc-50/60' : 'bg-white']}
+        class:list={['py-24 px-6', index % 2 !== 0 ? 'bg-sky-50/40' : 'bg-white']}
       >
         <div class="max-w-7xl mx-auto">
           <div class:list={[
@@ -101,8 +114,8 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
               </div>
 
               <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 mb-5">
-                {service.title} vergleichen —<br />
-                <span class="text-zinc-400 font-normal">kostenlos & unabhängig</span>
+                {service.headline.lead} —<br />
+                <span class="text-zinc-400 font-normal">{service.headline.accent}</span>
               </h2>
 
               <p class="text-base text-zinc-500 leading-relaxed max-w-[52ch] mb-8">
@@ -121,10 +134,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
                 ))}
               </ul>
 
-              <a
-                href="/anfrage"
-                class="inline-flex items-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-xl text-sm font-semibold hover:bg-zinc-800 active:scale-[0.98] transition-all"
-              >
+              <a href="/anfrage" class="btn-primary">
                 {service.title}-Anbieter finden
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7"/>

@@ -6,6 +6,7 @@ interface Category {
   id: CategoryId;
   label: string;
   sub: string;
+  href: string;
   icon: React.ReactNode;
 }
 
@@ -31,9 +32,9 @@ const LeafIcon = () => (
 );
 
 const categories: Category[] = [
-  { id: 'solar', label: 'Solaranlage', sub: 'PV-Anlage & Batteriespeicher', icon: <SunIcon /> },
-  { id: 'waermepumpe', label: 'Wärmepumpe', sub: 'Luft-Wasser & Erdwärme', icon: <HeatIcon /> },
-  { id: 'energieberatung', label: 'Energieberatung', sub: 'Sanierung & Förderberatung', icon: <LeafIcon /> },
+  { id: 'solar', label: 'Solaranlage', sub: 'PV-Anlage & Batteriespeicher', href: '/anfrage-photovoltaik', icon: <SunIcon /> },
+  { id: 'waermepumpe', label: 'Wärmepumpe', sub: 'Luft-Wasser & Erdwärme', href: '/anfrage-waermepumpe', icon: <HeatIcon /> },
+  { id: 'energieberatung', label: 'Energieberatung', sub: 'Sanierung & Förderberatung', href: '/anfrage-energieberatung', icon: <LeafIcon /> },
 ];
 
 type Step = 'category' | 'plz' | 'success';
@@ -43,10 +44,6 @@ export default function ProviderSearch() {
   const [selected, setSelected] = useState<CategoryId | null>(null);
   const [plz, setPlz] = useState('');
   const [loading, setLoading] = useState(false);
-
-  const handleCategorySelect = (_id: CategoryId) => {
-    window.location.href = '/anfrage';
-  };
 
   const handleBack = () => {
     setStep('category');
@@ -74,10 +71,9 @@ export default function ProviderSearch() {
           </p>
           <div className="flex flex-col gap-3">
             {categories.map((cat) => (
-              <button
+              <a
                 key={cat.id}
-                type="button"
-                onClick={() => handleCategorySelect(cat.id)}
+                href={cat.href}
                 className="flex items-center gap-4 p-4 rounded-2xl border-2 border-zinc-100 bg-zinc-50 hover:border-emerald-300 hover:bg-emerald-50 text-left transition-all duration-150 group active:scale-[0.99]"
               >
                 <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-500 group-hover:border-emerald-300 group-hover:text-emerald-600 transition-colors shrink-0">
@@ -90,7 +86,7 @@ export default function ProviderSearch() {
                 <svg className="ml-auto w-4 h-4 text-zinc-300 group-hover:text-emerald-500 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
-              </button>
+              </a>
             ))}
           </div>
           <p className="text-center text-xs text-zinc-400 mt-5">
