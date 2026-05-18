@@ -63,35 +63,31 @@ export default function ProviderSearch() {
   const selectedCategory = categories.find(c => c.id === selected);
 
   return (
-    <div className="bg-white rounded-[2rem] border border-zinc-100 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.1)] p-8">
+    <div className="bg-white rounded-[2rem] border border-zinc-100 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.1)] p-5 sm:p-6">
       {step === 'category' && (
         <>
-          <p className="text-xs font-semibold text-zinc-400 uppercase tracking-widest mb-5">
-            Was suchen Sie?
-          </p>
-          <div className="flex flex-col gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {categories.map((cat) => (
               <a
                 key={cat.id}
                 href={cat.href}
-                className="flex items-center gap-4 p-4 rounded-2xl border-2 border-zinc-100 bg-zinc-50 hover:border-emerald-300 hover:bg-emerald-50 text-left transition-all duration-150 group active:scale-[0.99]"
+                className="flex min-h-32 flex-col justify-between gap-4 p-4 rounded-2xl border-2 border-zinc-100 bg-zinc-50 hover:border-emerald-300 hover:bg-emerald-50 text-left transition-all duration-150 group active:scale-[0.99]"
               >
-                <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-500 group-hover:border-emerald-300 group-hover:text-emerald-600 transition-colors shrink-0">
-                  {cat.icon}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-500 group-hover:border-emerald-300 group-hover:text-emerald-600 transition-colors shrink-0">
+                    {cat.icon}
+                  </div>
+                  <svg className="w-4 h-4 text-zinc-300 group-hover:text-emerald-500 shrink-0 transition-colors mt-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
                 </div>
                 <div className="min-w-0">
                   <div className="text-sm font-semibold text-zinc-800 group-hover:text-zinc-900">{cat.label}</div>
-                  <div className="text-xs text-zinc-400 mt-0.5">{cat.sub}</div>
+                  <div className="text-xs leading-snug text-zinc-400 mt-1">{cat.sub}</div>
                 </div>
-                <svg className="ml-auto w-4 h-4 text-zinc-300 group-hover:text-emerald-500 shrink-0 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
               </a>
             ))}
           </div>
-          <p className="text-center text-xs text-zinc-400 mt-5">
-            Kostenlos · Unverbindlich · Keine Weitergabe an Dritte
-          </p>
         </>
       )}
 

@@ -17,6 +17,12 @@ import {
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 type CalculatorView = 'selector' | 'pv' | 'heatpump';
+type SelectorLayout = 'grid' | 'stacked';
+
+interface SavingsCalculatorProps {
+  showHeader?: boolean;
+  selectorLayout?: SelectorLayout;
+}
 
 interface PvState {
   consumption: string | null;
@@ -678,15 +684,19 @@ function SelectorCard({
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-export default function SavingsCalculator({ showHeader = true }: { showHeader?: boolean }) {
+export default function SavingsCalculator({
+  showHeader = true,
+  selectorLayout = 'grid',
+}: SavingsCalculatorProps) {
   const [view, setView] = useState<CalculatorView>('selector');
+  const isStackedSelector = selectorLayout === 'stacked';
 
   return (
-    <div className="max-w-2xl mx-auto w-full">
+    <div className={`max-w-2xl w-full ${isStackedSelector ? 'h-full' : 'mx-auto'}`}>
 
       {/* Selector */}
       {view === 'selector' && (
-        <div key="selector" className="animate-fade-in-up">
+        <div key="selector" className={`animate-fade-in-up ${isStackedSelector ? 'h-full' : ''}`}>
           {showHeader && (
             <div className="text-center mb-10">
               <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">
@@ -701,7 +711,7 @@ export default function SavingsCalculator({ showHeader = true }: { showHeader?: 
               </p>
             </div>
           )}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className={`grid grid-cols-1 gap-5 ${isStackedSelector ? 'h-full grid-rows-2' : 'md:grid-cols-2'}`}>
             <SelectorCard
               icon={<SunIcon />}
               title="Photovoltaik"
