@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import CookieBanner from '../components/react/CookieBanner';
 import AnalyticsInit from '../components/astro/AnalyticsInit.astro';
+import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
@@ -81,6 +82,7 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
   <slot />
   <CookieBanner client:load />
   <AnalyticsInit />
+  <Analytics />
   <SpeedInsights />
 
   <script is:inline>
