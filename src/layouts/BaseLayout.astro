@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import CookieBanner from '../components/react/CookieBanner';
 import AnalyticsInit from '../components/astro/AnalyticsInit.astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 interface Props {
   title: string;
@@ -80,6 +81,7 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
   <slot />
   <CookieBanner client:load />
   <AnalyticsInit />
+  <SpeedInsights />
 
   <script is:inline>
     const observer = new IntersectionObserver(
