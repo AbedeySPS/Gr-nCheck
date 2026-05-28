@@ -1,4 +1,10 @@
 import { useState } from 'react';
+import solarIcon from '../../assets/icon-solar-2-zinc.webp?url';
+import heatPumpIcon from '../../assets/icon-heatpump-2-zinc.webp?url';
+import solarIconGreen from '../../assets/icon-solar-2-emerald.webp?url';
+import heatPumpIconGreen from '../../assets/icon-heatpump-2-emerald.webp?url';
+import energyIcon from '../../assets/icon-energy-3-zinc.webp?url';
+import energyIconGreen from '../../assets/icon-energy-3-emerald.webp?url';
 
 type CategoryId = 'solar' | 'waermepumpe' | 'energieberatung';
 
@@ -11,24 +17,24 @@ interface Category {
 }
 
 const SunIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-  </svg>
+  <span className="relative h-9 w-9">
+    <img src={solarIcon} alt="" className="absolute inset-0 h-9 w-9 object-contain transition-opacity duration-150 group-hover:opacity-0" />
+    <img src={solarIconGreen} alt="" className="absolute inset-0 h-9 w-9 object-contain opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
+  </span>
 );
 
 const HeatIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M8 2v4M12 2v6M16 2v4" />
-    <path d="M8 10c-2 2-3 4.5-3 7a7 7 0 0 0 14 0c0-2.5-1-5-3-7" />
-  </svg>
+  <span className="relative h-9 w-9">
+    <img src={heatPumpIcon} alt="" className="absolute inset-0 h-9 w-9 object-contain transition-opacity duration-150 group-hover:opacity-0" />
+    <img src={heatPumpIconGreen} alt="" className="absolute inset-0 h-9 w-9 object-contain opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
+  </span>
 );
 
 const LeafIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" />
-    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-  </svg>
+  <span className="relative h-9 w-9">
+    <img src={energyIcon} alt="" className="absolute inset-0 h-9 w-9 object-contain transition-opacity duration-150 group-hover:opacity-0" />
+    <img src={energyIconGreen} alt="" className="absolute inset-0 h-9 w-9 object-contain opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
+  </span>
 );
 
 const categories: Category[] = [
@@ -71,17 +77,17 @@ export default function ProviderSearch() {
               <a
                 key={cat.id}
                 href={cat.href}
-                className="flex min-h-32 flex-col justify-between gap-4 p-4 rounded-2xl border-2 border-zinc-100 bg-zinc-50 hover:border-emerald-300 hover:bg-emerald-50 text-left transition-all duration-150 group active:scale-[0.99]"
+                className="flex min-h-36 flex-col justify-between gap-4 p-4 rounded-2xl border-2 border-zinc-100 bg-zinc-50 hover:border-emerald-300 hover:bg-emerald-50 text-left transition-all duration-150 group active:scale-[0.99]"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-500 group-hover:border-emerald-300 group-hover:text-emerald-600 transition-colors shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center text-zinc-500 group-hover:border-emerald-300 group-hover:text-emerald-600 transition-colors shrink-0">
                     {cat.icon}
                   </div>
                   <svg className="w-4 h-4 text-zinc-300 group-hover:text-emerald-500 shrink-0 transition-colors mt-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 pt-1">
                   <div className="text-sm font-semibold text-zinc-800 group-hover:text-zinc-900">{cat.label}</div>
                   <div className="text-xs leading-snug text-zinc-400 mt-1">{cat.sub}</div>
                 </div>

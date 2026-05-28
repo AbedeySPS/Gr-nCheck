@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { trackEvent, GA_EVENTS } from '../../lib/analytics';
+import solarCalculatorIcon from '../../assets/icon-solar-2-emerald.webp?url';
+import heatPumpCalculatorIcon from '../../assets/icon-heatpump-2-emerald.webp?url';
 import {
   PV_STEPS,
   HEAT_PUMP_STEPS,
@@ -41,17 +43,11 @@ interface HeatPumpState {
 // ── Icons ─────────────────────────────────────────────────────────────────────
 
 const SunIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-  </svg>
+  <img src={solarCalculatorIcon} alt="" className="h-11 w-11 object-contain" />
 );
 
 const HeatIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M8 2v4M12 2v6M16 2v4" />
-    <path d="M8 10c-2 2-3 4.5-3 7a7 7 0 0 0 14 0c0-2.5-1-5-3-7" />
-  </svg>
+  <img src={heatPumpCalculatorIcon} alt="" className="h-11 w-11 object-contain" />
 );
 
 const CheckIcon = () => (
