@@ -89,7 +89,7 @@ export default function ProviderSearch() {
                 </div>
                 <div className="min-w-0 pt-1">
                   <div className="text-sm font-semibold text-zinc-800 group-hover:text-zinc-900">{cat.label}</div>
-                  <div className="text-xs leading-snug text-zinc-400 mt-1">{cat.sub}</div>
+                  <div className="text-xs leading-snug text-zinc-400 mt-1 min-h-[2rem]">{cat.sub}</div>
                 </div>
               </a>
             ))}
