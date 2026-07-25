@@ -89,7 +89,7 @@ export default function ProviderSearch() {
                 </div>
                 <div className="min-w-0 pt-1">
                   <div className="text-sm font-semibold text-zinc-800 group-hover:text-zinc-900">{cat.label}</div>
-                  <div className="text-xs leading-snug text-zinc-400 mt-1 min-h-[2rem]">{cat.sub}</div>
+                  <div className="text-xs leading-snug text-zinc-500 mt-1 min-h-[2rem]">{cat.sub}</div>
                 </div>
               </a>
             ))}
@@ -101,7 +101,7 @@ export default function ProviderSearch() {
         <>
           <button
             onClick={handleBack}
-            className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-600 transition-colors mb-5"
+            className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-600 transition-colors mb-5"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -115,7 +115,7 @@ export default function ProviderSearch() {
             </div>
             <div>
               <div className="text-sm font-semibold text-zinc-800">{selectedCategory.label}</div>
-              <div className="text-xs text-zinc-400">{selectedCategory.sub}</div>
+              <div className="text-xs text-zinc-500">{selectedCategory.sub}</div>
             </div>
             <div className="ml-auto w-5 h-5 bg-emerald-500 rounded-full flex items-center justify-center shrink-0">
               <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
@@ -142,7 +142,7 @@ export default function ProviderSearch() {
                 autoFocus
                 required
               />
-              <p className="text-xs text-zinc-400 mt-1.5">
+              <p className="text-xs text-zinc-500 mt-1.5">
                 Wir suchen Anbieter in einem Umkreis von 50 km.
               </p>
             </div>
@@ -150,7 +150,7 @@ export default function ProviderSearch() {
             <button
               type="submit"
               disabled={plz.length < 5 || loading}
-              className="w-full bg-emerald-600 text-white py-3.5 px-6 rounded-xl font-semibold text-sm hover:bg-emerald-700 active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:scale-100 flex items-center justify-center gap-2"
+              className="w-full bg-emerald-700 text-white py-3.5 px-6 rounded-xl font-semibold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:scale-100 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -170,7 +170,7 @@ export default function ProviderSearch() {
             </button>
           </form>
 
-          <p className="text-center text-xs text-zinc-400 mt-4">
+          <p className="text-center text-xs text-zinc-500 mt-4">
             Kostenlos · Unverbindlich · Keine Weitergabe an Dritte
           </p>
         </>

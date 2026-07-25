@@ -10,7 +10,7 @@ import Footer from '../components/astro/Footer.astro';
 import FAQ from '../components/react/FAQ';
 import SavingsCalculator from '../components/react/SavingsCalculator';
 import { FAQ_ITEMS, SERVICES, SITE } from '../lib/constants';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import savingsCalculatorFamily from '../assets/einsparrechner-familie.webp';
 
 const faqSchema = {
@@ -103,8 +103,11 @@ const serviceSchemas = SERVICES.map((service) => ({
           </div>
 
           <div class="reveal h-full">
-            <Image
+            <Picture
               src={savingsCalculatorFamily}
+              formats={['avif', 'webp']}
+              widths={[480, 640, 800, 1024]}
+              sizes="(min-width: 1024px) 640px, 100vw"
               alt="Familie berechnet Einsparungen mit dem GrünCheck Einsparrechner"
               loading="lazy"
               class="w-full h-full min-h-[460px] aspect-[4/3] object-cover rounded-[2rem] shadow-[0_24px_80px_-24px_rgba(0,0,0,0.45)]"

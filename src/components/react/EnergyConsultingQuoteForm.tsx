@@ -228,7 +228,7 @@ const WarningIcon = () => (
 
 function TrustFooter() {
   return (
-    <div className="flex flex-wrap justify-center gap-6 text-xs text-zinc-400 pt-6 border-t border-zinc-100">
+    <div className="flex flex-wrap justify-center gap-6 text-xs text-zinc-500 pt-6 border-t border-zinc-100">
       <div className="flex items-center gap-1.5">
         <span className="text-emerald-500"><CheckTrustIcon /></span>
         Kostenlos
@@ -259,7 +259,7 @@ function ProgressHeader({
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-600 transition-colors"
+          className="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-600 transition-colors"
           aria-label="Zurück"
         >
           <ChevronLeftIcon />
@@ -268,7 +268,7 @@ function ProgressHeader({
         <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
           Energieberatung
         </span>
-        <span className="text-xs text-zinc-400 tabular-nums">
+        <span className="text-xs text-zinc-500 tabular-nums">
           Schritt {currentStep} von {TOTAL_STEPS}
         </span>
       </div>
@@ -387,7 +387,7 @@ function SuccessScreen({ referenceNumber }: { referenceNumber: string }) {
         passenden Energieberatern aus Ihrer Region.
       </p>
       <div className="inline-flex items-center gap-3 bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3 mb-8">
-        <span className="text-xs text-zinc-400">Ihre Referenznummer:</span>
+        <span className="text-xs text-zinc-500">Ihre Referenznummer:</span>
         <span className="text-sm font-bold text-zinc-900 font-mono tracking-wider">
           {referenceNumber}
         </span>
@@ -560,13 +560,13 @@ export default function EnergyConsultingQuoteForm() {
                   maxLength={5}
                   autoFocus
                 />
-                <p className="text-xs text-zinc-400 mt-2">
+                <p className="text-xs text-zinc-500 mt-2">
                   Wir suchen Energieberater in einem Umkreis von 50 km.
                 </p>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="mt-6 w-full bg-emerald-600 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="mt-6 w-full bg-emerald-700 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                 >
                   Weiter
                   <ArrowRightIcon />
@@ -649,7 +649,7 @@ export default function EnergyConsultingQuoteForm() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="mt-6 w-full bg-emerald-600 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="mt-6 w-full bg-emerald-700 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                 >
                   Weiter
                   <ArrowRightIcon />
@@ -703,7 +703,7 @@ export default function EnergyConsultingQuoteForm() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="mt-6 w-full bg-emerald-600 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="mt-6 w-full bg-emerald-700 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                 >
                   Weiter
                   <ArrowRightIcon />
@@ -794,7 +794,7 @@ export default function EnergyConsultingQuoteForm() {
                   type="button"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
-                  className="w-full bg-emerald-600 text-white py-4 rounded-xl font-bold text-sm hover:bg-emerald-700 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 flex items-center justify-center gap-2"
+                  className="w-full bg-emerald-700 text-white py-4 rounded-xl font-bold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -810,7 +810,7 @@ export default function EnergyConsultingQuoteForm() {
                 </button>
 
                 {/* Hinweistext */}
-                <p className="text-xs text-zinc-400 text-center mt-4 leading-relaxed">
+                <p className="text-xs text-zinc-500 text-center mt-4 leading-relaxed">
                   Mit dem Absenden des Formulars erklären Sie sich damit einverstanden, dass
                   Ihre Angaben zur Bearbeitung Ihrer Anfrage sowie zur Vermittlung an passende
                   Partnerunternehmen verwendet und weitergeleitet werden.

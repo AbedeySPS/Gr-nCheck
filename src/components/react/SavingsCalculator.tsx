@@ -89,10 +89,10 @@ function ProgressIndicator({ total, current }: { total: number; current: number 
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                 isCompleted
-                  ? 'bg-emerald-600 text-white'
+                  ? 'bg-emerald-700 text-white'
                   : isActive
-                  ? 'bg-emerald-600 text-white ring-4 ring-emerald-100'
-                  : 'bg-zinc-100 text-zinc-400'
+                  ? 'bg-emerald-700 text-white ring-4 ring-emerald-100'
+                  : 'bg-zinc-100 text-zinc-500'
               }`}
             >
               {isCompleted ? <CheckIcon /> : step}
@@ -136,7 +136,7 @@ function OptionCard({
             {option.label}
           </p>
           {option.subLabel && (
-            <p className={`text-xs mt-1 ${isSelected ? 'text-emerald-600' : 'text-zinc-400'}`}>
+            <p className={`text-xs mt-1 ${isSelected ? 'text-emerald-600' : 'text-zinc-500'}`}>
               {option.subLabel}
             </p>
           )}
@@ -185,7 +185,7 @@ function OptionGrid({
 function ResultMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 p-4 bg-zinc-50 rounded-xl border border-zinc-100">
-      <span className="text-xs text-zinc-400 font-medium">{label}</span>
+      <span className="text-xs text-zinc-500 font-medium">{label}</span>
       <span className="text-base font-bold text-zinc-800">{value}</span>
     </div>
   );
@@ -203,7 +203,7 @@ function ResultHighlight({
   return (
     <div className={`flex flex-col items-center gap-1 p-5 rounded-2xl text-center ${
       accent
-        ? 'bg-emerald-600 text-white shadow-[0_8px_24px_-4px_rgba(16,185,129,0.35)]'
+        ? 'bg-emerald-700 text-white shadow-[0_8px_24px_-4px_rgba(16,185,129,0.35)]'
         : 'bg-emerald-50 border border-emerald-100'
     }`}>
       <span className={`text-xs font-semibold uppercase tracking-widest ${accent ? 'text-emerald-100' : 'text-emerald-600'}`}>
@@ -218,7 +218,7 @@ function ResultHighlight({
 
 function CalculatorDisclaimer() {
   return (
-    <p className="mt-5 text-xs leading-relaxed text-zinc-400">
+    <p className="mt-5 text-xs leading-relaxed text-zinc-500">
       Unverbindlicher Richtwert zur Orientierung. Die Berechnung basiert auf pauschalen Annahmen zu Energiepreisen, Wirkungsgraden und Jahresarbeitszahlen. Tatsächliche Werte können je nach Gebäudezustand, Vorlauftemperatur, Dämmstandard, Nutzerverhalten, Tarif und Anlagenplanung abweichen.
     </p>
   );
@@ -301,7 +301,7 @@ function PvResultsPanel({
         <a
           href={CTA_HREFS.pv}
           onClick={() => trackEvent(GA_EVENTS.CTA_CLICK, { destination: CTA_HREFS.pv, source: 'calculator_pv' })}
-          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition-all active:scale-[0.98]"
+          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition-all active:scale-[0.98]"
         >
           Jetzt Angebot erhalten
           <ArrowRightIcon />
@@ -399,7 +399,7 @@ function HeatPumpResultsPanel({
         <a
           href={CTA_HREFS.heatpump}
           onClick={() => trackEvent(GA_EVENTS.CTA_CLICK, { destination: CTA_HREFS.heatpump, source: 'calculator_heatpump' })}
-          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition-all active:scale-[0.98]"
+          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition-all active:scale-[0.98]"
         >
           Jetzt Angebot erhalten
           <ArrowRightIcon />
@@ -479,7 +479,7 @@ function PvCalculator({ onBack }: { onBack: () => void }) {
         <button
           type="button"
           onClick={handleBack}
-          className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-600 transition-colors"
+          className="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-600 transition-colors"
         >
           <ChevronLeftIcon />
           Zurück
@@ -487,7 +487,7 @@ function PvCalculator({ onBack }: { onBack: () => void }) {
         <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
           Photovoltaik
         </span>
-        <span className="text-xs text-zinc-400 tabular-nums w-16 text-right">
+        <span className="text-xs text-zinc-500 tabular-nums w-16 text-right">
           {step} / {TOTAL}
         </span>
       </div>
@@ -603,7 +603,7 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
         <button
           type="button"
           onClick={handleStepBack}
-          className="flex items-center gap-1 text-xs text-zinc-400 hover:text-zinc-600 transition-colors"
+          className="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-600 transition-colors"
         >
           <ChevronLeftIcon />
           Zurück
@@ -611,7 +611,7 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
         <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
           Wärmepumpe
         </span>
-        <span className="text-xs text-zinc-400 tabular-nums w-16 text-right">
+        <span className="text-xs text-zinc-500 tabular-nums w-16 text-right">
           {step} / {TOTAL}
         </span>
       </div>

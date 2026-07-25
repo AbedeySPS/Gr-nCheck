@@ -49,7 +49,7 @@ export default function MobileNav({ navItems }: Props) {
             <a
               href="/anfrage"
               onClick={() => setOpen(false)}
-              className="block py-2.5 px-3.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors text-center"
+              className="block py-2.5 px-3.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-colors text-center"
             >
               Anbieter finden
             </a>

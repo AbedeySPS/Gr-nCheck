@@ -115,7 +115,7 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 active:scale-[0.98] transition-all"
+                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 active:scale-[0.98] transition-all"
               >
                 <CheckIcon />
                 Alle akzeptieren
@@ -142,7 +142,7 @@ export default function CookieBanner() {
             <button
               type="button"
               onClick={() => setShowCustom(false)}
-              className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-600 transition-colors mb-5"
+              className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-600 transition-colors mb-5"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M15 18l-6-6 6-6" />
@@ -184,7 +184,7 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={handleSaveCustom}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 active:scale-[0.98] transition-all"
+                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 active:scale-[0.98] transition-all"
               >
                 Einstellungen speichern
               </button>
