@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-28T00:00:00.000Z",
+  "title": "Design System: GrünCheck",
+  "extensions": {
+    "colorMeta": {
+      "solargruen": {
+        "role": "primary",
+        "displayName": "Solargrün",
+        "canonical": "oklch(59.6% 0.145 163.225)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(69.6% 0.17 162.48)",
+          "oklch(84.5% 0.143 164.978)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "solargruen-tief": {
+        "role": "primary",
+        "displayName": "Solargrün Tief",
+        "canonical": "oklch(50.8% 0.118 165.612)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(69.6% 0.17 162.48)",
+          "oklch(84.5% 0.143 164.978)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "solargruen-signal": {
+        "role": "primary",
+        "displayName": "Solargrün Signal",
+        "canonical": "oklch(69.6% 0.17 162.48)",
+        "tonalRamp": [
+          "oklch(26.2% 0.051 172.552)",
+          "oklch(37.8% 0.077 168.94)",
+          "oklch(43.2% 0.095 166.913)",
+          "oklch(50.8% 0.118 165.612)",
+          "oklch(59.6% 0.145 163.225)",
+          "oklch(69.6% 0.17 162.48)",
+          "oklch(84.5% 0.143 164.978)",
+          "oklch(97.9% 0.021 166.113)"
+        ]
+      },
+      "bernstein": {
+        "role": "secondary",
+        "displayName": "Bernstein — Signalfarbe Photovoltaik",
+        "canonical": "oklch(66.6% 0.179 58.318)",
+        "tonalRamp": [
+          "oklch(27.9% 0.077 45.635)",
+          "oklch(41.4% 0.112 45.904)",
+          "oklch(47.3% 0.137 46.201)",
+          "oklch(55.5% 0.163 48.998)",
+          "oklch(66.6% 0.179 58.318)",
+          "oklch(76.9% 0.188 70.08)",
+          "oklch(87.9% 0.169 91.605)",
+          "oklch(98.7% 0.022 95.277)"
+        ]
+      },
+      "himmel": {
+        "role": "secondary",
+        "displayName": "Himmel — Signalfarbe Wärmepumpe",
+        "canonical": "oklch(58.8% 0.158 241.966)",
+        "tonalRamp": [
+          "oklch(29.3% 0.066 243.157)",
+          "oklch(39.1% 0.09 240.876)",
+          "oklch(44.3% 0.11 240.79)",
+          "oklch(50% 0.134 242.749)",
+          "oklch(58.8% 0.158 241.966)",
+          "oklch(68.5% 0.169 237.323)",
+          "oklch(82.8% 0.111 230.318)",
+          "oklch(97.7% 0.013 236.62)"
+        ]
+      },
+      "graphit-900": {
+        "role": "neutral",
+        "displayName": "Graphit 900 — Überschriften und dunkle Bänder",
+        "canonical": "oklch(21% 0.006 285.885)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(37% 0.013 285.805)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(70.5% 0.015 286.067)",
+          "oklch(92% 0.004 286.32)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "graphit-500": {
+        "role": "neutral",
+        "displayName": "Graphit 500 — der Arbeitston für Sekundärtext",
+        "canonical": "oklch(55.2% 0.016 285.938)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(37% 0.013 285.805)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(70.5% 0.015 286.067)",
+          "oklch(92% 0.004 286.32)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "leinen": {
+        "role": "neutral",
+        "displayName": "Leinen — zweite Flächenfarbe",
+        "canonical": "oklch(98.5% 0 0)",
+        "tonalRamp": [
+          "oklch(14.1% 0.005 285.823)",
+          "oklch(21% 0.006 285.885)",
+          "oklch(27.4% 0.006 286.033)",
+          "oklch(37% 0.013 285.805)",
+          "oklch(55.2% 0.016 285.938)",
+          "oklch(70.5% 0.015 286.067)",
+          "oklch(92% 0.004 286.32)",
+          "oklch(98.5% 0 0)"
+        ]
+      },
+      "papier": {
+        "role": "neutral",
+        "displayName": "Papier — Grundfläche",
+        "canonical": "#ffffff"
+      },
+      "warnrot": {
+        "role": "tertiary",
+        "displayName": "Warnrot — nur Kante und Fehlerzeile, nie Fläche",
+        "canonical": "oklch(63.7% 0.237 25.331)",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(44.4% 0.177 26.899)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(97.1% 0.013 17.38)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Ein einzelnes Wort als Sektionsmarke. Aktuell nur „Einsparrechner\" auf grünem Grund." },
+      "headline": { "displayName": "Headline", "purpose": "Die H1 jeder Seite, 16–18 Zeichen breit, mit text-balance." },
+      "title": { "displayName": "Title", "purpose": "Sektionsüberschriften (H2), auf 20 Zeichen Breite begrenzt." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "Kartenüberschriften, Schritt-Titel, Akkordeon-Kopfzeilen (H3)." },
+      "body": { "displayName": "Body", "purpose": "Einleitungs- und Erklärabsätze, 46–52 Zeichen breit." },
+      "body-small": { "displayName": "Body Small", "purpose": "Der eigentliche Arbeitstext: Vorteilslisten, Formularhilfen, FAQ-Antworten, Fußzeile. Bis 60 Zeichen." },
+      "label": { "displayName": "Label", "purpose": "Die Augenbraue über jeder Sektion und jedem Formularschritt, in Solargrün-Versalien." },
+      "mono": { "displayName": "Mono", "purpose": "Referenznummern (GC-XXXXX). Nirgends sonst." }
+    },
+    "shadows": [
+      { "name": "schwebende-karte", "value": "0 24px 80px -16px rgba(0,0,0,0.1)", "purpose": "Formularkarte und Rechnerkarte — die zentralen Arbeitsflächen." },
+      { "name": "schwebendes-widget", "value": "0 24px 60px -16px rgba(0,0,0,0.1)", "purpose": "Das Anbieter-Suchwidget im Hero." },
+      { "name": "menue", "value": "0 20px 40px -10px rgba(0,0,0,0.12)", "purpose": "Das mobile Navigationspanel." },
+      { "name": "banner", "value": "0 24px 80px -16px rgba(0,0,0,0.18)", "purpose": "Cookie-Banner; minimal kräftiger, weil er alles überlagert." },
+      { "name": "bildpanel", "value": "0 24px 80px -28px rgba(0,0,0,0.45)", "purpose": "Gerundete Fotoflächen — dunkler und enger, damit das Bild vom Grund abhebt." },
+      { "name": "button-auf-dunkel", "value": "0 8px 24px rgba(0,0,0,0.15)", "purpose": "Der weiße CTA auf grünem Band; der einzige Button mit Schatten." },
+      { "name": "auswahl-halo", "value": "0 0 0 4px rgba(16,185,129,0.08)", "purpose": "Grüner Hauch um die ausgewählte Rechner-Option." },
+      { "name": "akzent-kachel", "value": "0 8px 24px -4px rgba(16,185,129,0.35)", "purpose": "Das hervorgehobene Ergebnisfeld im Einsparrechner — der einzige eingefärbte Schatten." },
+      { "name": "karte-hover", "value": "0 8px 32px -8px rgba(16,185,129,0.12)", "purpose": "Hover auf den großen Rechner-Auswahlkarten." }
+    ],
+    "motion": [
+      { "name": "ease-reveal", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Einblendungen und Einstiegsanimationen; stark abbremsend." },
+      { "name": "duration-state", "value": "150ms", "purpose": "Hover, Aktiv, Farbwechsel an interaktiven Flächen." },
+      { "name": "duration-accordion", "value": "300ms", "purpose": "FAQ-Öffnung über grid-template-rows 0fr → 1fr." },
+      { "name": "duration-progress", "value": "500ms", "purpose": "Nachziehender Fortschrittsbalken der Anfragestrecken." },
+      { "name": "duration-reveal", "value": "600ms", "purpose": "Scroll-Reveal (.reveal), 18px Versatz." },
+      { "name": "stagger-reveal", "value": "120ms", "purpose": "Staffelschritt zwischen benachbarten Reveal-Elementen (reveal-delay-1/2/3)." },
+      { "name": "press", "value": "scale(0.98)", "purpose": "Systemweites Einsinken beim Drücken; Karten nutzen scale(0.99)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" },
+      { "name": "xl", "value": "80rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Der Standard-CTA im Seiteninhalt. Solargrün-Fläche, Pfeil bei vorwärtsführenden Aktionen.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Jetzt starten<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 0.75rem; background-color: oklch(59.6% 0.145 163.225); color: #fff; font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; text-decoration: none; transition: background-color 150ms ease, transform 150ms ease; } .ds-btn-primary svg { width: 1rem; height: 1rem; } .ds-btn-primary:hover { background-color: oklch(50.8% 0.118 165.612); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(50.8% 0.118 165.612); outline-offset: 2px; } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Commit Button",
+      "kind": "button",
+      "refersTo": "button-commit",
+      "description": "Volle Breite, Solargrün Tief. Jede Aktion, die absendet oder einen Schritt abschließt.",
+      "html": "<button class=\"ds-btn-commit\" type=\"button\">Weiter<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-commit { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; padding: 0.875rem 1.5rem; border: none; border-radius: 0.75rem; background-color: oklch(50.8% 0.118 165.612); color: #fff; font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease; } .ds-btn-commit svg { width: 1rem; height: 1rem; } .ds-btn-commit:hover { background-color: oklch(43.2% 0.095 166.913); } .ds-btn-commit:focus-visible { outline: 2px solid oklch(50.8% 0.118 165.612); outline-offset: 2px; } .ds-btn-commit:active { transform: scale(0.98); } .ds-btn-commit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "On-Dark Button",
+      "kind": "button",
+      "refersTo": "button-on-dark",
+      "description": "Weiße Fläche mit Solargrün-Tief-Text. Ausschließlich auf dem grünen CTA-Band — der einzige Button mit Schatten.",
+      "html": "<div class=\"ds-on-dark-stage\"><a class=\"ds-btn-on-dark\" href=\"#\">Vergleich starten<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-on-dark-stage { background-color: oklch(59.6% 0.145 163.225); padding: 2rem; border-radius: 1rem; display: flex; justify-content: center; } .ds-btn-on-dark { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 0.75rem; background-color: #fff; color: oklch(50.8% 0.118 165.612); font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; font-size: 0.875rem; font-weight: 700; line-height: 1.25rem; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,0.15); transition: background-color 150ms ease, transform 150ms ease; } .ds-btn-on-dark svg { width: 1rem; height: 1rem; } .ds-btn-on-dark:hover { background-color: oklch(97.9% 0.021 166.113); } .ds-btn-on-dark:focus-visible { outline: 2px solid #fff; outline-offset: 3px; } .ds-btn-on-dark:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Option Card",
+      "kind": "custom",
+      "refersTo": "option-card",
+      "description": "Die zentrale Auswahlmechanik: ganze Fläche klickbar, 2px Kante, Sublabel für die Einordnung. Ruhezustand.",
+      "html": "<button class=\"ds-option-card\" type=\"button\"><span class=\"ds-option-card__text\"><span class=\"ds-option-card__label\">2.000 Liter</span><span class=\"ds-option-card__sub\">≈ mittleres Haus</span></span></button>",
+      "css": ".ds-option-card { display: block; width: 100%; text-align: left; padding: 1rem 1.25rem; border: 2px solid oklch(96.7% 0.001 286.375); border-radius: 1rem; background-color: #fff; font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease; } .ds-option-card__text { display: flex; flex-direction: column; gap: 0.25rem; } .ds-option-card__label { font-size: 0.875rem; font-weight: 500; color: oklch(37% 0.013 285.805); } .ds-option-card__sub { font-size: 0.75rem; color: oklch(55.2% 0.016 285.938); } .ds-option-card:hover { border-color: oklch(90.5% 0.093 164.15); background-color: color-mix(in oklab, oklch(97.9% 0.021 166.113) 40%, #fff); } .ds-option-card:focus-visible { outline: 2px solid oklch(69.6% 0.17 162.48); outline-offset: 2px; } .ds-option-card:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Option Card — Ausgewählt",
+      "kind": "custom",
+      "refersTo": "option-card-selected",
+      "description": "Ausgewählter Zustand: Signal-Kante, Schleier-Fläche, Häkchenkreis rechts, im Rechner zusätzlich der Auswahl-Halo.",
+      "html": "<button class=\"ds-option-card-selected\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-option-card-selected__text\"><span class=\"ds-option-card-selected__label\">2.000 Liter</span><span class=\"ds-option-card-selected__sub\">≈ mittleres Haus</span></span><span class=\"ds-option-card-selected__check\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span></button>",
+      "css": ".ds-option-card-selected { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; width: 100%; text-align: left; padding: 1rem 1.25rem; border: 2px solid oklch(69.6% 0.17 162.48); border-radius: 1rem; background-color: oklch(97.9% 0.021 166.113); box-shadow: 0 0 0 4px rgba(16,185,129,0.08); font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; cursor: pointer; } .ds-option-card-selected__text { display: flex; flex-direction: column; gap: 0.25rem; } .ds-option-card-selected__label { font-size: 0.875rem; font-weight: 500; color: oklch(21% 0.006 285.885); } .ds-option-card-selected__sub { font-size: 0.75rem; color: oklch(59.6% 0.145 163.225); } .ds-option-card-selected__check { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 9999px; background-color: oklch(69.6% 0.17 162.48); color: #fff; } .ds-option-card-selected__check svg { width: 0.75rem; height: 0.75rem; } .ds-option-card-selected:focus-visible { outline: 2px solid oklch(50.8% 0.118 165.612); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Gefüllt statt umrandet-leer: Leinen-Fläche, 2px Kante. Im Fokus wird die Fläche weiß und die Kante grün — das Feld öffnet sich.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"ds-plz\">Ihre Postleitzahl</label><input class=\"ds-field__input\" id=\"ds-plz\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" placeholder=\"z.B. 90402\"><p class=\"ds-field__hint\">Wir suchen Anbieter in einem Umkreis von 50 km.</p></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.375rem; font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; } .ds-field__label { font-size: 0.875rem; font-weight: 500; color: oklch(37% 0.013 285.805); } .ds-field__input { width: 100%; padding: 0.75rem 1rem; border: 2px solid oklch(96.7% 0.001 286.375); border-radius: 0.75rem; background-color: oklch(98.5% 0 0); color: oklch(21% 0.006 285.885); font-family: inherit; font-size: 0.875rem; transition: border-color 150ms ease, background-color 150ms ease; } .ds-field__input::placeholder { color: oklch(70.5% 0.015 286.067); } .ds-field__input:focus { outline: none; background-color: #fff; border-color: oklch(76.5% 0.177 163.223); } .ds-field__hint { font-size: 0.75rem; color: oklch(55.2% 0.016 285.938); }"
+    },
+    {
+      "name": "Progress Stepper",
+      "kind": "custom",
+      "refersTo": "progress-stepper",
+      "description": "Signature der Anfragestrecken: Zurück-Link, Kategorielabel, Schrittzähler in tabular-nums, darunter die nachziehende Spur.",
+      "html": "<div class=\"ds-progress\"><div class=\"ds-progress__row\"><button class=\"ds-progress__back\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M12 19l-7-7 7-7\"/></svg>Zurück</button><span class=\"ds-progress__cat\">Photovoltaik</span><span class=\"ds-progress__count\">Schritt 4 von 13</span></div><div class=\"ds-progress__track\" role=\"progressbar\" aria-valuenow=\"4\" aria-valuemin=\"1\" aria-valuemax=\"13\"><div class=\"ds-progress__fill\"></div></div></div>",
+      "css": ".ds-progress { display: flex; flex-direction: column; gap: 0.75rem; font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; } .ds-progress__row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; } .ds-progress__back { display: inline-flex; align-items: center; gap: 0.25rem; border: none; background: none; padding: 0; font-family: inherit; font-size: 0.75rem; color: oklch(55.2% 0.016 285.938); cursor: pointer; transition: color 150ms ease; } .ds-progress__back svg { width: 0.875rem; height: 0.875rem; } .ds-progress__back:hover { color: oklch(44.2% 0.017 285.786); } .ds-progress__cat { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(59.6% 0.145 163.225); } .ds-progress__count { font-size: 0.75rem; color: oklch(55.2% 0.016 285.938); font-variant-numeric: tabular-nums; } .ds-progress__track { width: 100%; height: 0.375rem; border-radius: 9999px; background-color: oklch(96.7% 0.001 286.375); overflow: hidden; } .ds-progress__fill { width: 31%; height: 100%; border-radius: 9999px; background-color: oklch(69.6% 0.17 162.48); transition: width 500ms ease-out; }"
+    },
+    {
+      "name": "Eyebrow Label",
+      "kind": "chip",
+      "refersTo": "eyebrow-label",
+      "description": "Die Augenbraue über jeder Sektion und jedem Formularschritt. Steht nie allein — direkt darunter folgt die Überschrift.",
+      "html": "<div class=\"ds-eyebrow-block\"><p class=\"ds-eyebrow\">So einfach geht's</p><h2 class=\"ds-eyebrow-heading\">In 3 Schritten zum richtigen Anbieter</h2></div>",
+      "css": ".ds-eyebrow-block { font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; } .ds-eyebrow { margin: 0 0 0.75rem; font-size: 0.75rem; font-weight: 600; line-height: 1; letter-spacing: 0.1em; text-transform: uppercase; color: oklch(59.6% 0.145 163.225); } .ds-eyebrow-heading { margin: 0; max-width: 20ch; font-size: 2.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; color: oklch(21% 0.006 285.885); }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Kopfnavigation: ruhiges Graphit 500, Hover legt eine Leinen-Fläche unter den Link.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__link\" href=\"#\">Photovoltaik</a><a class=\"ds-nav__link\" href=\"#\">Wärmepumpen</a><a class=\"ds-nav__link\" href=\"#\">Energieberatung</a><a class=\"ds-nav__cta\" href=\"#\">Anbieter finden</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 0.25rem; font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; } .ds-nav__link { padding: 0.5rem 0.875rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; color: oklch(55.2% 0.016 285.938); text-decoration: none; transition: color 150ms ease, background-color 150ms ease; } .ds-nav__link:hover { color: oklch(21% 0.006 285.885); background-color: oklch(98.5% 0 0); } .ds-nav__link:focus-visible { outline: 2px solid oklch(59.6% 0.145 163.225); outline-offset: 2px; } .ds-nav__cta { margin-left: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 0.5rem; background-color: oklch(50.8% 0.118 165.612); color: #fff; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: background-color 150ms ease, transform 150ms ease; } .ds-nav__cta:hover { background-color: oklch(43.2% 0.095 166.913); } .ds-nav__cta:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq-row",
+      "description": "Akkordeonzeile: Haarlinie als Trenner, Plus-Kreis rechts, der sich beim Öffnen grün füllt und 45° zum Kreuz dreht.",
+      "html": "<div class=\"ds-faq\"><button class=\"ds-faq__row\" type=\"button\" aria-expanded=\"false\"><span class=\"ds-faq__q\">Was kostet der Vergleich auf GrünCheck?</span><span class=\"ds-faq__icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span></button><button class=\"ds-faq__row ds-faq__row--open\" type=\"button\" aria-expanded=\"true\"><span class=\"ds-faq__q\">Wie funktioniert GrünCheck?</span><span class=\"ds-faq__icon ds-faq__icon--open\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span></button><p class=\"ds-faq__a\">Sie wählen die Kategorie, geben Ihre Postleitzahl ein und erhalten passende, geprüfte Anbieter aus Ihrer Region.</p></div>",
+      "css": ".ds-faq { font-family: 'Outfit Variable', Outfit, system-ui, sans-serif; } .ds-faq__row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: 100%; padding: 1.25rem 0; border: none; border-bottom: 1px solid oklch(96.7% 0.001 286.375); background: none; text-align: left; cursor: pointer; } .ds-faq__q { font-size: 0.875rem; font-weight: 600; line-height: 1.375; color: oklch(27.4% 0.006 286.033); transition: color 150ms ease; } .ds-faq__row:hover .ds-faq__q { color: oklch(21% 0.006 285.885); } .ds-faq__row:focus-visible { outline: 2px solid oklch(59.6% 0.145 163.225); outline-offset: 2px; } .ds-faq__icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 1.75rem; height: 1.75rem; border: 2px solid oklch(92% 0.004 286.32); border-radius: 9999px; color: oklch(70.5% 0.015 286.067); transition: all 200ms ease; } .ds-faq__icon svg { width: 0.75rem; height: 0.75rem; } .ds-faq__row:hover .ds-faq__icon { border-color: oklch(70.5% 0.015 286.067); } .ds-faq__icon--open { background-color: oklch(59.6% 0.145 163.225); border-color: oklch(59.6% 0.145 163.225); color: #fff; transform: rotate(45deg); } .ds-faq__a { margin: 0; padding: 0 0 1.25rem; max-width: 60ch; font-size: 0.875rem; line-height: 1.625; color: oklch(55.2% 0.016 285.938); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Das Prüfsiegel",
+    "overview": "GrünCheck sieht aus wie ein geprüftes Dokument, nicht wie ein Verkaufsprospekt. Die Seite arbeitet mit einer fast leeren Fläche — Papierweiß und Leinen im Wechsel, Graphit für alles Geschriebene — und setzt Grün wie einen Stempel: sparsam, an genau den Stellen, an denen etwas bestätigt, ausgewählt, abgeschlossen oder freigegeben wird. Ein Häkchen, ein ausgewählter Zustand, ein Fortschrittsbalken, ein Absenden-Button. Wo nichts bestätigt wird, ist auch kein Grün.\n\nDie Haltung ist ruhig und zugleich warm. Ruhig heißt: keine Rabatt-Badges, keine Countdowns, keine Ausrufezeichen, keine visuelle Dringlichkeit — die Anti-Referenz sind die lauten Lead-Portale, gegen die sich das Produkt bewusst stellt. Warm heißt: großzügige Radien, echte Fotografie von Häusern und Menschen statt Stock-Abstraktion, weiche große Schatten wie diffuses Tageslicht — die zweite Anti-Referenz ist die kalte Konzern-Ästhetik der großen Energieversorger. Das System sitzt bewusst zwischen beidem: strukturell nüchtern, im Ton freundlich.\n\nDie Dichte ist niedrig und bleibt es. Sektionen atmen mit 6rem Innenabstand, Fließtext bricht bei 46–52 Zeichen, Auswahlflächen sind so groß, dass der Daumen sie ohne Zielen trifft. Das ist keine Zierde: die Kernstrecken sind zwei- bis dreizehnstufige Formulare, die auf dem Sofa am Handy ausgefüllt werden, oft von Menschen jenseits der 45. Bedienbarkeit ist hier das ästhetische Argument.",
+    "keyCharacteristics": [
+      "Grün ausschließlich als Bestätigungsfarbe — nie als Dekoration",
+      "Papierweiß/Leinen im Sektionswechsel, dunkle Bänder nur als Zäsur",
+      "Kanten tragen die Struktur, Schatten sind schwebenden Ebenen vorbehalten",
+      "Radien wachsen mit der Fläche: 0.5rem am Nav-Link, 2.5rem an der Formularkarte",
+      "Eine Schriftfamilie (Outfit) über das gesamte System, Hierarchie nur über Größe und Gewicht",
+      "Auswahl passiert flächig — ganze Karten, keine 16px-Radiobuttons"
+    ],
+    "rules": [
+      { "name": "Die Ein-Stimmen-Regel", "body": "Grün ist die einzige Farbe, die handeln darf. Jede klickbare Zusage ist grün; Bernstein und Himmel markieren ausschließlich, worüber gerade gesprochen wird. Ein bernsteinfarbener Button existiert in diesem System nicht.", "section": "colors" },
+      { "name": "Die Siegel-Regel", "body": "Grün wird gesetzt, nicht verteilt. Es erscheint dort, wo etwas bestätigt wird — Häkchen, ausgewählter Zustand, Fortschritt, Absenden, Erfolg. Auf einer ruhenden Inhaltsseite bleibt der Grünanteil unter etwa 10 % der Fläche.", "section": "colors" },
+      { "name": "Die Paar-Regel", "body": "Getönte Flächen kommen immer als Paar: Schleier (-50) als Füllung, Kante (-100) als Rand. Eine getönte Fläche ohne ihre Kante wirkt in diesem System unfertig.", "section": "colors" },
+      { "name": "Die Augenbrauen-Regel", "body": "Keine Sektion und kein Formularschritt beginnt mit einer nackten Überschrift. Darüber steht immer ein Label in Solargrün, Versalien, tracking-widest — es sagt, wo man ist, bevor die Überschrift sagt, worum es geht.", "section": "typography" },
+      { "name": "Die Zeilenlängen-Regel", "body": "Jeder Textblock bekommt eine ch-Grenze, keine px-Grenze: 46–52ch für Fließtext, ≤60ch für Sekundärtext, 16–20ch für Überschriften. Ein Absatz ohne max-w-[…ch] ist ein Fehler, kein Stil.", "section": "typography" },
+      { "name": "Die Ein-Familien-Regel", "body": "Es gibt keinen zweiten Schriftschnitt für Akzente. Wer Betonung braucht, nimmt Gewicht (600/700), Größe oder Solargrün — nicht eine andere Schrift.", "section": "typography" },
+      { "name": "Die Wechselband-Regel", "body": "Sektionen wechseln zwischen Papier und Leinen (bzw. sky-50/40 in den Services). Dunkle Bänder — Graphit 900 für Kennzahlen, Solargrün für das CTA, Graphit 950 für den Footer — sind Zäsuren und stehen nie zwei hintereinander.", "section": "layout" },
+      { "name": "Die Anti-Drilling-Regel", "body": "Drei gleich große Karten nebeneinander sind die Ausnahme, nicht das Layoutmittel. Wo Inhalte ungleich wichtig sind, zeigt das Raster das auch (48fr/52fr, 40fr/60fr).", "section": "layout" },
+      { "name": "Die Reduced-Motion-Regel", "body": "Jede Einblendung liegt hinter @media (prefers-reduced-motion: reduce) und endet dort im Endzustand. Eine Animation, die diesen Schutz nicht hat, gehört nicht ins System.", "section": "layout" },
+      { "name": "Die Schwebe-Regel", "body": "Ein Schatten behauptet, dass ein Element über der Seite liegt. Liegt es nicht darüber, bekommt es eine Kante. Schatten als bloße Hervorhebung gibt es nicht.", "section": "elevation" },
+      { "name": "Die Weichheits-Regel", "body": "Schatten sind immer weit und weich (Unschärfe ≥ 20px, Deckung ≤ 0.18 auf Hell) und immer mit negativem Spread. Ein harter, enger Schatten wirkt in diesem System sofort fremd.", "section": "elevation" },
+      { "name": "Die Radien-Treppe", "body": "Der Radius folgt der Fläche: 0.5 → 0.75 → 1 → 1.75 → 2 → 2.5rem. Eine kleine Fläche mit großem Radius (oder umgekehrt) bricht die Treppe und wirkt wie ein Fremdkörper.", "section": "shapes" },
+      { "name": "Die Zwei-Pixel-Regel", "body": "Was man anfassen kann, hat 2px Kante. Was nur trennt, hat 1px.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do jede Aktion in Solargrün Tief (emerald-700) setzen und den Hover eine Stufe tiefer (emerald-800) — das ist die einzige Buttonfarbe für Zusagen im gesamten System.",
+      "Do Auswahl flächig bauen: ganze Karte klickbar, 2px Kante, Häkchenkreis im ausgewählten Zustand. Radiobuttons und Checkboxen im Systemlook gibt es nur dort, wo Mehrfachauswahl fachlich zwingend ist.",
+      "Do getönte Flächen immer als Paar setzen (-50 Füllung + -100 Kante).",
+      "Do jedem Textblock eine ch-Grenze geben (46–52ch Fließtext, ≤60ch Sekundärtext).",
+      "Do jede Sektion mit einem Solargrün-Versallabel eröffnen, dann die Überschrift.",
+      "Do neue Sektionen in den Wechsel Papier/Leinen einfügen und dunkle Bänder als Zäsur einzeln stehen lassen.",
+      "Do Touch-Ziele großzügig halten (≥ 44px Höhe, in Formularen faktisch 56px) — die Strecken werden am Handy ausgefüllt.",
+      "Do Bewegung hinter prefers-reduced-motion absichern und im Endzustand enden lassen."
+    ],
+    "donts": [
+      "Don't Bernstein oder Himmel auf Buttons, Links oder Fortschritt einsetzen. Kategoriefarben identifizieren, sie handeln nie.",
+      "Don't Karten im Seitenfluss Schatten geben. Schatten heißt „schwebt über der Seite\" — alles andere bekommt eine Kante.",
+      "Don't harte, enge Schatten verwenden (Unschärfe < 20px, Deckung > 0.18 auf Hell).",
+      "Don't eine zweite Schriftfamilie einführen. Betonung entsteht über Gewicht, Größe oder Solargrün.",
+      "Don't drei gleich große Karten nebeneinander als Standardlayout nehmen; asymmetrische Zweispalter sind die Norm.",
+      "Don't Fokusindikatoren entfernen. focus:outline-none ist nur zulässig, wenn ein sichtbarer Ersatz danebensteht — bei Eingabefeldern der Wechsel auf weiße Fläche mit emerald-400-Kante.",
+      "Don't Dringlichkeitsmuster bauen: Countdowns, „nur noch heute\"-Badges, blinkende Hinweise, rote Alarmflächen. Sie widersprechen dem North Star direkt.",
+      "Don't Komponenten entwerfen, die Belege voraussetzen, die es nicht gibt — Sternebewertungs-Widgets, Testimonial-Karussells, Partnerlogo-Wände, Zähler mit „Vergleiche heute\". Ohne echte Daten erzeugen sie erfundene Beweise (siehe PRODUCT.md, „Evidence on Hand\").",
+      "Don't neue Farben außerhalb dieser Palette einführen. Der aktuell ungenutzte ContactForm.tsx mit blue-500 und gray-300 ist Starter-Rest, kein Präzedenzfall."
+    ]
+  }
+}
