@@ -440,6 +440,7 @@ export default function HeatPumpQuoteForm() {
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [referenceNumber] = useState<string>(() => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     return (
@@ -476,6 +477,7 @@ export default function HeatPumpQuoteForm() {
       return;
     }
     setIsSubmitting(true);
+    setSubmitError(false);
     try {
       const res = await fetch('/api/anfrage-waermepumpe', {
         method: 'POST',
@@ -484,7 +486,12 @@ export default function HeatPumpQuoteForm() {
       });
       if (!res.ok) throw new Error('Server error');
     } catch (e) {
+      // Kein Wechsel zum Erfolgs-Screen: sonst geht die Anfrage unbemerkt verloren.
+      // Die Eingaben bleiben im State, der Button dient als "Erneut senden".
       console.error(e);
+      setSubmitError(true);
+      setIsSubmitting(false);
+      return;
     }
     setIsSubmitting(false);
     trackEvent(GA_EVENTS.FORM_SUBMIT, { form_type: 'heatpump' });
@@ -821,6 +828,26 @@ export default function HeatPumpQuoteForm() {
                   )}
                 </div>
 
+                {submitError && (
+                  <div className="rounded-xl border-2 border-red-200 bg-red-50 px-4 py-3" role="alert">
+                    <p className="text-sm font-bold text-red-900 flex items-center gap-2">
+                      <WarningIcon />
+                      Ihre Anfrage konnte nicht gesendet werden
+                    </p>
+                    <p className="text-xs text-red-800 leading-relaxed mt-1.5">
+                      Ihre Eingaben sind gespeichert — bitte versuchen Sie es erneut.
+                      Falls es weiterhin nicht klappt, erreichen Sie uns direkt unter{' '}
+                      <a
+                        href="mailto:info@gruencheck.de"
+                        className="font-semibold underline underline-offset-2"
+                      >
+                        info@gruencheck.de
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
+
                 <button
                   type="button"
                   onClick={handleSubmit}
@@ -834,7 +861,7 @@ export default function HeatPumpQuoteForm() {
                     </>
                   ) : (
                     <>
-                      Kostenlose Angebote erhalten
+                      {submitError ? 'Erneut senden' : 'Kostenlose Angebote erhalten'}
                       <ArrowRightIcon />
                     </>
                   )}
