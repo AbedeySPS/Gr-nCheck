@@ -13,9 +13,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
-.env
-.env.production
+# environment variables — alle Varianten, nur die Vorlage wird eingecheckt
+.env*
+!.env.example
 
 # macOS-specific files
 .DS_Store
@@ -26,3 +26,9 @@ pnpm-debug.log*
 
 # Lighthouse / PageSpeed reports
 Lighthouse_score/
+
+# KI-Tooling: lokale Hook-Konfiguration und eingebundene Skills (~5,6 MB).
+# Gehört nicht zur Anwendung und wird pro Maschine vom jeweiligen Tool installiert.
+.agents/
+.claude/
+.codex/
