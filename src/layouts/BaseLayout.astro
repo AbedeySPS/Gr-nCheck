@@ -50,6 +50,14 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
 <!DOCTYPE html>
 <html lang="de">
 <head>
+  <!-- Google Tag Manager -->
+  <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W8LL2JF2');</script>
+  <!-- End Google Tag Manager -->
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{fullTitle}</title>
@@ -79,6 +87,11 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
   ))}
 </head>
 <body class="min-h-screen bg-white text-zinc-900 antialiased font-sans">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8LL2JF2"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <slot />
   <CookieBanner client:load />
   <AnalyticsInit />
@@ -99,5 +112,8 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
+<!-- impeccable-live-start -->
+<script is:inline src="http://localhost:8400/live.js?token=2e34ace8-c672-436a-9807-baebb65d91c8"></script>
+<!-- impeccable-live-end -->
 </body>
 </html>
