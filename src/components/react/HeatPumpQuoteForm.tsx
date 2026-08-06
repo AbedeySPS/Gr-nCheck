@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { trackEvent, GA_EVENTS } from '../../lib/analytics';
+import { trackEvent, GA_EVENTS, pushDataLayer, DL_EVENTS } from '../../lib/analytics';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -495,11 +495,22 @@ export default function HeatPumpQuoteForm() {
     }
     setIsSubmitting(false);
     trackEvent(GA_EVENTS.FORM_SUBMIT, { form_type: 'heatpump' });
+    pushDataLayer(DL_EVENTS.ANFRAGE_SUBMIT, {
+      kategorie: 'waermepumpe',
+      einstieg: window.location.pathname,
+      referenz: referenceNumber,
+    });
     setShowSuccess(true);
   }
 
   function handleOptionSelect(field: keyof FormData, value: string) {
-    if (currentStep === 1) trackEvent(GA_EVENTS.FORM_START, { form_type: 'heatpump' });
+    if (currentStep === 1) {
+      trackEvent(GA_EVENTS.FORM_START, { form_type: 'heatpump' });
+      pushDataLayer(DL_EVENTS.ANFRAGE_START, {
+        kategorie: 'waermepumpe',
+        einstieg: window.location.pathname,
+      });
+    }
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors({});
     setTimeout(() => {

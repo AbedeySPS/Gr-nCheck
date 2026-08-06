@@ -6,21 +6,20 @@
 ---
 <script>
   function bootAnalytics() {
-    import('../../lib/analytics').then(({ initializeAnalytics, trackPageView, trackEvent, isAnalyticsAllowed, GA_EVENTS }) => {
-      // Beim Seitenload: tracken wenn Consent bereits vorhanden
+    import('../../lib/analytics').then(({ initializeAnalytics, trackPageView, trackEvent, isAnalyticsAllowed, updateConsentMode, getConsentPrefs, GA_EVENTS }) => {
+      // Beim Seitenload: gespeicherten Consent an GTM/Google Ads melden.
+      // Der Default (alles "denied") steht im BaseLayout vor dem GTM-Snippet —
+      // wiederkehrende Besucher bekommen hier ihre Entscheidung zurück.
+      updateConsentMode(getConsentPrefs());
       initializeAnalytics();
       trackPageView();
 
       // Wenn User im Cookie-Banner Consent erteilt oder widerruft:
       window.addEventListener('gruencheck:consent-updated', () => {
+        updateConsentMode(getConsentPrefs());
         if (isAnalyticsAllowed()) {
           initializeAnalytics();
           trackPageView();
-        } else {
-          // Consent widerrufen → GA4 Consent Mode auf denied setzen
-          (window as any).gtag?.('consent', 'update', {
-            analytics_storage: 'denied',
-          });
         }
       });
 

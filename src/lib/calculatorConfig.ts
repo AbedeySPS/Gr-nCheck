@@ -3,6 +3,8 @@
 // Alle Rechenparameter, Schritt-Definitionen und Optionen zentral hier pflegen.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { ANFRAGE_HREFS } from './constants';
+
 // ── Rechenparameter ───────────────────────────────────────────────────────────
 
 /** Photovoltaik Rechenparameter */
@@ -185,8 +187,8 @@ export const CONSUMPTION_OPTIONS: Record<string, StepOption[]> = {
 
 /** Wohin "Jetzt Angebot erhalten" verlinkt */
 export const CTA_HREFS = {
-  pv: '/anfrage',
-  heatpump: '/anfrage-waermepumpe',
+  pv: ANFRAGE_HREFS.photovoltaik,
+  heatpump: ANFRAGE_HREFS.waermepumpe,
 } as const;
 
 // ── Rechenlogik ───────────────────────────────────────────────────────────────

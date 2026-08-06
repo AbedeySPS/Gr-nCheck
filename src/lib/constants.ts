@@ -16,6 +16,23 @@ export const NAV_ITEMS = [
   { label: 'So funktioniert\'s', href: '/#wie-es-funktioniert' },
 ] as const;
 
+// ── Anfrage-Routen ──
+// Eine Kategorie = eine Absende-URL. `uebersicht` ist reine Kategorie-Auswahl
+// und wird nie abgesendet — wichtig für eindeutige Conversion-Zuordnung in GTM.
+export const ANFRAGE_HREFS = {
+  uebersicht: '/anfrage',
+  photovoltaik: '/anfrage-photovoltaik',
+  waermepumpe: '/anfrage-waermepumpe',
+  energieberatung: '/anfrage-energieberatung',
+} as const;
+
+/** Service-ID (siehe SERVICES) → passende Anfrage-URL */
+export const SERVICE_ANFRAGE_HREFS: Record<string, string> = {
+  solar: ANFRAGE_HREFS.photovoltaik,
+  waermepumpe: ANFRAGE_HREFS.waermepumpe,
+  energieberatung: ANFRAGE_HREFS.energieberatung,
+};
+
 // ── Services ──
 export const SERVICES = [
   {

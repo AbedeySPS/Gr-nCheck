@@ -39,12 +39,16 @@ export function initializeAnalytics(): void {
   if (!isAnalyticsAllowed() || initialized) return;
   initialized = true;
 
-  // dataLayer & gtag stub initialisieren
+  // dataLayer & gtag stub initialisieren.
+  // Ein bereits vorhandenes window.gtag (Consent-Mode-Stub aus dem BaseLayout)
+  // wird NICHT überschrieben — sonst gingen die Consent-Defaults verloren.
   (window as any).dataLayer = (window as any).dataLayer ?? [];
-  function gtag(..._args: unknown[]) {
-    (window as any).dataLayer.push(arguments);
+  if (typeof (window as any).gtag !== 'function') {
+    (window as any).gtag = function gtag(..._args: unknown[]) {
+      (window as any).dataLayer.push(arguments);
+    };
   }
-  (window as any).gtag = gtag;
+  const gtag = (window as any).gtag as (...args: unknown[]) => void;
 
   gtag('js', new Date());
   gtag('config', GA_ID, {
@@ -97,3 +101,68 @@ export const GA_EVENTS = {
   CALCULATOR_COMPLETE: 'calculator_complete',
   CTA_CLICK: 'cta_click',
 } as const;
+
+// ── GTM dataLayer ─────────────────────────────────────────────────────────────
+// Unabhängig von GA4/PUBLIC_GA_MEASUREMENT_ID — der GTM-Container ist immer
+// geladen und entscheidet selbst (Consent Mode), welche Tags feuern dürfen.
+// WICHTIG: Keine personenbezogenen Daten (Name, E-Mail, Telefon, PLZ) pushen.
+
+/** Pusht ein Event als sauberes Objekt in den GTM-dataLayer. */
+export function pushDataLayer(
+  event: string,
+  params?: Record<string, string | number | boolean>
+): void {
+  if (typeof window === 'undefined') return;
+  (window as any).dataLayer = (window as any).dataLayer ?? [];
+  (window as any).dataLayer.push({ event, ...params });
+}
+
+/** Event-Namen für GTM-Trigger (Custom Event). */
+export const DL_EVENTS = {
+  ANFRAGE_START: 'anfrage_start',
+  ANFRAGE_SUBMIT: 'anfrage_submit',
+} as const;
+
+/** Anfrage-Kategorien — identisch mit der DLV `kategorie` in GTM. */
+export type AnfrageKategorie = 'photovoltaik' | 'waermepumpe' | 'energieberatung';
+
+// ── Consent Mode v2 ───────────────────────────────────────────────────────────
+
+export interface ConsentPrefs {
+  analytics: boolean;
+  marketing: boolean;
+}
+
+/**
+ * Meldet die Consent-Entscheidung an GTM/Google Ads.
+ * Der Default (alles "denied") wird im BaseLayout vor dem GTM-Snippet gesetzt.
+ */
+export function updateConsentMode(prefs: ConsentPrefs): void {
+  if (typeof window === 'undefined') return;
+  (window as any).dataLayer = (window as any).dataLayer ?? [];
+  (window as any).gtag?.('consent', 'update', {
+    analytics_storage: prefs.analytics ? 'granted' : 'denied',
+    ad_storage: prefs.marketing ? 'granted' : 'denied',
+    ad_user_data: prefs.marketing ? 'granted' : 'denied',
+    ad_personalization: prefs.marketing ? 'granted' : 'denied',
+  });
+}
+
+/**
+ * Liest die gespeicherten Consent-Präferenzen.
+ * Fehlende Felder gelten als "denied" — deckt auch Bestandsbesucher ab,
+ * die noch keine Marketing-Kategorie gespeichert haben.
+ */
+export function getConsentPrefs(): ConsentPrefs {
+  try {
+    const saved = localStorage.getItem(CONSENT_KEY);
+    if (!saved) return { analytics: false, marketing: false };
+    const prefs = JSON.parse(saved)?.prefs;
+    return {
+      analytics: prefs?.analytics === true,
+      marketing: prefs?.marketing === true,
+    };
+  } catch {
+    return { analytics: false, marketing: false };
+  }
+}

@@ -7,6 +7,7 @@ import energyIconEmerald from '../../assets/icon-energy-3-emerald.webp?url';
 import solarServiceBg from '../../assets/startseite-solar-service-bg.webp?url';
 import heatPumpServiceBg from '../../assets/startseite-waermepumpe-service-bg.webp?url';
 import energyServiceBg from '../../assets/startseite-energieberatung-service-bg.webp?url';
+import { ANFRAGE_HREFS, SERVICE_ANFRAGE_HREFS } from '../../lib/constants';
 
 interface Service {
   id: string;
@@ -193,7 +194,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
                 ))}
               </ul>
 
-              <a href="/anfrage" class="btn-primary">
+              <a href={SERVICE_ANFRAGE_HREFS[service.id] ?? ANFRAGE_HREFS.uebersicht} class="btn-primary">
                 {service.title}-Anbieter finden
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -238,7 +239,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
 
                 <!-- Bottom: CTA -->
                 <a
-                  href="/anfrage"
+                  href={SERVICE_ANFRAGE_HREFS[service.id] ?? ANFRAGE_HREFS.uebersicht}
                   class:list={['text-sm font-semibold flex items-center gap-1.5 transition-opacity hover:opacity-70', accent.text]}
                 >
                   Jetzt vergleichen

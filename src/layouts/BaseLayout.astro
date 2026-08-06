@@ -50,6 +50,38 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
 <!DOCTYPE html>
 <html lang="de">
 <head>
+  <!-- Google Consent Mode v2 — MUSS vor dem GTM-Snippet stehen.
+       Default: alles verweigert. Der Cookie-Banner sendet danach ein
+       'consent update' (siehe src/lib/analytics.ts → updateConsentMode). -->
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+
+    // Wiederkehrende Besucher: gespeicherte Entscheidung synchron nachziehen,
+    // noch bevor gtm.js lädt. Fehlende Felder gelten als "denied".
+    try {
+      var saved = JSON.parse(localStorage.getItem('gruencheck_cookie_consent') || 'null');
+      if (saved && saved.prefs) {
+        gtag('consent', 'update', {
+          analytics_storage: saved.prefs.analytics === true ? 'granted' : 'denied',
+          ad_storage: saved.prefs.marketing === true ? 'granted' : 'denied',
+          ad_user_data: saved.prefs.marketing === true ? 'granted' : 'denied',
+          ad_personalization: saved.prefs.marketing === true ? 'granted' : 'denied'
+        });
+      }
+    } catch (e) {}
+  </script>
+
   <!-- Google Tag Manager -->
   <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -112,8 +144,5 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
-<!-- impeccable-live-start -->
-<script is:inline src="http://localhost:8400/live.js?token=2e34ace8-c672-436a-9807-baebb65d91c8"></script>
-<!-- impeccable-live-end -->
 </body>
 </html>

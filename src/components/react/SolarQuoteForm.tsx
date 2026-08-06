@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { trackEvent, GA_EVENTS } from '../../lib/analytics';
+import { trackEvent, GA_EVENTS, pushDataLayer, DL_EVENTS } from '../../lib/analytics';
 import solarIcon from '../../assets/icon-solar-2-emerald.webp?url';
 import heatPumpIcon from '../../assets/icon-heatpump-2-emerald.webp?url';
 import energyIcon from '../../assets/icon-energy-3-emerald.webp?url';
@@ -562,11 +562,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
   function handleBack() {
     setErrors({});
     if (currentStep === 1) {
-      if (initialScreen === 'form') {
-        window.location.href = '/anfrage';
-      } else {
-        setScreen('category');
-      }
+      window.location.href = '/anfrage';
     } else {
       setCurrentStep((prev) => prev - 1);
     }
@@ -607,11 +603,22 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
     }
     setIsSubmitting(false);
     trackEvent(GA_EVENTS.FORM_SUBMIT, { form_type: 'solar' });
+    pushDataLayer(DL_EVENTS.ANFRAGE_SUBMIT, {
+      kategorie: 'photovoltaik',
+      einstieg: window.location.pathname,
+      referenz: referenceNumber,
+    });
     setScreen('success');
   }
 
   function handleOptionSelect(field: keyof FormData, value: string) {
-    if (currentStep === 1) trackEvent(GA_EVENTS.FORM_START, { form_type: 'solar' });
+    if (currentStep === 1) {
+      trackEvent(GA_EVENTS.FORM_START, { form_type: 'solar' });
+      pushDataLayer(DL_EVENTS.ANFRAGE_START, {
+        kategorie: 'photovoltaik',
+        einstieg: window.location.pathname,
+      });
+    }
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors({});
     setTimeout(() => {
@@ -648,7 +655,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             title="Photovoltaik"
             description="Solaranlage mit oder ohne Batteriespeicher — jetzt Angebote vergleichen."
             available
-            onSelect={() => setScreen('form')}
+            href="/anfrage-photovoltaik"
           />
           <CategoryCard
             icon={<HeatIcon />}

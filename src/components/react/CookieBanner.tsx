@@ -5,6 +5,7 @@ type ConsentState = 'pending' | 'accepted' | 'rejected' | 'custom';
 interface CookiePreferences {
   necessary: true;
   analytics: boolean;
+  marketing: boolean;
 }
 
 const STORAGE_KEY = 'gruencheck_cookie_consent';
@@ -49,6 +50,7 @@ export default function CookieBanner() {
   const [state, setState] = useState<ConsentState>('pending');
   const [showCustom, setShowCustom] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+  const [marketingEnabled, setMarketingEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -70,15 +72,19 @@ export default function CookieBanner() {
   }
 
   function handleAcceptAll() {
-    saveConsent('accepted', { necessary: true, analytics: true });
+    saveConsent('accepted', { necessary: true, analytics: true, marketing: true });
   }
 
   function handleRejectAll() {
-    saveConsent('rejected', { necessary: true, analytics: false });
+    saveConsent('rejected', { necessary: true, analytics: false, marketing: false });
   }
 
   function handleSaveCustom() {
-    saveConsent('custom', { necessary: true, analytics: analyticsEnabled });
+    saveConsent('custom', {
+      necessary: true,
+      analytics: analyticsEnabled,
+      marketing: marketingEnabled,
+    });
   }
 
   if (state !== 'pending' || !visible) return null;
@@ -103,7 +109,7 @@ export default function CookieBanner() {
                   Ihre Privatsphäre ist uns wichtig
                 </h2>
                 <p className="text-sm text-zinc-500 leading-relaxed">
-                  Wir verwenden Cookies, um die Website zu betreiben und zu verbessern. Technisch notwendige Cookies sind immer aktiv. Analyse-Cookies helfen uns, die Nutzung zu verstehen — diese setzen wir nur mit Ihrer Einwilligung.{' '}
+                  Wir verwenden Cookies, um die Website zu betreiben und zu verbessern. Technisch notwendige Cookies sind immer aktiv. Analyse- und Marketing-Cookies helfen uns, die Nutzung zu verstehen und den Erfolg unserer Werbung zu messen — diese setzen wir nur mit Ihrer Einwilligung.{' '}
                   <a href="/cookies" className="text-emerald-600 hover:text-emerald-700 underline underline-offset-2">
                     Mehr erfahren
                   </a>
@@ -177,6 +183,17 @@ export default function CookieBanner() {
                   </p>
                 </div>
                 <Toggle checked={analyticsEnabled} onChange={setAnalyticsEnabled} />
+              </div>
+
+              {/* Marketing */}
+              <div className="flex items-start justify-between gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-100">
+                <div>
+                  <p className="text-sm font-semibold text-zinc-800 mb-1">Marketing-Cookies</p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Ermöglichen die Messung des Erfolgs unserer Werbekampagnen (Google Ads über Google Tag Manager).
+                  </p>
+                </div>
+                <Toggle checked={marketingEnabled} onChange={setMarketingEnabled} />
               </div>
             </div>
 
