@@ -2,10 +2,11 @@
 
 ## Kundendaten
 - **Firma:** GrünCheck
-- **Branche:** Vergleichsportal für Solarnlagen-, Wärmepumpen und Energieberater anbieter
+- **Branche:** Vergleichsportal für Solaranlagen-, Wärmepumpen- und Energieberatungs-Anbieter
 - **Stadt:** Nürnberg
 - **Ansprechpartner:** [TODO]
-- **Website-URL:** [TODO]
+- **Website-URL:** `https://www.xn--grncheck-75a.de` (Punycode für `grüncheck.de`) —
+  identisch mit `site` in `astro.config.mjs` und `url` in `src/lib/constants.ts`
 
 ---
 
@@ -81,15 +82,36 @@ src/
 | `npm run dev` | Dev-Server starten (localhost:4321) |
 | `npm run build` | Production-Build |
 | `npm run preview` | Build lokal testen |
+| `npm run check` | Typprüfung (`astro check`) — `npm run build` prüft **keine** Typen |
 
 ---
 
 ## Seiten
+Alle Seiten sind live. Offene Punkte betreffen Inhalte, nicht die Existenz der
+Seiten — siehe lokale `TODO.md`.
+
 | Seite | Datei | Status |
 |---|---|---|
-| Startseite | `src/pages/index.astro` | [ ] In Arbeit |
-| Impressum | `src/pages/impressum.astro` | [ ] TODO |
-| Datenschutz | `src/pages/datenschutz.astro` | [ ] TODO |
+| Startseite | `src/pages/index.astro` | ✅ live |
+| Photovoltaik | `src/pages/photovoltaik.astro` | ✅ live |
+| Wärmepumpe | `src/pages/waermepumpe.astro` | ✅ live |
+| Energieberatung | `src/pages/energieberatung.astro` | ✅ live |
+| Einsparrechner | `src/pages/rechner.astro` | ✅ live |
+| Anfrage (Auswahl) | `src/pages/anfrage.astro` | ✅ live |
+| Anfrage Photovoltaik | `src/pages/anfrage-photovoltaik.astro` | ✅ live |
+| Anfrage Wärmepumpe | `src/pages/anfrage-waermepumpe.astro` | ✅ live |
+| Anfrage Energieberatung | `src/pages/anfrage-energieberatung.astro` | ✅ live |
+| Impressum | `src/pages/impressum.astro` | ✅ live |
+| Datenschutz | `src/pages/datenschutz.astro` | ✅ live |
+| Cookie-Richtlinien | `src/pages/cookies.astro` | ✅ live |
+| AGB | `src/pages/agb.astro` | ✅ live |
+
+### API-Routen (SSR)
+| Route | Datei |
+|---|---|
+| `POST /api/anfrage-solar` | `src/pages/api/anfrage-solar.ts` |
+| `POST /api/anfrage-waermepumpe` | `src/pages/api/anfrage-waermepumpe.ts` |
+| `POST /api/anfrage-energieberatung` | `src/pages/api/anfrage-energieberatung.ts` |
 
 ---
 

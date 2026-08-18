@@ -364,4 +364,4 @@ Zeilen getrennt durch Graphit-100-Haarlinien, Frage in 0.875rem/600 Graphit 800,
 - **Don't** Fokusindikatoren entfernen. `focus:outline-none` ist nur zulässig, wenn ein sichtbarer Ersatz danebensteht — bei Eingabefeldern der Wechsel auf weiße Fläche mit `emerald-400`-Kante.
 - **Don't** Dringlichkeitsmuster bauen: Countdowns, „nur noch heute"-Badges, blinkende Hinweise, rote Alarmflächen. Sie widersprechen dem North Star direkt.
 - **Don't** Komponenten entwerfen, die Belege voraussetzen, die es nicht gibt — Sternebewertungs-Widgets, Testimonial-Karussells, Partnerlogo-Wände, Zähler mit „Vergleiche heute". Ohne echte Daten erzeugen sie erfundene Beweise (siehe [PRODUCT.md](PRODUCT.md), „Evidence on Hand").
-- **Don't** neue Farben außerhalb dieser Palette einführen. Der aktuell ungenutzte [ContactForm.tsx](src/components/react/ContactForm.tsx) mit `blue-500` und `gray-300` ist Starter-Rest, kein Präzedenzfall.
+- **Don't** neue Farben außerhalb dieser Palette einführen. Der Astro-Starter brachte ein `ContactForm.tsx` mit `blue-500` und `gray-300` mit; es war nie eingebunden und wurde am 2026-08-18 entfernt — Starter-Reste sind kein Präzedenzfall.
