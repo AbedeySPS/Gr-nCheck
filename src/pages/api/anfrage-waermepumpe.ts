@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { supabase } from '../../lib/supabase';
+import { anfrageSpeichern } from '../../lib/anfrage-speichern';
 import { validateAnfrage, extractTrackingMeta, json } from '../../lib/anfrage-validation';
 import { LEAD_WERTE } from '../../lib/constants';
 import { sendGenerateLead, generateClientId } from '../../lib/ga4-measurement-protocol';
@@ -43,9 +43,7 @@ export const POST: APIRoute = async ({ request }) => {
     meta.attribution.ga_client_id ??
     (meta.consent.analytics ? generateClientId() : undefined);
 
-  const { error } = await supabase.from('waermepumpen_anfragen').insert({
-    ...meta.attribution,
-    ga_client_id:           gaClientId,
+  const ergebnisSpeichern = await anfrageSpeichern('waermepumpen_anfragen', {
     referenz_nummer:        kontakt.referenceNumber,
     aktuelle_heizung:       kategorie.currentHeating,
     hausart:                kategorie.houseType,
@@ -64,10 +62,9 @@ export const POST: APIRoute = async ({ request }) => {
     strasse:                kontakt.street,
     ort:                    kontakt.city,
     datenschutz_akzeptiert: kontakt.privacyAccepted,
-  });
+  }, { ...meta.attribution, ga_client_id: gaClientId });
 
-  if (error) {
-    console.error('Supabase waermepumpen_anfragen error:', error);
+  if (!ergebnisSpeichern.ok) {
     return json({ error: 'Datenbankfehler.' }, 500);
   }
 
