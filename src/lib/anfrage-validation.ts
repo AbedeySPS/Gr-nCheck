@@ -121,7 +121,7 @@ export function validateAnfrage(
 // Nutzers, und ein Lead darf niemals an Tracking-Daten scheitern.
 
 /**
- * Attributionsspalten — Namen identisch mit der Migration 0002_attribution.sql,
+ * Attributionsspalten — Namen identisch mit der Migration 20260818172851_attribution.sql,
  * damit das Ergebnis direkt in den Supabase-Insert gespreizt werden kann.
  *
  * ga_session_id gehört bewusst NICHT dazu: Der Wert wird nur gebraucht, um das
