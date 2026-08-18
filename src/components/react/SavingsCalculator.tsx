@@ -712,14 +712,14 @@ export default function SavingsCalculator({
               icon={<SunIcon />}
               title="Photovoltaik"
               description="Ermitteln Sie, wie viel Stromkosten Sie mit einer PV-Anlage einsparen können."
-              buttonLabel="PV berechnen"
+              buttonLabel="Solar-Einsparrechner"
               onSelect={() => { pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: 'pv' }); setView('pv'); }}
             />
             <SelectorCard
               icon={<HeatIcon />}
               title="Wärmepumpe"
               description="Berechnen Sie Ihr Einsparpotenzial beim Umstieg auf eine Wärmepumpe."
-              buttonLabel="Wärmepumpe berechnen"
+              buttonLabel="Wärmepumpe-Einsparrechner"
               onSelect={() => { pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: 'heatpump' }); setView('heatpump'); }}
             />
           </div>

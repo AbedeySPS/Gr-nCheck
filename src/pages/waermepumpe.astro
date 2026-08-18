@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import FAQ from '../components/react/FAQ';
+import waermepumpeVergleich from '../assets/waermepumpe-vergleich.jpg';
+import waermepumpeKosten from '../assets/waermepumpe-kosten.jpg';
 
 const faqItems = [
   {
@@ -78,14 +81,9 @@ const types = [
       ></div>
 
       <div class="relative max-w-4xl mx-auto">
-        <div class="inline-flex items-center gap-2 bg-sky-50 border border-sky-200 text-sky-700 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide mb-7">
-          <span class="w-1.5 h-1.5 rounded-full bg-sky-500" aria-hidden="true"></span>
-          Deutschlandweit — kostenlos & unverbindlich
-        </div>
-
         <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6">
           Wärmepumpe in Deutschland<br class="hidden sm:block" />
-          <span class="text-sky-500">installieren lassen —</span><br class="hidden sm:block" />
+          <span class="text-sky-500">installieren lassen</span><br class="hidden sm:block" />
           den richtigen Fachbetrieb finden
         </h1>
 
@@ -97,7 +95,7 @@ const types = [
         <div class="flex flex-col sm:flex-row gap-3">
           <a
             href="/anfrage-waermepumpe"
-            class="inline-flex items-center justify-center gap-2 bg-emerald-700 text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-emerald-800 active:scale-[0.98] transition-all"
+            class="inline-flex items-center justify-center gap-2 bg-sky-500 text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-sky-600 active:scale-[0.98] transition-all"
           >
             Kostenlos anfragen
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -106,7 +104,7 @@ const types = [
           </a>
           <a
             href="/rechner"
-            class="inline-flex items-center justify-center gap-2 bg-white border border-zinc-200 text-zinc-700 px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-zinc-50 active:scale-[0.98] transition-all"
+            class="inline-flex items-center justify-center gap-2 bg-white border border-sky-200 text-sky-600 px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-sky-50 active:scale-[0.98] transition-all"
           >
             Einsparrechner
           </a>
@@ -116,55 +114,69 @@ const types = [
 
     <!-- Intro -->
     <section class="py-20 px-6 bg-white">
-      <div class="max-w-4xl mx-auto reveal">
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="reveal text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-8">
           Wärmepumpe oder herkömmliche Heizung — was passt?
         </h2>
-        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
-          <p>
-            Eine Wärmepumpe entzieht der Außenluft, dem Erdreich oder dem Grundwasser Wärmeenergie
-            und wandelt sie in Heizwärme und Warmwasser um. Das macht sie unabhängig von fossilen
-            Brennstoffen wie Gas oder Öl — und hilft vielen Haushalten,
-            <strong class="font-semibold text-emerald-700">Heizkosten zu senken</strong>
-            und langfristig planbarer zu heizen.
-          </p>
-          <p>
-            Ob eine Wärmepumpe zu Ihrem Gebäude passt, hängt von Gebäudehülle, vorhandenem
-            Heizsystem und Aufstellmöglichkeiten ab. Genau dafür lohnt sich der
-            <strong class="font-semibold text-emerald-700">Vergleich mehrerer Fachbetriebe</strong>:
-            Sie sehen, welche Lösung technisch sinnvoll ist und welche Kosten realistisch sind.
-          </p>
-          <p>
-            GrünCheck vermittelt Ihnen geprüfte Wärmepumpen-Fachbetriebe aus Ihrer Region,
-            die Ihre Situation vor Ort bewerten und konkrete Angebote erstellen. So können Sie
-            <strong class="font-semibold text-emerald-700">kostenlos vergleichen</strong>,
-            Fördermöglichkeiten prüfen und unverbindlich entscheiden.
-          </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 items-stretch">
+          <div class="reveal h-full space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+            <p>
+              Eine Wärmepumpe entzieht der Außenluft, dem Erdreich oder dem Grundwasser Wärmeenergie
+              und wandelt sie in Heizwärme und Warmwasser um. Das macht sie unabhängig von fossilen
+              Brennstoffen wie Gas oder Öl — und hilft vielen Haushalten,
+              <strong class="font-semibold text-emerald-700">Heizkosten zu senken</strong>
+              und langfristig planbarer zu heizen.
+            </p>
+            <p>
+              Ob eine Wärmepumpe zu Ihrem Gebäude passt, hängt von Gebäudehülle, vorhandenem
+              Heizsystem und Aufstellmöglichkeiten ab. Genau dafür lohnt sich der
+              <strong class="font-semibold text-emerald-700">Vergleich mehrerer Fachbetriebe</strong>:
+              Sie sehen, welche Lösung technisch sinnvoll ist und welche Kosten realistisch sind.
+            </p>
+            <p>
+              GrünCheck vermittelt Ihnen geprüfte Wärmepumpen-Fachbetriebe aus Ihrer Region,
+              die Ihre Situation vor Ort bewerten und konkrete Angebote erstellen. So können Sie
+              <strong class="font-semibold text-emerald-700">kostenlos vergleichen</strong>,
+              Fördermöglichkeiten prüfen und unverbindlich entscheiden.
+            </p>
+          </div>
+
+          <div class="reveal reveal-delay-1 h-full">
+            <Image
+              src={waermepumpeVergleich}
+              alt="Wärmepumpe im Vergleich zu herkömmlicher Heizung"
+              loading="lazy"
+              format="webp"
+              quality={80}
+              class="w-full h-full aspect-[4/3] min-h-[320px] object-cover rounded-2xl shadow-sm"
+            />
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Typen -->
-    <section class="py-20 px-6 bg-zinc-50">
+    <section class="py-20 px-6 bg-sky-500">
       <div class="max-w-4xl mx-auto">
         <div class="mb-12 reveal">
-          <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Wärmepumpentypen</p>
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
+          <p class="text-xs font-semibold text-sky-100 uppercase tracking-widest mb-3">Wärmepumpentypen</p>
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-white">
             Welche Wärmepumpe eignet sich für Sie?
           </h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           {types.map((type, i) => (
-            <div class:list={['bg-white border border-sky-100 rounded-xl p-6 reveal', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2']}>
+            <div class:list={['bg-white rounded-xl p-6 shadow-sm reveal', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2']}>
               <div class="inline-flex text-xs font-semibold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-full mb-4">
                 {type.badge}
               </div>
-              <h3 class="text-sm font-bold text-zinc-900 mb-2">{type.title}</h3>
+              <h3 class="text-base font-bold text-zinc-900 mb-2">{type.title}</h3>
               <p class="text-sm text-zinc-500 leading-relaxed">{type.text}</p>
             </div>
           ))}
         </div>
-        <p class="text-sm text-zinc-500 mt-6 reveal">
+        <p class="text-sm text-sky-100 mt-6 reveal">
           Welcher Typ für Ihr Gebäude am besten geeignet ist, klärt ein qualifizierter Fachbetrieb
           nach einer Vor-Ort-Beurteilung.
         </p>
@@ -173,26 +185,40 @@ const types = [
 
     <!-- Kosten -->
     <section class="py-20 px-6 bg-white">
-      <div class="max-w-4xl mx-auto reveal">
-        <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Wirtschaftlichkeit</p>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+      <div class="max-w-4xl mx-auto">
+        <p class="reveal text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Wirtschaftlichkeit</p>
+        <h2 class="reveal text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-8">
           Was kostet eine Wärmepumpe?
         </h2>
-        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
-          <p>
-            Die Investitionskosten variieren je nach Wärmepumpentyp, Gebäudegröße und notwendigen
-            Anpassungen am vorhandenen Heizsystem. Eine Luft-Wasser-Wärmepumpe ist in der Regel
-            günstiger zu installieren als eine Erdwärmepumpe, die eine Bohrung erfordert.
-          </p>
-          <p>
-            Eine Wärmepumpe arbeitet am effizientesten in Gebäuden mit niedrigem Wärmebedarf und
-            Flächenheizung. Ältere Gebäude mit hohen Vorlauftemperaturen benötigen möglicherweise
-            vorbereitende Maßnahmen wie eine verbesserte Dämmung oder den Austausch von Heizkörpern.
-          </p>
-          <p>
-            Für eine belastbare Kostenaussage empfiehlt sich der Vergleich mehrerer Fachbetriebe.
-            GrünCheck verbindet Sie dafür mit geprüften Wärmepumpen-Installateuren aus der Region.
-          </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 items-stretch">
+          <div class="reveal h-full">
+            <Image
+              src={waermepumpeKosten}
+              alt="Installation einer Wärmepumpe"
+              loading="lazy"
+              format="webp"
+              quality={80}
+              class="w-full h-full aspect-[4/3] min-h-[320px] object-cover object-bottom rounded-2xl shadow-sm"
+            />
+          </div>
+
+          <div class="reveal reveal-delay-1 h-full space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+            <p>
+              Die Investitionskosten variieren je nach Wärmepumpentyp, Gebäudegröße und notwendigen
+              Anpassungen am vorhandenen Heizsystem. Eine Luft-Wasser-Wärmepumpe ist in der Regel
+              günstiger zu installieren als eine Erdwärmepumpe, die eine Bohrung erfordert.
+            </p>
+            <p>
+              Eine Wärmepumpe arbeitet am effizientesten in Gebäuden mit niedrigem Wärmebedarf und
+              Flächenheizung. Ältere Gebäude mit hohen Vorlauftemperaturen benötigen möglicherweise
+              vorbereitende Maßnahmen wie eine verbesserte Dämmung oder den Austausch von Heizkörpern.
+            </p>
+            <p>
+              Für eine belastbare Kostenaussage empfiehlt sich der Vergleich mehrerer Fachbetriebe.
+              GrünCheck verbindet Sie dafür mit geprüften Wärmepumpen-Installateuren aus der Region.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -224,10 +250,12 @@ const types = [
               text: 'Angebote direkt vergleichen, offene Fragen klären und unverbindlich entscheiden.',
             },
           ].map((item, i) => (
-            <div class:list={['bg-white border border-zinc-100 rounded-xl p-6 reveal', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2']}>
-              <div class="text-3xl font-bold text-zinc-200 tracking-tighter font-mono mb-4">{item.step}</div>
-              <h3 class="text-sm font-semibold text-zinc-900 mb-2">{item.title}</h3>
-              <p class="text-sm text-zinc-500 leading-relaxed">{item.text}</p>
+            <div class:list={['rounded-2xl bg-sky-500 p-6 md:p-8 flex flex-col items-start reveal', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2']}>
+              <div class="w-12 h-12 rounded-xl bg-white/20 border border-white/30 text-white flex items-center justify-center font-bold text-lg mb-5 select-none">
+                {i + 1}.
+              </div>
+              <h3 class="text-base font-bold text-white mb-2">{item.title}</h3>
+              <p class="text-sm text-sky-50 leading-relaxed">{item.text}</p>
             </div>
           ))}
         </div>
@@ -236,27 +264,56 @@ const types = [
 
     <!-- Förderung -->
     <section class="py-20 px-6 bg-white">
-      <div class="max-w-4xl mx-auto reveal">
-        <p class="text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Förderung</p>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
+      <div class="max-w-4xl mx-auto">
+        <p class="reveal text-xs font-semibold text-sky-600 uppercase tracking-widest mb-3">Förderung</p>
+        <h2 class="reveal text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-8">
           Gibt es Förderung für Wärmepumpen?
         </h2>
-        <div class="space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
-          <p>
-            Für den Einbau einer Wärmepumpe stehen staatliche Fördermittel zur Verfügung.
-            Das Bundesförderungsprogramm für effiziente Gebäude (BEG) des BAFA unterstützt
-            die Anschaffung von Wärmepumpen als klimafreundliche Heizungssysteme.
-          </p>
-          <p>
-            Die genauen Förderkonditionen sind einkommens- und situationsabhängig und werden
-            regelmäßig angepasst. Eine verlässliche Auskunft über aktuell gültige Programme
-            erhalten Sie bei der Antragstellung durch Ihren Fachbetrieb — GrünCheck-Anbieter
-            unterstützen bei der Förderbeantragung.
-          </p>
-          <p>
-            Darüber hinaus können je nach Situation KfW-Förderkredite in Anspruch genommen
-            werden. Sprechen Sie Ihren Anbieter direkt darauf an.
-          </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 items-start">
+          <div class="reveal space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
+            <p>
+              Für den Einbau einer Wärmepumpe stehen staatliche Fördermittel zur Verfügung.
+              Das Bundesförderungsprogramm für effiziente Gebäude (BEG) des BAFA unterstützt
+              die Anschaffung von Wärmepumpen als klimafreundliche Heizungssysteme.
+            </p>
+            <p>
+              Die genauen Förderkonditionen sind einkommens- und situationsabhängig und werden
+              regelmäßig angepasst. Eine verlässliche Auskunft über aktuell gültige Programme
+              erhalten Sie bei der Antragstellung durch Ihren Fachbetrieb — GrünCheck-Anbieter
+              unterstützen bei der Förderbeantragung.
+            </p>
+            <p>
+              Darüber hinaus können je nach Situation KfW-Förderkredite in Anspruch genommen
+              werden. Sprechen Sie Ihren Anbieter direkt darauf an.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            {[
+              { title: 'Bis zu 80 % Förderquote auf die förderfähigen Kosten.', text: 'Mehrere Boni kombiniert für maximale Förderung.' },
+              { title: 'Sichern Sie sich bis zu 22.400 € vom Staat.', text: 'Kein Kredit, kein Risiko sondern ein echter Zuschuss.' },
+            ].map((item, i) => (
+              <div class:list={['reveal flex items-start gap-3 bg-sky-500 rounded-xl p-5', i === 1 && 'reveal-delay-1']}>
+                <svg class="w-5 h-5 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                <div>
+                  <span class="text-base font-semibold text-white block">{item.title}</span>
+                  <span class="text-sm text-sky-50 leading-relaxed">{item.text}</span>
+                </div>
+              </div>
+            ))}
+            <a
+              href="/anfrage-waermepumpe"
+              class="reveal reveal-delay-2 flex items-center justify-center gap-2 bg-white border border-sky-200 text-sky-600 px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-sky-500 hover:text-white hover:border-sky-500 hover:scale-105 active:scale-[0.98] transition-all duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            >
+              Jetzt kostenlos Anbieter vergleichen
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>

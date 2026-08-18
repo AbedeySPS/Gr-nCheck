@@ -75,7 +75,7 @@ export const SERVICES = [
       'Finden Sie den passenden Wärmepumpen-Fachbetrieb in Ihrer Region. Ob Luft-Wasser-, Sole-Wasser- oder Luft-Luft-Wärmepumpe — wir vergleichen Angebote deutschlandweit transparent und kostenlos.',
     benefits: [
       'Bis zu 75% der Wärme kostenlos',
-      'Bis zu 70% Förderung (BEG)',
+      'Bis zu 80% Förderung (BEG)',
       'Unabhängig von Gaspreisen',
       'Kühlfunktion im Sommer',
     ],
