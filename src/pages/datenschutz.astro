@@ -70,15 +70,28 @@ import Footer from '../components/astro/Footer.astro';
       </section>
 
       <section class="mb-8">
-        <h2 class="text-lg font-semibold text-zinc-800 mb-3">6. Google Analytics</h2>
+        <h2 class="text-lg font-semibold text-zinc-800 mb-3">6. Google Analytics 4</h2>
         <p class="text-zinc-600 leading-relaxed">
-          Diese Website nutzt Funktionen des Webanalysedienstes Google Analytics. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+          Diese Website nutzt Funktionen des Webanalysedienstes Google Analytics 4. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
         </p>
         <p class="text-zinc-600 leading-relaxed mt-3">
-          Google Analytics verwendet Cookies, die eine Analyse der Benutzung der Website durch Ihre Nutzung ermöglichen. Die dadurch erzeugten Informationen über Ihre Benutzung dieser Website werden in der Regel an einen Server von Google übertragen und dort gespeichert.
+          Google Analytics verwendet Cookies, die eine Analyse der Benutzung der Website ermöglichen. Die dadurch erzeugten Informationen über Ihre Benutzung dieser Website werden in der Regel an einen Server von Google übertragen und dort gespeichert. Erfasst werden Seitenaufrufe sowie Interaktionen wie das Anklicken von Schaltflächen, die Nutzung des Spar-Rechners und der Fortschritt innerhalb unseres Anfrage-Formulars — jeweils ohne Ihre Kontaktdaten.
         </p>
         <p class="text-zinc-600 leading-relaxed mt-3">
-          Die Nutzung von Google Analytics erfolgt auf Grundlage Ihrer Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO.
+          Sobald Sie eine Anfrage erfolgreich abgesendet haben, meldet zusätzlich unser eigener Server ein Ereignis an Google Analytics („Measurement Protocol"). Übermittelt werden dabei ausschließlich die angefragte Kategorie, ein geschätzter Auftragswert und die zufällig erzeugte Referenznummer Ihrer Anfrage. Ihre Kontaktdaten — Name, E-Mail-Adresse, Telefonnummer und Postleitzahl — werden <strong>nicht</strong> übermittelt. Ohne Ihre Einwilligung in Analyse-Cookies unterbleibt diese Meldung vollständig.
+        </p>
+        <p class="text-zinc-600 leading-relaxed mt-3">
+          Die Nutzung von Google Analytics erfolgt auf Grundlage Ihrer Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO. Sie können diese über die Cookie-Einstellungen jederzeit mit Wirkung für die Zukunft widerrufen.
+        </p>
+      </section>
+
+      <section class="mb-8">
+        <h2 class="text-lg font-semibold text-zinc-800 mb-3">6a. Zuordnung von Werbekampagnen</h2>
+        <p class="text-zinc-600 leading-relaxed">
+          Wenn Sie unsere Website über eine Anzeige oder einen gekennzeichneten Link erreichen, enthält die aufgerufene Adresse Kampagnenparameter (z. B. <code>gclid</code> oder <code>utm_source</code>). Diese Angaben speichern wir für die Dauer Ihres Besuchs im Sitzungsspeicher Ihres Browsers (sessionStorage). Sie werden dort ausschließlich abgelegt, damit die Kampagne noch bekannt ist, wenn Sie auf einer anderen Unterseite eine Anfrage absenden. Es wird dafür kein Cookie gesetzt, und die Angaben werden mit dem Schließen des Browser-Tabs verworfen.
+        </p>
+        <p class="text-zinc-600 leading-relaxed mt-3">
+          Senden Sie eine Anfrage ab, speichern wir diese Kampagnenparameter zusammen mit Ihrer Anfrage in unserer Datenbank. Sie dienen allein der Auswertung, welche unserer Werbemaßnahmen wirksam sind. Rechtsgrundlage ist unser berechtigtes Interesse an einer wirtschaftlichen Ausgestaltung unserer Werbung gemäß Art. 6 Abs. 1 lit. f DSGVO.
         </p>
       </section>
 
@@ -158,8 +171,15 @@ import Footer from '../components/astro/Footer.astro';
       <section class="mb-8">
         <h2 class="text-lg font-semibold text-zinc-800 mb-3">14. Widerruf Ihrer Einwilligung</h2>
         <p class="text-zinc-600 leading-relaxed">
-          Sie können eine bereits erteilte Einwilligung zur Verarbeitung Ihrer personenbezogenen Daten jederzeit widerrufen.
+          Sie können eine bereits erteilte Einwilligung zur Verarbeitung Ihrer personenbezogenen Daten jederzeit widerrufen. Ihre Einwilligung in Analyse- und Marketing-Cookies ändern oder widerrufen Sie direkt hier:
         </p>
+        <button
+          type="button"
+          data-consent-open
+          class="mt-4 inline-flex items-center gap-2 px-5 py-3 rounded-xl border-2 border-zinc-200 text-zinc-700 text-sm font-semibold hover:border-zinc-300 hover:bg-zinc-50 active:scale-[0.98] transition-all"
+        >
+          Cookie-Einstellungen ändern
+        </button>
       </section>
 
       <section class="mb-8">

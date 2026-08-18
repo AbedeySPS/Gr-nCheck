@@ -115,6 +115,83 @@ export function validateAnfrage(
   };
 }
 
+// ── Tracking-Metadaten ────────────────────────────────────────────────────────
+// Bewusst getrennt von validateAnfrage: Diese Felder sind immer optional und
+// dürfen eine Anfrage NIE ablehnen. Ein fehlendes gclid ist kein Fehler des
+// Nutzers, und ein Lead darf niemals an Tracking-Daten scheitern.
+
+/**
+ * Attributionsspalten — Namen identisch mit der Migration 0002_attribution.sql,
+ * damit das Ergebnis direkt in den Supabase-Insert gespreizt werden kann.
+ *
+ * ga_session_id gehört bewusst NICHT dazu: Der Wert wird nur gebraucht, um das
+ * serverseitige generate_lead-Event der laufenden GA4-Sitzung zuzuordnen, und
+ * hat keine Spalte. Er kommt separat als TrackingMeta.gaSessionId zurück.
+ */
+const ATTRIBUTION_FELDER = [
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'landing_page',
+  'referrer',
+  'ga_client_id',
+] as const;
+
+/** URLs dürfen länger sein als Formularfelder, aber nicht unbegrenzt. */
+const MAX_LAENGE_URL = 500;
+
+export type AttributionDaten = Partial<
+  Record<(typeof ATTRIBUTION_FELDER)[number], string>
+>;
+
+export interface TrackingMeta {
+  /** Direkt für den Supabase-Insert verwendbar — enthält nur echte Spalten. */
+  attribution: AttributionDaten;
+  /** Nur für das serverseitige GA4-Event, wird nicht gespeichert. */
+  gaSessionId?: string;
+  consent: { analytics: boolean; marketing: boolean };
+}
+
+/**
+ * Liest Attribution und Consent-Status aus dem Anfrage-Payload.
+ * Alles Unbrauchbare wird stillschweigend verworfen.
+ */
+export function extractTrackingMeta(body: unknown): TrackingMeta {
+  const leer: TrackingMeta = {
+    attribution: {},
+    consent: { analytics: false, marketing: false },
+  };
+
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) return leer;
+  const roh = body as Record<string, unknown>;
+
+  function optionalerText(feld: string): string | undefined {
+    const wert = roh[feld];
+    if (typeof wert !== 'string' || wert.trim() === '') return undefined;
+    return wert.trim().slice(0, MAX_LAENGE_URL);
+  }
+
+  const attribution: AttributionDaten = {};
+  for (const feld of ATTRIBUTION_FELDER) {
+    const wert = optionalerText(feld);
+    if (wert !== undefined) attribution[feld] = wert;
+  }
+
+  return {
+    attribution,
+    gaSessionId: optionalerText('ga_session_id'),
+    consent: {
+      analytics: roh.analyticsConsent === true,
+      marketing: roh.marketingConsent === true,
+    },
+  };
+}
+
 /** JSON-Antwort mit korrektem Content-Type. */
 export function json(daten: unknown, status: number): Response {
   return new Response(JSON.stringify(daten), {

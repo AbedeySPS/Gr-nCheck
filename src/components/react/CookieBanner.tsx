@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { updateConsentMode } from '../../lib/analytics';
 
 type ConsentState = 'pending' | 'accepted' | 'rejected' | 'custom';
 
@@ -64,8 +65,33 @@ export default function CookieBanner() {
     }
   }, []);
 
+  // Widerruf: Die DSGVO verlangt, dass das Zurücknehmen der Einwilligung so
+  // einfach ist wie das Erteilen. Footer und /cookies rufen diese Funktion auf.
+  useEffect(() => {
+    window.gruencheckOpenConsent = () => {
+      try {
+        const prefs = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')?.prefs;
+        setAnalyticsEnabled(prefs?.analytics === true);
+        setMarketingEnabled(prefs?.marketing === true);
+      } catch {
+        setAnalyticsEnabled(false);
+        setMarketingEnabled(false);
+      }
+      setState('pending');
+      setShowCustom(true);
+      setVisible(true);
+    };
+    return () => {
+      delete window.gruencheckOpenConsent;
+    };
+  }, []);
+
   function saveConsent(newState: ConsentState, prefs: CookiePreferences) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: newState, prefs }));
+    // Synchron mit dem Klick an Google melden — nicht erst über den
+    // CustomEvent-Umweg. Sonst verstreicht das wait_for_update-Fenster
+    // (500 ms, gesetzt im BaseLayout) bevor die Zustimmung ankommt.
+    updateConsentMode({ analytics: prefs.analytics, marketing: prefs.marketing });
     setState(newState);
     setVisible(false);
     window.dispatchEvent(new CustomEvent('gruencheck:consent-updated'));

@@ -14,6 +14,12 @@ interface Category {
   sub: string;
   href: string;
   icon: React.ReactNode;
+  /**
+   * Wert für die DLV `kategorie` in GTM. Weicht bei Solar bewusst von `id` ab,
+   * damit über alle Events hinweg dieselben drei Kategorienamen auftauchen
+   * (siehe AnfrageKategorie in src/lib/analytics.ts).
+   */
+  kategorie: 'photovoltaik' | 'waermepumpe' | 'energieberatung';
 }
 
 const SunIcon = () => (
@@ -38,9 +44,9 @@ const LeafIcon = () => (
 );
 
 const categories: Category[] = [
-  { id: 'solar', label: 'Solaranlage', sub: 'PV-Anlage & Batteriespeicher', href: '/anfrage-photovoltaik', icon: <SunIcon /> },
-  { id: 'waermepumpe', label: 'Wärmepumpe', sub: 'Luft-Wasser & Erdwärme', href: '/anfrage-waermepumpe', icon: <HeatIcon /> },
-  { id: 'energieberatung', label: 'Energieberatung', sub: 'Sanierung & Förderberatung', href: '/anfrage-energieberatung', icon: <LeafIcon /> },
+  { id: 'solar', kategorie: 'photovoltaik', label: 'Solaranlage', sub: 'PV-Anlage & Batteriespeicher', href: '/anfrage-photovoltaik', icon: <SunIcon /> },
+  { id: 'waermepumpe', kategorie: 'waermepumpe', label: 'Wärmepumpe', sub: 'Luft-Wasser & Erdwärme', href: '/anfrage-waermepumpe', icon: <HeatIcon /> },
+  { id: 'energieberatung', kategorie: 'energieberatung', label: 'Energieberatung', sub: 'Sanierung & Förderberatung', href: '/anfrage-energieberatung', icon: <LeafIcon /> },
 ];
 
 type Step = 'category' | 'plz' | 'success';
@@ -77,6 +83,8 @@ export default function ProviderSearch() {
               <a
                 key={cat.id}
                 href={cat.href}
+                data-kategorie-wahl={cat.kategorie}
+                data-kategorie-quelle="hero-suche"
                 className="flex min-h-36 flex-col justify-between gap-4 p-4 rounded-2xl border-2 border-zinc-100 bg-zinc-50 hover:border-emerald-300 hover:bg-emerald-50 text-left transition-all duration-150 group active:scale-[0.99]"
               >
                 <div className="flex items-start justify-between gap-3">

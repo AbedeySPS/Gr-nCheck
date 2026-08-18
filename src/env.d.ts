@@ -8,10 +8,32 @@ interface ImportMetaEnv {
    * ausschließlich in src/pages/api/* verwenden, niemals im Client-Bundle.
    */
   readonly SUPABASE_SERVICE_ROLE_KEY: string;
-  /** Google-Analytics-Measurement-ID. Optional; ohne Wert werden keine Events gesendet. */
-  readonly PUBLIC_GA_MEASUREMENT_ID?: string;
+  /**
+   * GA4-Measurement-ID (Format G-XXXXXXX) für das serverseitige Measurement
+   * Protocol. Bewusst OHNE PUBLIC_-Präfix: Clientseitig wird GA4 allein über
+   * den GTM-Container geladen, dort steht die ID als Konstante.
+   */
+  readonly GA4_MEASUREMENT_ID?: string;
+  /**
+   * GA4 Measurement Protocol API Secret.
+   * GA4 → Verwaltung → Datenstreams → Measurement Protocol.
+   * Geheim halten — nur serverseitig verwenden.
+   */
+  readonly GA4_API_SECRET?: string;
 }
 
 interface ImportMeta {
   readonly env: ImportMetaEnv;
+}
+
+interface Window {
+  /**
+   * Öffnet den Cookie-Banner erneut, damit die Einwilligung widerrufen oder
+   * geändert werden kann (DSGVO-Anforderung). Registriert von CookieBanner.tsx,
+   * ausgelöst über [data-consent-open] in AnalyticsInit.astro.
+   */
+  gruencheckOpenConsent?: () => void;
+  /** Consent-Mode-Stub aus dem BaseLayout, gesetzt vor dem GTM-Snippet. */
+  gtag?: (...args: unknown[]) => void;
+  dataLayer?: unknown[];
 }

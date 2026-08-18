@@ -1,5 +1,12 @@
-import { useState } from 'react';
-import { trackEvent, GA_EVENTS, pushDataLayer, DL_EVENTS } from '../../lib/analytics';
+import { useState, useEffect, useRef } from 'react';
+import {
+  trackAnfrageStart,
+  trackAnfrageStep,
+  trackAnfrageSubmit,
+  getConsentPrefs,
+} from '../../lib/analytics';
+import { getAttribution } from '../../lib/attribution';
+import { LEAD_WERTE } from '../../lib/constants';
 import solarIcon from '../../assets/icon-solar-2-emerald.webp?url';
 import heatPumpIcon from '../../assets/icon-heatpump-2-emerald.webp?url';
 import energyIcon from '../../assets/icon-energy-3-emerald.webp?url';
@@ -440,6 +447,7 @@ function CategoryCard({
   available,
   onSelect,
   href,
+  kategorie,
 }: {
   icon: React.ReactNode;
   title: string;
@@ -447,6 +455,12 @@ function CategoryCard({
   available: boolean;
   onSelect?: () => void;
   href?: string;
+  /**
+   * Markiert die Karte als Kategorie-Auswahl. Die Klick-Delegation in
+   * AnalyticsInit.astro macht daraus ein `kategorie_gewaehlt`-Event statt
+   * eines generischen `cta_click` — so zählt ein Klick nur einmal.
+   */
+  kategorie?: string;
 }) {
   const className = `relative rounded-[2rem] border-2 p-8 flex flex-col gap-5 transition-all duration-200 ${
     available
@@ -481,7 +495,13 @@ function CategoryCard({
 
   if (available && href) {
     return (
-      <a href={href} className={className} aria-label={`${title} anfragen`}>
+      <a
+        href={href}
+        className={className}
+        aria-label={`${title} anfragen`}
+        data-kategorie-wahl={kategorie}
+        data-kategorie-quelle="anfrage-uebersicht"
+      >
         {content}
       </a>
     );
@@ -542,6 +562,20 @@ interface SolarQuoteFormProps {
   initialScreen?: 'category' | 'form';
 }
 
+const KATEGORIE = 'photovoltaik' as const;
+
+/** Schritt-Namen für die GA4-Trichteranalyse. 1–9 kommen aus OPTION_STEPS. */
+const KONTAKT_SCHRITTE: Record<number, string> = {
+  10: 'plz',
+  11: 'kontakt',
+  12: 'telefon',
+  13: 'adresse',
+};
+
+function schrittName(step: number): string {
+  return OPTION_STEPS[step - 1]?.field ?? KONTAKT_SCHRITTE[step] ?? `schritt-${step}`;
+}
+
 export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuoteFormProps) {
   const [screen, setScreen] = useState<Screen>(initialScreen);
   const [currentStep, setCurrentStep] = useState(1);
@@ -558,6 +592,17 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
       ).join('')
     );
   });
+
+  // Trichter-Messung: meldet jeden Schritt genau einmal, und zwar beim ersten
+  // Erreichen. Zurückspringen feuert bewusst nicht erneut — sonst wären die
+  // Schrittzahlen nicht mehr monoton und die Abbruchquote pro Schritt unbrauchbar.
+  const maxSchritt = useRef(0);
+  useEffect(() => {
+    if (screen !== 'form') return;
+    if (currentStep <= maxSchritt.current) return;
+    maxSchritt.current = currentStep;
+    trackAnfrageStep(KATEGORIE, currentStep, schrittName(currentStep));
+  }, [screen, currentStep]);
 
   function handleBack() {
     setErrors({});
@@ -586,11 +631,21 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
     }
     setIsSubmitting(true);
     setSubmitError(false);
+    const consent = getConsentPrefs();
     try {
       const res = await fetch('/api/anfrage-solar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, referenceNumber: referenceNumber }),
+        body: JSON.stringify({
+          ...formData,
+          referenceNumber: referenceNumber,
+          // Kampagnen-Zuordnung und Consent-Status für die serverseitige
+          // GA4-Meldung. Alles optional — eine fehlende Angabe darf die
+          // Anfrage nie blockieren.
+          ...getAttribution(),
+          analyticsConsent: consent.analytics,
+          marketingConsent: consent.marketing,
+        }),
       });
       if (!res.ok) throw new Error('Server error');
     } catch (e) {
@@ -602,22 +657,15 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
       return;
     }
     setIsSubmitting(false);
-    trackEvent(GA_EVENTS.FORM_SUBMIT, { form_type: 'solar' });
-    pushDataLayer(DL_EVENTS.ANFRAGE_SUBMIT, {
-      kategorie: 'photovoltaik',
-      einstieg: window.location.pathname,
-      referenz: referenceNumber,
-    });
+    // Löst in GTM ausschließlich den Google-Ads-Conversion-Tag aus.
+    // Das GA4-Lead-Event kommt serverseitig aus /api/anfrage-solar.
+    trackAnfrageSubmit(KATEGORIE, referenceNumber, LEAD_WERTE[KATEGORIE]);
     setScreen('success');
   }
 
   function handleOptionSelect(field: keyof FormData, value: string) {
     if (currentStep === 1) {
-      trackEvent(GA_EVENTS.FORM_START, { form_type: 'solar' });
-      pushDataLayer(DL_EVENTS.ANFRAGE_START, {
-        kategorie: 'photovoltaik',
-        einstieg: window.location.pathname,
-      });
+      trackAnfrageStart(KATEGORIE);
     }
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors({});
@@ -656,6 +704,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             description="Solaranlage mit oder ohne Batteriespeicher — jetzt Angebote vergleichen."
             available
             href="/anfrage-photovoltaik"
+            kategorie="photovoltaik"
           />
           <CategoryCard
             icon={<HeatIcon />}
@@ -663,6 +712,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             description="Luft-Wasser oder Erdwärme — für Neubau und Sanierung."
             available
             href="/anfrage-waermepumpe"
+            kategorie="waermepumpe"
           />
           <CategoryCard
             icon={<LeafIcon />}
@@ -670,6 +720,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             description="Sanierungsfahrplan, Förderberatung und Effizienzanalyse."
             available
             href="/anfrage-energieberatung"
+            kategorie="energieberatung"
           />
         </div>
         <div className="flex justify-center gap-6 mt-10 text-xs text-zinc-500">

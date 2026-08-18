@@ -33,6 +33,21 @@ export const SERVICE_ANFRAGE_HREFS: Record<string, string> = {
   energieberatung: ANFRAGE_HREFS.energieberatung,
 };
 
+// ── Lead-Werte ──
+// Geschätzter Wert einer Anfrage in Euro. Wird als `value` an GA4 und als
+// Conversion-Wert an Google Ads übergeben — ohne diese Zahlen kann Smart
+// Bidding nicht auf Wert optimieren, sondern nur auf Conversion-Menge.
+//
+// TODO: An die tatsächliche Marge pro vermitteltem Lead anpassen.
+export const LEAD_WERTE = {
+  photovoltaik: 60,
+  waermepumpe: 50,
+  energieberatung: 25,
+} as const;
+
+/** Währung für alle Conversion-Werte (ISO 4217). */
+export const LEAD_WAEHRUNG = 'EUR';
+
 // ── Services ──
 export const SERVICES = [
   {

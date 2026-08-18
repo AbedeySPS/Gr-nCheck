@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { trackEvent, GA_EVENTS } from '../../lib/analytics';
+import { pushDataLayer, DL_EVENTS } from '../../lib/analytics';
 import solarCalculatorIcon from '../../assets/icon-solar-2-emerald.webp?url';
 import heatPumpCalculatorIcon from '../../assets/icon-heatpump-2-emerald.webp?url';
 import {
@@ -300,7 +300,7 @@ function PvResultsPanel({
         </button>
         <a
           href={CTA_HREFS.pv}
-          onClick={() => trackEvent(GA_EVENTS.CTA_CLICK, { destination: CTA_HREFS.pv, source: 'calculator_pv' })}
+          data-cta-quelle="rechner-pv"
           className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition-all active:scale-[0.98]"
         >
           Jetzt Angebot erhalten
@@ -398,7 +398,7 @@ function HeatPumpResultsPanel({
         </button>
         <a
           href={CTA_HREFS.heatpump}
-          onClick={() => trackEvent(GA_EVENTS.CTA_CLICK, { destination: CTA_HREFS.heatpump, source: 'calculator_heatpump' })}
+          data-cta-quelle="rechner-waermepumpe"
           className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition-all active:scale-[0.98]"
         >
           Jetzt Angebot erhalten
@@ -433,7 +433,7 @@ function PvCalculator({ onBack }: { onBack: () => void }) {
       if (step < TOTAL) {
         setStep((p) => p + 1);
       } else {
-        trackEvent(GA_EVENTS.CALCULATOR_COMPLETE, { calculator_type: 'pv' });
+        pushDataLayer(DL_EVENTS.RECHNER_COMPLETE, { rechner_typ: 'pv' });
         setShowResults(true);
       }
     }, 150);
@@ -552,7 +552,7 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
       if (step < TOTAL) {
         setStep((p) => p + 1);
       } else {
-        trackEvent(GA_EVENTS.CALCULATOR_COMPLETE, { calculator_type: 'heatpump' });
+        pushDataLayer(DL_EVENTS.RECHNER_COMPLETE, { rechner_typ: 'heatpump' });
         setShowResults(true);
       }
     }, 150);
@@ -713,14 +713,14 @@ export default function SavingsCalculator({
               title="Photovoltaik"
               description="Ermitteln Sie, wie viel Stromkosten Sie mit einer PV-Anlage einsparen können."
               buttonLabel="PV berechnen"
-              onSelect={() => { trackEvent(GA_EVENTS.CALCULATOR_START, { calculator_type: 'pv' }); setView('pv'); }}
+              onSelect={() => { pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: 'pv' }); setView('pv'); }}
             />
             <SelectorCard
               icon={<HeatIcon />}
               title="Wärmepumpe"
               description="Berechnen Sie Ihr Einsparpotenzial beim Umstieg auf eine Wärmepumpe."
               buttonLabel="Wärmepumpe berechnen"
-              onSelect={() => { trackEvent(GA_EVENTS.CALCULATOR_START, { calculator_type: 'heatpump' }); setView('heatpump'); }}
+              onSelect={() => { pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: 'heatpump' }); setView('heatpump'); }}
             />
           </div>
         </div>

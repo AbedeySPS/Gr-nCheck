@@ -1,111 +1,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// GrünCheck — Google Analytics 4 Utility
+// GrünCheck — Tracking-Schicht
 //
-// AKTIVIERUNG: PUBLIC_GA_MEASUREMENT_ID in .env eintragen (Format: G-XXXXXXXXXX)
-// Solange die ID leer ist, lädt kein Script und wird nichts gesendet.
+// EINE Tag-Ebene: Der GTM-Container (GTM-W8LL2JF2) ist die einzige Quelle für
+// clientseitige Tags. Diese Datei pusht ausschließlich in den dataLayer —
+// sie lädt selbst KEIN gtag.js. Ein zweites Google-Tag neben GTM würde zu
+// doppelten Sitzungen und doppelt gezählten Events führen.
+//
+// Consent wird nicht hier gefiltert, sondern pro Tag in GTM
+// (consentSettings → analytics_storage / ad_storage). dataLayer-Pushes sind
+// reine JS-Objekte ohne Speicherzugriff und dürfen immer laufen.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const GA_ID: string = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '';
 const CONSENT_KEY = 'gruencheck_cookie_consent';
 
-// ── Consent prüfen ────────────────────────────────────────────────────────────
-
-/**
- * Gibt true zurück, wenn:
- * - Eine gültige Measurement ID konfiguriert ist, UND
- * - Der Nutzer Analytics-Cookies explizit akzeptiert hat.
- */
-export function isAnalyticsAllowed(): boolean {
-  if (!GA_ID) return false;
-  try {
-    const saved = localStorage.getItem(CONSENT_KEY);
-    if (!saved) return false;
-    return JSON.parse(saved)?.prefs?.analytics === true;
-  } catch {
-    return false;
-  }
-}
-
-// ── Initialisierung ───────────────────────────────────────────────────────────
-
-let initialized = false;
-
-/**
- * Lädt das GA4-Script dynamisch ins DOM.
- * Verhindert doppelte Initialisierung und doppelte Script-Einbindung.
- * Ohne gültige ID oder Consent passiert nichts.
- */
-export function initializeAnalytics(): void {
-  if (!isAnalyticsAllowed() || initialized) return;
-  initialized = true;
-
-  // dataLayer & gtag stub initialisieren.
-  // Ein bereits vorhandenes window.gtag (Consent-Mode-Stub aus dem BaseLayout)
-  // wird NICHT überschrieben — sonst gingen die Consent-Defaults verloren.
-  (window as any).dataLayer = (window as any).dataLayer ?? [];
-  if (typeof (window as any).gtag !== 'function') {
-    (window as any).gtag = function gtag(..._args: unknown[]) {
-      (window as any).dataLayer.push(arguments);
-    };
-  }
-  const gtag = (window as any).gtag as (...args: unknown[]) => void;
-
-  gtag('js', new Date());
-  gtag('config', GA_ID, {
-    anonymize_ip: true,        // IP-Anonymisierung (DSGVO)
-    send_page_view: false,     // Manuelles page_view-Tracking — kein Auto-Fire
-  });
-
-  // GA4-Script-Tag dynamisch einfügen
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(script);
-}
-
-// ── Tracking-Funktionen ───────────────────────────────────────────────────────
-
-/**
- * Sendet einen page_view Event.
- * Ohne ID oder Consent: stiller No-Op.
- */
-export function trackPageView(path?: string): void {
-  if (!isAnalyticsAllowed()) return;
-  initializeAnalytics();
-  (window as any).gtag?.('event', 'page_view', {
-    page_path: path ?? window.location.pathname,
-  });
-}
-
-/**
- * Sendet ein benutzerdefiniertes Event.
- * WICHTIG: Keine personenbezogenen Daten (Name, E-Mail, Telefon, PLZ) übergeben.
- * Ohne ID oder Consent: stiller No-Op.
- */
-export function trackEvent(
-  name: string,
-  params?: Record<string, string | number | boolean>
-): void {
-  if (!isAnalyticsAllowed()) return;
-  initializeAnalytics();
-  (window as any).gtag?.('event', name, params ?? {});
-}
-
-// ── Vordefinierte Event-Namen ─────────────────────────────────────────────────
-// Für konsistente Benennung in allen Komponenten
-
-export const GA_EVENTS = {
-  FORM_START: 'form_start',
-  FORM_SUBMIT: 'form_submit',
-  CALCULATOR_START: 'calculator_start',
-  CALCULATOR_COMPLETE: 'calculator_complete',
-  CTA_CLICK: 'cta_click',
-} as const;
-
 // ── GTM dataLayer ─────────────────────────────────────────────────────────────
-// Unabhängig von GA4/PUBLIC_GA_MEASUREMENT_ID — der GTM-Container ist immer
-// geladen und entscheidet selbst (Consent Mode), welche Tags feuern dürfen.
-// WICHTIG: Keine personenbezogenen Daten (Name, E-Mail, Telefon, PLZ) pushen.
+// WICHTIG: Keine personenbezogenen Daten (Name, E-Mail, Telefon, Straße, PLZ)
+// pushen. Verstößt gegen die Google-Nutzungsbedingungen und die DSGVO.
 
 /** Pusht ein Event als sauberes Objekt in den GTM-dataLayer. */
 export function pushDataLayer(
@@ -117,14 +27,73 @@ export function pushDataLayer(
   (window as any).dataLayer.push({ event, ...params });
 }
 
-/** Event-Namen für GTM-Trigger (Custom Event). */
+/**
+ * Event-Namen für GTM-Trigger (Custom Event).
+ * Jeder Name hat in GTM genau einen Trigger — siehe Container-Dokumentation.
+ *
+ * ANFRAGE_SUBMIT feuert bewusst NUR den Google-Ads-Conversion-Tag.
+ * Das GA4-Lead-Event (`generate_lead`) wird serverseitig aus den API-Routes
+ * gesendet (src/lib/ga4-measurement-protocol.ts), damit es nicht doppelt zählt
+ * und von Adblockern nicht verloren geht.
+ */
 export const DL_EVENTS = {
+  CTA_CLICK: 'cta_click',
+  KATEGORIE_GEWAEHLT: 'kategorie_gewaehlt',
   ANFRAGE_START: 'anfrage_start',
+  ANFRAGE_STEP: 'anfrage_step',
   ANFRAGE_SUBMIT: 'anfrage_submit',
+  RECHNER_START: 'rechner_start',
+  RECHNER_COMPLETE: 'rechner_complete',
+  KONTAKT_KLICK: 'kontakt_klick',
 } as const;
 
 /** Anfrage-Kategorien — identisch mit der DLV `kategorie` in GTM. */
 export type AnfrageKategorie = 'photovoltaik' | 'waermepumpe' | 'energieberatung';
+
+/** Rechner-Typen — identisch mit der DLV `rechner_typ` in GTM. */
+export type RechnerTyp = 'pv' | 'heatpump';
+
+// ── Convenience-Helfer für die Anfrage-Funnel ────────────────────────────────
+// Alle drei Wizards nutzen dieselben Signaturen, damit die GTM-Trigger und
+// die GA4-Berichte über alle Kategorien hinweg identisch aufgebaut sind.
+
+/** Erste Interaktion im Wizard. */
+export function trackAnfrageStart(kategorie: AnfrageKategorie): void {
+  pushDataLayer(DL_EVENTS.ANFRAGE_START, {
+    kategorie,
+    einstieg: window.location.pathname,
+  });
+}
+
+/**
+ * Jeder Schrittwechsel im Wizard. Bei 10–13 Schritten ist die Abbruchrate
+ * pro Schritt die aussagekräftigste Kennzahl des gesamten Setups.
+ */
+export function trackAnfrageStep(
+  kategorie: AnfrageKategorie,
+  schritt: number,
+  schrittName: string
+): void {
+  pushDataLayer(DL_EVENTS.ANFRAGE_STEP, {
+    kategorie,
+    schritt,
+    schritt_name: schrittName,
+  });
+}
+
+/** Erfolgreich abgesendete Anfrage (erst nach HTTP 2xx aufrufen). */
+export function trackAnfrageSubmit(
+  kategorie: AnfrageKategorie,
+  referenz: string,
+  wert: number
+): void {
+  pushDataLayer(DL_EVENTS.ANFRAGE_SUBMIT, {
+    kategorie,
+    referenz,
+    wert,
+    einstieg: window.location.pathname,
+  });
+}
 
 // ── Consent Mode v2 ───────────────────────────────────────────────────────────
 
@@ -135,7 +104,11 @@ export interface ConsentPrefs {
 
 /**
  * Meldet die Consent-Entscheidung an GTM/Google Ads.
- * Der Default (alles "denied") wird im BaseLayout vor dem GTM-Snippet gesetzt.
+ * Der Default (alles "denied") wird im BaseLayout vor dem GTM-Snippet gesetzt;
+ * die Signal-Zuordnung hier muss mit dem dortigen Replay identisch bleiben.
+ *
+ * Wird synchron im Klick-Handler des Cookie-Banners aufgerufen, damit die
+ * Zustimmung innerhalb des wait_for_update-Fensters (500 ms) ankommt.
  */
 export function updateConsentMode(prefs: ConsentPrefs): void {
   if (typeof window === 'undefined') return;
@@ -145,6 +118,7 @@ export function updateConsentMode(prefs: ConsentPrefs): void {
     ad_storage: prefs.marketing ? 'granted' : 'denied',
     ad_user_data: prefs.marketing ? 'granted' : 'denied',
     ad_personalization: prefs.marketing ? 'granted' : 'denied',
+    personalization_storage: prefs.marketing ? 'granted' : 'denied',
   });
 }
 

@@ -1,35 +1,70 @@
 ---
-// Initialisiert Google Analytics 4 nach Consent-Prüfung.
-// Kein Script wird geladen solange PUBLIC_GA_MEASUREMENT_ID leer ist.
-// Das Analytics-Modul wird erst nach dem Laden (requestIdleCallback) dynamisch
-// importiert, damit es nicht Teil der kritischen Ladekette ist (LCP/Speed Index).
+// Clientseitige Tracking-Verdrahtung.
+//
+// Lädt selbst KEIN Analytics-Script — das übernimmt ausschließlich der
+// GTM-Container. Diese Datei erfasst nur Kampagnenparameter und übersetzt
+// Klicks in dataLayer-Events.
+//
+// Das Modul wird erst nach dem Laden (requestIdleCallback) dynamisch
+// importiert, damit es nicht Teil der kritischen Ladekette ist (LCP).
+// Ausnahme: captureAttribution läuft sofort — gclid und utm_* stehen nur in
+// der aktuellen URL und gingen bei einer schnellen Weiternavigation verloren.
 ---
 <script>
-  function bootAnalytics() {
-    import('../../lib/analytics').then(({ initializeAnalytics, trackPageView, trackEvent, isAnalyticsAllowed, updateConsentMode, getConsentPrefs, GA_EVENTS }) => {
-      // Beim Seitenload: gespeicherten Consent an GTM/Google Ads melden.
-      // Der Default (alles "denied") steht im BaseLayout vor dem GTM-Snippet —
-      // wiederkehrende Besucher bekommen hier ihre Entscheidung zurück.
-      updateConsentMode(getConsentPrefs());
-      initializeAnalytics();
-      trackPageView();
+  import { captureAttribution } from '../../lib/attribution';
 
-      // Wenn User im Cookie-Banner Consent erteilt oder widerruft:
+  // Sofort, nicht idle: Die URL-Parameter sind nur jetzt verfügbar.
+  captureAttribution();
+
+  function bootAnalytics() {
+    import('../../lib/analytics').then(({ pushDataLayer, DL_EVENTS, updateConsentMode, getConsentPrefs }) => {
+      // Beim Seitenload: gespeicherten Consent an GTM/Google Ads melden.
+      // Der Default (alles "denied") steht im BaseLayout vor dem GTM-Snippet.
+      // Für Erstbesucher meldet der Cookie-Banner selbst und synchron —
+      // dieser Aufruf deckt wiederkehrende Besucher ab.
+      updateConsentMode(getConsentPrefs());
+
       window.addEventListener('gruencheck:consent-updated', () => {
         updateConsentMode(getConsentPrefs());
-        if (isAnalyticsAllowed()) {
-          initializeAnalytics();
-          trackPageView();
-        }
       });
 
-      // CTA-Klick-Tracking via Event-Delegation (für statische Astro-Links)
+      // ── Klick-Delegation ─────────────────────────────────────────────────
+      // Ein Klick erzeugt genau EIN Event. Die Reihenfolge der Prüfungen ist
+      // die Priorität: Kategorie-Auswahl schlägt generischen CTA-Klick.
       document.addEventListener('click', (e) => {
-        const target = (e.target as HTMLElement).closest('a[href]') as HTMLAnchorElement | null;
-        if (!target) return;
-        const href = target.getAttribute('href') ?? '';
+        const el = e.target as HTMLElement;
+
+        // Cookie-Einstellungen erneut öffnen (Footer, /cookies).
+        if (el.closest('[data-consent-open]')) {
+          window.gruencheckOpenConsent?.();
+          return;
+        }
+
+        const link = el.closest('a[href]') as HTMLAnchorElement | null;
+        if (!link) return;
+        const href = link.getAttribute('href') ?? '';
+
+        const kategorie = link.dataset.kategorieWahl;
+        if (kategorie) {
+          pushDataLayer(DL_EVENTS.KATEGORIE_GEWAEHLT, {
+            kategorie,
+            quelle: link.dataset.kategorieQuelle ?? 'unbekannt',
+          });
+          return;
+        }
+
         if (href.startsWith('/anfrage')) {
-          trackEvent(GA_EVENTS.CTA_CLICK, { destination: href });
+          pushDataLayer(DL_EVENTS.CTA_CLICK, {
+            ziel: href,
+            quelle: link.dataset.ctaQuelle ?? window.location.pathname,
+          });
+          return;
+        }
+
+        if (href.startsWith('mailto:')) {
+          pushDataLayer(DL_EVENTS.KONTAKT_KLICK, { methode: 'mail' });
+        } else if (href.startsWith('tel:')) {
+          pushDataLayer(DL_EVENTS.KONTAKT_KLICK, { methode: 'telefon' });
         }
       });
     });

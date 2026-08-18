@@ -1,5 +1,12 @@
-import { useState } from 'react';
-import { trackEvent, GA_EVENTS, pushDataLayer, DL_EVENTS } from '../../lib/analytics';
+import { useState, useEffect, useRef } from 'react';
+import {
+  trackAnfrageStart,
+  trackAnfrageStep,
+  trackAnfrageSubmit,
+  getConsentPrefs,
+} from '../../lib/analytics';
+import { getAttribution } from '../../lib/attribution';
+import { LEAD_WERTE } from '../../lib/constants';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -434,6 +441,20 @@ function SuccessScreen({ referenceNumber }: { referenceNumber: string }) {
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
+const KATEGORIE = 'waermepumpe' as const;
+
+/** Schritt-Namen für die GA4-Trichteranalyse. 1–8 kommen aus OPTION_STEPS. */
+const KONTAKT_SCHRITTE: Record<number, string> = {
+  9: 'plz',
+  10: 'kontakt',
+  11: 'telefon',
+  12: 'adresse',
+};
+
+function schrittName(step: number): string {
+  return OPTION_STEPS[step - 1]?.field ?? KONTAKT_SCHRITTE[step] ?? `schritt-${step}`;
+}
+
 export default function HeatPumpQuoteForm() {
   const [currentStep, setCurrentStep] = useState(1);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -450,6 +471,17 @@ export default function HeatPumpQuoteForm() {
       ).join('')
     );
   });
+
+  // Trichter-Messung: meldet jeden Schritt genau einmal, und zwar beim ersten
+  // Erreichen. Zurückspringen feuert bewusst nicht erneut — sonst wären die
+  // Schrittzahlen nicht mehr monoton und die Abbruchquote pro Schritt unbrauchbar.
+  const maxSchritt = useRef(0);
+  useEffect(() => {
+    if (showSuccess) return;
+    if (currentStep <= maxSchritt.current) return;
+    maxSchritt.current = currentStep;
+    trackAnfrageStep(KATEGORIE, currentStep, schrittName(currentStep));
+  }, [showSuccess, currentStep]);
 
   function handleBack() {
     setErrors({});
@@ -478,11 +510,21 @@ export default function HeatPumpQuoteForm() {
     }
     setIsSubmitting(true);
     setSubmitError(false);
+    const consent = getConsentPrefs();
     try {
       const res = await fetch('/api/anfrage-waermepumpe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, referenceNumber: referenceNumber }),
+        body: JSON.stringify({
+          ...formData,
+          referenceNumber: referenceNumber,
+          // Kampagnen-Zuordnung und Consent-Status für die serverseitige
+          // GA4-Meldung. Alles optional — eine fehlende Angabe darf die
+          // Anfrage nie blockieren.
+          ...getAttribution(),
+          analyticsConsent: consent.analytics,
+          marketingConsent: consent.marketing,
+        }),
       });
       if (!res.ok) throw new Error('Server error');
     } catch (e) {
@@ -494,22 +536,15 @@ export default function HeatPumpQuoteForm() {
       return;
     }
     setIsSubmitting(false);
-    trackEvent(GA_EVENTS.FORM_SUBMIT, { form_type: 'heatpump' });
-    pushDataLayer(DL_EVENTS.ANFRAGE_SUBMIT, {
-      kategorie: 'waermepumpe',
-      einstieg: window.location.pathname,
-      referenz: referenceNumber,
-    });
+    // Löst in GTM ausschließlich den Google-Ads-Conversion-Tag aus.
+    // Das GA4-Lead-Event kommt serverseitig aus /api/anfrage-waermepumpe.
+    trackAnfrageSubmit(KATEGORIE, referenceNumber, LEAD_WERTE[KATEGORIE]);
     setShowSuccess(true);
   }
 
   function handleOptionSelect(field: keyof FormData, value: string) {
     if (currentStep === 1) {
-      trackEvent(GA_EVENTS.FORM_START, { form_type: 'heatpump' });
-      pushDataLayer(DL_EVENTS.ANFRAGE_START, {
-        kategorie: 'waermepumpe',
-        einstieg: window.location.pathname,
-      });
+      trackAnfrageStart(KATEGORIE);
     }
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors({});

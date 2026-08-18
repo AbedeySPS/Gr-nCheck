@@ -62,6 +62,7 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
       ad_user_data: 'denied',
       ad_personalization: 'denied',
       analytics_storage: 'denied',
+      personalization_storage: 'denied',
       functionality_storage: 'granted',
       security_storage: 'granted',
       wait_for_update: 500
@@ -69,6 +70,7 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
 
     // Wiederkehrende Besucher: gespeicherte Entscheidung synchron nachziehen,
     // noch bevor gtm.js lädt. Fehlende Felder gelten als "denied".
+    // Muss mit updateConsentMode() in src/lib/analytics.ts identisch bleiben.
     try {
       var saved = JSON.parse(localStorage.getItem('gruencheck_cookie_consent') || 'null');
       if (saved && saved.prefs) {
@@ -76,7 +78,8 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
           analytics_storage: saved.prefs.analytics === true ? 'granted' : 'denied',
           ad_storage: saved.prefs.marketing === true ? 'granted' : 'denied',
           ad_user_data: saved.prefs.marketing === true ? 'granted' : 'denied',
-          ad_personalization: saved.prefs.marketing === true ? 'granted' : 'denied'
+          ad_personalization: saved.prefs.marketing === true ? 'granted' : 'denied',
+          personalization_storage: saved.prefs.marketing === true ? 'granted' : 'denied'
         });
       }
     } catch (e) {}
