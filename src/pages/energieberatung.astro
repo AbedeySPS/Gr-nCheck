@@ -69,7 +69,7 @@ const leistungen = [
   <main>
 
     <!-- Hero -->
-    <section class="relative pt-32 pb-20 px-6 bg-zinc-50 overflow-hidden">
+    <section class="relative pt-32 pb-20 px-6 bg-gradient-to-b from-emerald-100 via-emerald-50 to-zinc-50 overflow-hidden">
       <div
         class="absolute inset-0 pointer-events-none"
         style="background-image: radial-gradient(circle, #d4d4d8 1px, transparent 1px); background-size: 40px 40px; opacity: 0.3;"
@@ -127,19 +127,19 @@ const leistungen = [
               Eine qualifizierte Energieberatung analysiert den energetischen Zustand Ihres
               Gebäudes und zeigt konkrete Schwachstellen auf: Wo geht Wärme verloren? Welche
               Maßnahmen haben den größten Effekt? Welche Investitionen helfen dabei,
-              <strong class="font-semibold text-emerald-700">Kosten zu senken</strong>?
+              Kosten zu senken?
             </p>
             <p>
               Das Ergebnis ist kein allgemeiner Ratgeber, sondern ein individueller Plan für
               Ihr Gebäude — auf Wunsch in Form des staatlich geförderten individuellen
               Sanierungsfahrplans (iSFP). Dieser zeigt Schritt für Schritt, wie Sie Ihr
               Gebäude durch aufeinander abgestimmte Maßnahmen energetisch verbessern und
-              <strong class="font-semibold text-emerald-700">Förderchancen nutzen</strong>
+              Förderchancen nutzen
               können.
             </p>
             <p>
               Für geförderte Beratungen und viele Förderprogramme sind
-              <strong class="font-semibold text-emerald-700">Energieeffizienz-Experten aus der dena-Expertenliste</strong>
+              Energieeffizienz-Experten aus der dena-Expertenliste
               relevant. GrünCheck vermittelt qualifizierte Berater aus Ihrer Region, die beide
               Seiten kennen: die Technik und die staatliche Förderung.
             </p>
@@ -186,7 +186,7 @@ const leistungen = [
         <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
           Für wen lohnt sich eine Energieberatung besonders?
         </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-zinc-500 leading-relaxed">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             'Eigentümer älterer Gebäude, die eine Sanierung planen',
             'Käufer von Bestandsimmobilien vor der ersten Renovierung',
@@ -195,11 +195,11 @@ const leistungen = [
             'Eigentümer, die Fördermittel für Sanierungsmaßnahmen beantragen möchten',
             'Vermieter, die die Energieeffizienzklasse ihres Gebäudes verbessern wollen',
           ].map((text, i) => (
-            <div class:list={['flex items-start gap-3 p-4 bg-emerald-50 rounded-xl reveal', i % 2 === 1 && 'reveal-delay-1']}>
-              <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class:list={['flex items-start gap-3 bg-emerald-500 rounded-xl p-5 reveal', i % 2 === 1 && 'reveal-delay-1']}>
+              <svg class="w-5 h-5 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5"/>
               </svg>
-              <span>{text}</span>
+              <span class="text-base font-semibold text-white leading-relaxed">{text}</span>
             </div>
           ))}
         </div>
@@ -232,13 +232,13 @@ const leistungen = [
               Beratung und dem beauftragten Berater. Für eine vollständige Vor-Ort-Beratung
               mit Gebäudeanalyse und individuellem Sanierungsfahrplan (iSFP) entstehen
               Honorarkosten, die jedoch durch
-              <strong class="font-semibold text-emerald-700">staatliche Förderprogramme</strong>
+              staatliche Förderprogramme
               erheblich reduziert werden können.
             </p>
             <p>
               Die konkrete Kostenauskunft erhalten Sie direkt von den Beratern auf GrünCheck.
               Über GrünCheck anfragen ist
-              <strong class="font-semibold text-emerald-700">kostenlos und unverbindlich</strong>.
+              kostenlos und unverbindlich.
             </p>
           </div>
         </div>
@@ -314,7 +314,7 @@ const leistungen = [
               Aktuell beträgt der Zuschuss 50% des förderfähigen Beratungshonorars, maximal
               650 Euro bei Ein- oder Zweifamilienhäusern und 850 Euro bei Wohngebäuden ab
               drei Wohneinheiten. Voraussetzung ist, dass die Beratung durch einen
-              <strong class="font-semibold text-emerald-700">Energieeffizienz-Experten aus der dena-Expertenliste</strong>
+              Energieeffizienz-Experten aus der dena-Expertenliste
               erfolgt.
             </p>
             <p>
