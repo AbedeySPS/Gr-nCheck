@@ -136,7 +136,7 @@ export default function CookieBanner() {
                 </h2>
                 <p className="text-sm text-zinc-500 leading-relaxed">
                   Wir verwenden Cookies, um die Website zu betreiben und zu verbessern. Technisch notwendige Cookies sind immer aktiv. Analyse- und Marketing-Cookies helfen uns, die Nutzung zu verstehen und den Erfolg unserer Werbung zu messen — diese setzen wir nur mit Ihrer Einwilligung.{' '}
-                  <a href="/cookies" className="text-emerald-600 hover:text-emerald-700 underline underline-offset-2">
+                  <a href="/cookies" className="text-emerald-700 hover:text-emerald-800 underline underline-offset-2">
                     Mehr erfahren
                   </a>
                 </p>

@@ -197,7 +197,7 @@ export default function ProviderSearch() {
           </p>
           <button
             onClick={() => { setStep('category'); setSelected(null); setPlz(''); }}
-            className="mt-6 text-sm text-emerald-600 hover:text-emerald-700 font-medium transition-colors"
+            className="mt-6 text-sm text-emerald-700 hover:text-emerald-800 font-medium transition-colors"
           >
             Weitere Kategorie anfragen
           </button>

@@ -1047,7 +1047,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
                         href="/datenschutz"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-emerald-600 hover:text-emerald-700 underline underline-offset-2"
+                        className="text-emerald-700 hover:text-emerald-800 underline underline-offset-2"
                         onClick={(e) => e.stopPropagation()}
                       >
                         Datenschutzerklärung

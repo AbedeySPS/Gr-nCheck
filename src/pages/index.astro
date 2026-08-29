@@ -1,4 +1,6 @@
 ---
+export const prerender = true;
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Hero from '../components/astro/Hero.astro';
@@ -139,7 +141,7 @@ const serviceSchemas = SERVICES.map((service) => ({
             </p>
             <a
               href="mailto:info@gruencheck.de"
-              class="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors"
+              class="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
             >
               Frage stellen
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

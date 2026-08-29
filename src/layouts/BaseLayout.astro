@@ -50,6 +50,10 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
 <!DOCTYPE html>
 <html lang="de">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
+
   <!-- Google Consent Mode v2 — MUSS vor dem GTM-Snippet stehen.
        Default: alles verweigert. Der Cookie-Banner sendet danach ein
        'consent update' (siehe src/lib/analytics.ts → updateConsentMode). -->
@@ -93,9 +97,6 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
   })(window,document,'script','dataLayer','GTM-W8LL2JF2');</script>
   <!-- End Google Tag Manager -->
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <meta name="robots" content="index, follow" />
 
@@ -128,7 +129,7 @@ const allSchemas = [organizationSchema, ...extraJsonLd];
   <!-- End Google Tag Manager (noscript) -->
 
   <slot />
-  <CookieBanner client:load />
+  <CookieBanner client:idle />
   <AnalyticsInit />
   <Analytics />
   <SpeedInsights />
