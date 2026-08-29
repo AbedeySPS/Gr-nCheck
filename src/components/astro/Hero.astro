@@ -16,12 +16,13 @@ import ProviderSearch from '../react/ProviderSearch';
         <Picture
           src={heroImage}
           formats={['avif', 'webp']}
-          widths={[640, 1024, 1376]}
+          widths={[640, 828, 1080, 1200]}
           sizes="(min-width: 1024px) 48vw, 100vw"
           alt="Modernes Einfamilienhaus mit Photovoltaik-Anlage, Wärmepumpe und Garten"
           class="h-[22rem] w-full rounded-[1.75rem] object-cover object-center sm:h-[30rem] lg:h-[39rem]"
           loading="eager"
           fetchpriority="high"
+          quality={82}
         />
         <ul class="mt-7 flex flex-col items-center justify-center gap-3 text-sm text-zinc-600 sm:flex-row sm:flex-wrap sm:gap-6" aria-label="Vorteile">
           {[
