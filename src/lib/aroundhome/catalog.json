@@ -1,0 +1,1067 @@
+{
+  "30": [
+    {
+      "id": "3f4b73c0b8af012d2fdb38ac6f7d89ab",
+      "label": "[EIGNUNG DACH] Wie groß ist Ihre nutzbare Dachfläche? (Adresse erfragen für Berechnung mit Dachflächen Tool)",
+      "page": 1,
+      "answers": [
+        {
+          "id": "3f526740b8af012d2fdc38ac6f7d89ab",
+          "label": "Länge x Breite (in Meter):",
+          "page": 1
+        },
+        {
+          "id": "3f573740b8af012d2fdd38ac6f7d89ab",
+          "label": "Dachfläche in Quadratmeteranzahl (Alternativ):",
+          "page": 1
+        },
+        {
+          "id": "3f5c0c50b8af012d2fde38ac6f7d89ab",
+          "label": "Weiß nicht genau",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "3ec7ea70b8af012d2fb638ac6f7d89ab",
+      "label": "[EIGNUNG DACH] Leistung in kWp:",
+      "page": 1,
+      "answers": [
+        {
+          "id": "3ec9ed30b8af012d2fb738ac6f7d89ab",
+          "label": "Bis 3 kWp",
+          "page": 1
+        },
+        {
+          "id": "8facd8a077520130be6c00188bf91b36",
+          "label": "3 bis 4 kWp",
+          "page": 1
+        },
+        {
+          "id": "3ed4dfb0b8af012d2fb938ac6f7d89ab",
+          "label": "4 bis 7 kWp",
+          "page": 1
+        },
+        {
+          "id": "3ed61820b8af012d2fba38ac6f7d89ab",
+          "label": "7 bis 13 kWp",
+          "page": 1
+        },
+        {
+          "id": "3ed755e0b8af012d2fbb38ac6f7d89ab",
+          "label": "13 bis 20 kWp",
+          "page": 1
+        },
+        {
+          "id": "3ed8a490b8af012d2fbc38ac6f7d89ab",
+          "label": "20 bis 30 kWp",
+          "page": 1
+        },
+        {
+          "id": "3eda0630b8af012d2fbd38ac6f7d89ab",
+          "label": "30 bis 100 kWp",
+          "page": 1
+        },
+        {
+          "id": "3edb72d0b8af012d2fbe38ac6f7d89ab",
+          "label": "Über 100 kWp",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "a3800cb00840013a89f8362219053693",
+      "label": "[EIGNUNG DACH] Wo möchten Sie die Photovoltaik installieren?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "bf47a3800840013a89f9362219053693",
+          "label": "Ein-/Zweifamilienhaus",
+          "page": 1
+        },
+        {
+          "id": "c27167300840013a89fa362219053693",
+          "label": "Mehrfamilienhaus",
+          "page": 1
+        },
+        {
+          "id": "c7f917900840013ae83b1ab74394affc",
+          "label": "Firmengebäude",
+          "page": 1
+        },
+        {
+          "id": "ced352600840013ae83c1ab74394affc",
+          "label": "Freilandfläche",
+          "page": 1
+        },
+        {
+          "id": "d1dbf8100840013a78f6669d3f7783d0",
+          "label": "Sonstiges",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "4a0aecd01664013be627328828ddc05b",
+      "label": "[EIGNUNG DACH] Um welchen Gebäudetyp* handelt es sich?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "7408d0d01664013be628328828ddc05b",
+          "label": "Freistehendes Haus",
+          "page": 2
+        },
+        {
+          "id": "773a3d501664013be629328828ddc05b",
+          "label": "Doppelhaushälfte",
+          "page": 2
+        },
+        {
+          "id": "8067f4f01664013be62a328828ddc05b",
+          "label": "Reihenmittelhaus",
+          "page": 2
+        },
+        {
+          "id": "8464b6c01664013b523a66db3246e55f",
+          "label": "Reihenendhaus",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "db989cb01664013be62e328828ddc05b",
+      "label": "[EIGNUNG DACH] Um welchen Gebäudetyp handelt es sich?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "ec9aa2d01664013bd35a4e7f8ffd3b5f",
+          "label": "Freistehende Garage",
+          "page": 2
+        },
+        {
+          "id": "ef34f8401664013be62f328828ddc05b",
+          "label": "Garage am Haus",
+          "page": 2
+        },
+        {
+          "id": "f187f9901664013b523c66db3246e55f",
+          "label": "Gartenhaus",
+          "page": 2
+        },
+        {
+          "id": "f3c997c01664013bd35b4e7f8ffd3b5f",
+          "label": "Stall",
+          "page": 2
+        },
+        {
+          "id": "f69190101664013bd35c4e7f8ffd3b5f",
+          "label": "Sonstiges",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "77a7d5c0799a01398fde3628c8dfbfe7",
+      "label": "[EIGNUNG DACH] Wie alt ist Ihr Dach?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "8d06e630799a0139c39022f6e5ebf9c5",
+          "label": "Unter 30 Jahre",
+          "page": 2
+        },
+        {
+          "id": "92056430799a013917c36239fec03ad9",
+          "label": "30-70 Jahre",
+          "page": 2
+        },
+        {
+          "id": "97c66fb0799a0139dd677eb8737aa054",
+          "label": "Über 70 Jahre",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "feb36d3079b90135e9883ca82a146178",
+      "label": "[EIGNUNG DACH] Welche Dachform hat Ihr Haus?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "0b85f83079ba0135ce533ca82a128a24",
+          "label": "Satteldach",
+          "page": 2
+        },
+        {
+          "id": "111516a079ba0135ce543ca82a128a24",
+          "label": "Pultdach",
+          "page": 2
+        },
+        {
+          "id": "18cf9d8079ba0135e9893ca82a146178",
+          "label": "Flachdach",
+          "page": 2
+        },
+        {
+          "id": "44a1f9c00841013ae83d1ab74394affc",
+          "label": "Walmdach",
+          "page": 2
+        },
+        {
+          "id": "20f9f0f079ba0135e98a3ca82a146178",
+          "label": "Sonstiges",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "684ecc50e72601356fdf3ca82a146178",
+      "label": "[EIGNUNG DACH] Womit ist ihr Dach gedeckt? (Dachdeckungstyp)",
+      "page": 2,
+      "answers": [
+        {
+          "id": "c1c1b930e72601356fe03ca82a146178",
+          "label": "Unbefestigte Dachziegel / Dachpfannen",
+          "page": 2
+        },
+        {
+          "id": "4b3fb410896e013916c2621d2efa80e7",
+          "label": "Befestigte Dachziegel / Dachpfannen (zb. vermörtelt)",
+          "page": 2
+        },
+        {
+          "id": "3ad8f2f0631d0136b5953ca82a146178",
+          "label": "Bitumen / Teerpappe",
+          "page": 2
+        },
+        {
+          "id": "e54c30a0e72601356bc43ca82a128a24",
+          "label": "Blechdach / Metalldach",
+          "page": 2
+        },
+        {
+          "id": "020ad720e72701356bc83ca82a128a24",
+          "label": "Naturschiefer",
+          "page": 2
+        },
+        {
+          "id": "cc0be2405c08013644f13ca82a146178",
+          "label": "Asbest / Faserzementwolle / Eternit / Welleternit / Kunstschiefer",
+          "page": 3
+        },
+        {
+          "id": "072ac760e72701356fe13ca82a146178",
+          "label": "Sonstiges",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "517f3980e72801356fe33ca82a146178",
+      "label": "[EIGNUNG DACH] Haben Sie bereits eine Bestandsanlage?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "5cffb2f0e72801356bd03ca82a128a24",
+          "label": "Ja, wird aber vor der Neuinstallation selbst demontiert.",
+          "page": 3
+        },
+        {
+          "id": "e802d4a01b1f013b524066db3246e55f",
+          "label": "Ja, soll mit der neuen kombiniert werden.",
+          "page": 3
+        },
+        {
+          "id": "2200da203cde013bad001205644bcef7",
+          "label": "Ja, soll aber nicht mit der neuen Anlage kombiniert werden.",
+          "page": 3
+        },
+        {
+          "id": "0d3311701b20013b524166db3246e55f",
+          "label": "Nein",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "0b3655a072c201346c7344a8421949bc",
+      "label": "[EIGNUNG KUNDE] Handelt es sich bei dem Interessenten um den Eigentümer/Entscheider?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "3c646b3072c401346c7444a8421949bc",
+          "label": "Ja",
+          "page": 3
+        },
+        {
+          "id": "e2df15602bc9013d2fa47e19ec7cbc2e",
+          "label": "Ja, Eigentümergemeinschaft",
+          "page": 3
+        },
+        {
+          "id": "3e83b73072c401346c7544a8421949bc",
+          "label": "Nein",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "ac388df01664013be62c328828ddc05b",
+      "label": "[EIGNUNG KUNDE] Sind Sie alleiniger Eigentümer der Immobilie?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "b5a88a101664013be62d328828ddc05b",
+          "label": "Ja",
+          "page": 3
+        },
+        {
+          "id": "b83d6d201664013b523b66db3246e55f",
+          "label": "Nein, Eigentümergemeinschaft",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "afa15ad0fe970135b37a3ca82a146178",
+      "label": "[EIGNUNG KUNDE] Bewohnt der Interessent die Immobilie selbst?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "b7880cb0fe970135b37b3ca82a146178",
+          "label": "Ja",
+          "page": 3
+        },
+        {
+          "id": "bad52c40fe970135b37c3ca82a146178",
+          "label": "Nein",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "3f6413e0b8af012d2fdf38ac6f7d89ab",
+      "label": "[EIGNUNG KUNDE] Wann soll die Photovoltaik installiert werden?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "403619d0b8af012d2ff238ac6f7d89ab",
+          "label": "So schnell wie möglich",
+          "page": 3
+        },
+        {
+          "id": "7585a1700842013ae83e1ab74394affc",
+          "label": "1-3 Monate",
+          "page": 3
+        },
+        {
+          "id": "7bd613800842013a78f7669d3f7783d0",
+          "label": "4-6 Monate",
+          "page": 3
+        },
+        {
+          "id": "82cb20600842013a89fb362219053693",
+          "label": "Mehr als 6 Monate",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "49a93f6037c50134332644a842192646",
+      "label": "[EIGNUNG KUNDE] Welche Finanzierung kommt für Sie in Frage?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "502fd41037c50134f08944a8421949bc",
+          "label": "Mieten",
+          "page": 4
+        },
+        {
+          "id": "523d8f8037c50134f08a44a8421949bc",
+          "label": "Kaufen",
+          "page": 4
+        },
+        {
+          "id": "56ae194037c50134f08b44a8421949bc",
+          "label": "Beides Interessant",
+          "page": 4
+        },
+        {
+          "id": "1ce229a0741e013420d644a8421949bc",
+          "label": "Weiß nicht",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "d55f2da03491013572723ca82a146178",
+      "label": "[EIGNUNG KUNDE] Wie hoch ist Ihr jährlicher Stromverbrauch?",
+      "page": 4,
+      "answers": [
+        {
+          "id": "dd8008c03491013572733ca82a146178",
+          "label": "Bis 3.000 kWh / Abschlag unter 80€ monatlich bzw. 1000€ jährlich",
+          "page": 4
+        },
+        {
+          "id": "8fabef70d69401399262367435b68e30",
+          "label": "Unter 3.000 kWh ABER zeitnah steigender Stromverbrauch zu erwarten (z.B. Anschaffung E-Auto, Wärmepumpe o.Ä.)",
+          "page": 4
+        },
+        {
+          "id": "dffa18a03491013572743ca82a146178",
+          "label": "3.001 - 4.000 kWh / Abschlag zwischen 80€ - 120€ monatlich bzw. 1.000€ - 1.400€ jährlich",
+          "page": 4
+        },
+        {
+          "id": "54815470d69501391031227839047262",
+          "label": "4.001 - 6.000 kWh / Abschlag zwischen 121€ - 165€ monatlich bzw. 1.401€ - 2.000€ jährlich",
+          "page": 4
+        },
+        {
+          "id": "e27df0d03491013572753ca82a146178",
+          "label": "Über 6.000 kWh / Abschlag über 165€ monatlich bzw. 2.001€ jährlich",
+          "page": 4
+        },
+        {
+          "id": "cd50d46043a0013ee2ed0e4a0b882dab",
+          "label": "[nur MFH/Gewerbe] bis 20.000 kWh - z.B. kleines Büro",
+          "page": 4
+        },
+        {
+          "id": "d30754f043a0013ee308729c13186d82",
+          "label": "[nur MFH/Gewerbe] 20.001 - 100.000 kWh - z.B. Gastronomie",
+          "page": 4
+        },
+        {
+          "id": "d8a1cd6043a0013e50382efbd9a98b17",
+          "label": "[nur MFH/Gewerbe] 100.001 - 300.000 kWh - z.B. Werkstatt",
+          "page": 4
+        },
+        {
+          "id": "dc946be043a0013ee2ed0e4a0b882dab",
+          "label": "[nur MFH/Gewerbe] über 300.001 kWh - z.B. Produktion",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "52fc79f0abc401373c863ca82a128a24",
+      "label": "[EIGNUNG KUNDE] Möchten Sie Ihre Photovoltaik Anlage durch einen Stromspeicher ergänzen?",
+      "page": 4,
+      "answers": [
+        {
+          "id": "7a193cc0abc4013705073ca82a146178",
+          "label": "Ja",
+          "page": 4
+        },
+        {
+          "id": "7d63b200abc4013705083ca82a146178",
+          "label": "Nein",
+          "page": 4
+        },
+        {
+          "id": "880396b0abc401373c873ca82a128a24",
+          "label": "Weiß nicht",
+          "page": 4
+        }
+      ]
+    }
+  ],
+  "586": [
+    {
+      "id": "686c127006fa013567e43ca82a146178",
+      "label": "Wann wären Sie bereit die neue Heizung einbauen zu lassen?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "c2895a50e92d0139b8de4e211779ad82",
+          "label": "Sofort",
+          "page": 1
+        },
+        {
+          "id": "e0713530b7510135fe493ca82a128a24",
+          "label": "1 bis 3 Monate",
+          "page": 1
+        },
+        {
+          "id": "e472a950b7510135fe4a3ca82a128a24",
+          "label": "4 bis 6 Monate",
+          "page": 1
+        },
+        {
+          "id": "cadad070e92d013955da06ae4b627523",
+          "label": "7 bis 12 Monate",
+          "page": 1
+        },
+        {
+          "id": "d2d52530e92d0139b8df4e211779ad82",
+          "label": "Später als 12 Monate",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "4e55bf5006fa01354f133ca82a128a24",
+      "label": "Handelt es sich bei dem Interessenten um den Eigentümer/Entscheider?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "510aca4006fa01354f143ca82a128a24",
+          "label": "Ja",
+          "page": 1
+        },
+        {
+          "id": "528f58e006fa013567df3ca82a146178",
+          "label": "Nein",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "b700de9006f9013567cb3ca82a146178",
+      "label": "Womit möchten Sie in Zukunft heizen?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "e6cf7950b32c013598023ca82a146178",
+          "label": "Wärmepumpe",
+          "page": 1
+        },
+        {
+          "id": "e2e112a0b32c0135f8603ca82a128a24",
+          "label": "Holz/Pellets",
+          "page": 1
+        },
+        {
+          "id": "a4b9954010ad0136f6193ca82a146178",
+          "label": "Erdgas",
+          "page": 1
+        },
+        {
+          "id": "b69ccb6058ae0135b3ea3ca82a128a24",
+          "label": "Heizöl",
+          "page": 1
+        },
+        {
+          "id": "bd7b20d058ae0135b3eb3ca82a128a24",
+          "label": "Strom",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "9dc541f006f9013567c93ca82a146178",
+      "label": "Womit heizen Sie aktuell?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "46bc6ae0b32c013598003ca82a146178",
+          "label": "Holz/Pellets",
+          "page": 1
+        },
+        {
+          "id": "4dcd41a0b32c013598013ca82a146178",
+          "label": "Wärmepumpe",
+          "page": 1
+        },
+        {
+          "id": "792b071010ad01367b533ca82a128a24",
+          "label": "Erdgas",
+          "page": 1
+        },
+        {
+          "id": "87a5311010ad0136f6183ca82a146178",
+          "label": "Flüssiggas",
+          "page": 1
+        },
+        {
+          "id": "a728fc4006f901354ef73ca82a128a24",
+          "label": "Heizöl",
+          "page": 1
+        },
+        {
+          "id": "a9375a8006f901354ef83ca82a128a24",
+          "label": "Strom",
+          "page": 1
+        },
+        {
+          "id": "ac17cc2006f901354ef93ca82a128a24",
+          "label": "Sonstiges",
+          "page": 2
+        },
+        {
+          "id": "4b7b5c8076bf013a46433a569657e271",
+          "label": "Erstinstallation/ Neubauprojekt",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "e15aa41006f901354f053ca82a128a24",
+      "label": "Wie groß ist die zu beheizende Fläche?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "e48fa28006f9013567d13ca82a146178",
+          "label": "Bis 100 m²",
+          "page": 2
+        },
+        {
+          "id": "cdfeb940b4e4013aec333eac1d33c6f3",
+          "label": "101 - 140 m²",
+          "page": 2
+        },
+        {
+          "id": "d3d2b950b4e4013aec343eac1d33c6f3",
+          "label": "141 - 180 m²",
+          "page": 2
+        },
+        {
+          "id": "d82def80b4e4013aed100a29f9404f70",
+          "label": "181 - 250 m²",
+          "page": 2
+        },
+        {
+          "id": "deb9fed0b4e4013aed110a29f9404f70",
+          "label": "251 - 400 m²",
+          "page": 2
+        },
+        {
+          "id": "90032f007ac40135eb323ca82a146178",
+          "label": "Mehr als 400 m²",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "0548d39006fa01354f093ca82a128a24",
+      "label": "Wie werden die Räume derzeit beheizt?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "0b0ff35006fa013567d93ca82a146178",
+          "label": "Heizkörper",
+          "page": 2
+        },
+        {
+          "id": "0e6dde0006fa01354f0a3ca82a128a24",
+          "label": "Fußbodenheizung",
+          "page": 2
+        },
+        {
+          "id": "11457fa006fa01354f0b3ca82a128a24",
+          "label": "Heizkörper & Fußbodenheizung",
+          "page": 2
+        },
+        {
+          "id": "26571730b4e5013a79b226236c224e67",
+          "label": "Sonstiges",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "b77656d0b4e5013a79b326236c224e67",
+      "label": "Wie wird aktuell bei Ihnen Warmwasser erzeugt?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "c6fb5260b4e5013aec353eac1d33c6f3",
+          "label": "Zentral über Heizung",
+          "page": 2
+        },
+        {
+          "id": "cc3661d0b4e5013aed120a29f9404f70",
+          "label": "Separat (z.B. Durchlauferhitzer oder Boiler)",
+          "page": 2
+        },
+        {
+          "id": "cf2cf2f0b4e5013aec363eac1d33c6f3",
+          "label": "Solarthermie",
+          "page": 2
+        },
+        {
+          "id": "d519f770b4e5013ade6a4a96cf4698d2",
+          "label": "Weiß nicht/ Sonstiges",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "aa6edb3079e10135e9d13ca82a146178",
+      "label": "Welches Baujahr hat das Gebäude?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "b0ca717079e1013548643ca82a128a24",
+          "label": "vor 1978",
+          "page": 2
+        },
+        {
+          "id": "b63cfdf079e1013548653ca82a128a24",
+          "label": "1978 - 1994",
+          "page": 2
+        },
+        {
+          "id": "b9e7d6d079e1013548663ca82a128a24",
+          "label": "1995 - 2001",
+          "page": 2
+        },
+        {
+          "id": "2c84be8025f7013675b33ca82a146178",
+          "label": "2002 - 2024",
+          "page": 2
+        },
+        {
+          "id": "dead679079e10135e9d33ca82a146178",
+          "label": "Neubau",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "b812a300de7b013a3756020f478813a2",
+      "label": "Um welchen Gebäudetyp handelt es sich?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "0f16a5f0de7c013a8b357e05eb95479e",
+          "label": "Einfamilienhaus / Zweifamilienhaus",
+          "page": 2
+        },
+        {
+          "id": "13002830de7c013a375b020f478813a2",
+          "label": "Doppelhaus / Reihenhaus",
+          "page": 2
+        },
+        {
+          "id": "1496f1c0de7c013adced326f6eb74d75",
+          "label": "Mehrfamilienhaus",
+          "page": 3
+        },
+        {
+          "id": "16057c40de7c013a9ac976b00eea55b5",
+          "label": "Eigentumswohnung",
+          "page": 3
+        },
+        {
+          "id": "1903a8e0de7c013adcee326f6eb74d75",
+          "label": "Gewerbe",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "1123ac10b4ea013a79b426236c224e67",
+      "label": "[Wärmepumpe] Für welche Art von Wärmepumpe interessieren Sie sich?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "1d366cf0b4ea013ade6b4a96cf4698d2",
+          "label": "Luftwärmepumpe",
+          "page": 3
+        },
+        {
+          "id": "20357200b4ea013aec373eac1d33c6f3",
+          "label": "Erdwärmepumpe",
+          "page": 3
+        },
+        {
+          "id": "2438c7f0b4ea013aed140a29f9404f70",
+          "label": "Beides interessant",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "e7756f40b4ea013a79b726236c224e67",
+      "label": "[Wärmepumpe & Gebäudebaujahr vor 1995] Wann wurde Ihr Gebäude zuletzt energetisch saniert oder ist eine Sanierung geplant? (insbesondere Außenwanddämmung / Dachdämmung)",
+      "page": 3,
+      "answers": [
+        {
+          "id": "111103b0b4eb013ade714a96cf4698d2",
+          "label": "Energetische Sanierung in den letzten 30 Jahren",
+          "page": 3
+        },
+        {
+          "id": "284d4350b4eb013aec3a3eac1d33c6f3",
+          "label": "KEINE energetische Sanierung in den letzten 30 Jahren",
+          "page": 3
+        },
+        {
+          "id": "33619a90b4eb013ade724a96cf4698d2",
+          "label": "Energetische Sanierung zeitnah geplant",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "d8bc5b10b4eb013aec3b3eac1d33c6f3",
+      "label": "[Pellet/Holz] Haben Sie etwa 5 m² Platz im Keller oder im Außenbereich des Hauses, um Pellets zu lagern?",
+      "page": 3,
+      "answers": [
+        {
+          "id": "e7e16e10b4eb013aed1b0a29f9404f70",
+          "label": "Ja",
+          "page": 3
+        },
+        {
+          "id": "ebbde170b4eb013ade734a96cf4698d2",
+          "label": "Nein, nicht möglich",
+          "page": 3
+        },
+        {
+          "id": "f489b9f0b4eb013aec3c3eac1d33c6f3",
+          "label": "Weiß nicht/ Beraten Sie mich",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "e0baeb1010ad0136f61c3ca82a146178",
+      "label": "[Erdgas] Ist bei Ihnen ein Erdgas-Anschluss verfügbar?",
+      "page": 4,
+      "answers": [
+        {
+          "id": "70c5f840e92d0139cfda6a736ca7c81f",
+          "label": "Gasanschluss im Haus",
+          "page": 4
+        },
+        {
+          "id": "756c19a0e92d013955d806ae4b627523",
+          "label": "Gasanschluss in der Straße",
+          "page": 4
+        },
+        {
+          "id": "7bd946e0e92d013955d906ae4b627523",
+          "label": "Kein Gasanschluss an Haus/ Straße",
+          "page": 4
+        },
+        {
+          "id": "8037e480e92d01397fb21e5f2946414a",
+          "label": "Weiß nicht/ noch nicht geprüft",
+          "page": 4
+        },
+        {
+          "id": "d7c3f3700e3b013a78fd669d3f7783d0",
+          "label": "Gasanschluss im Haus",
+          "page": 4
+        },
+        {
+          "id": "dd0f34d00e3b013ab72f726b108c030e",
+          "label": "Gasanschluss in der Straße",
+          "page": 4
+        },
+        {
+          "id": "e17dfe700e3b013a78fe669d3f7783d0",
+          "label": "Kein Gasanschluss an Haus/ Straße",
+          "page": 4
+        },
+        {
+          "id": "e57cb2a00e3b013a8a01362219053693",
+          "label": "Weiß nicht/ noch nicht geprüft",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "91906a30b4ec013ade754a96cf4698d2",
+      "label": "[Strom] Wie viele Räume wollen Sie beheizen?",
+      "page": 4,
+      "answers": [
+        {
+          "id": "1402a4b0c86f013a10c106575adf814a",
+          "label": "Weiß noch nicht",
+          "page": 4
+        },
+        {
+          "id": "a79dd8f0b4ec013ade764a96cf4698d2",
+          "label": "1",
+          "page": 4
+        },
+        {
+          "id": "ac610e00b4ec013a79ba26236c224e67",
+          "label": "2 bis 3",
+          "page": 4
+        },
+        {
+          "id": "b67d1ae0b4ec013a79bb26236c224e67",
+          "label": "Gesamtes Haus / Wohnung",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "73616210b4ed013ade7a4a96cf4698d2",
+      "label": "[Strom] Welche Art der Elektroheizung wünschen Sie?",
+      "page": 4,
+      "answers": [
+        {
+          "id": "7f8fb940b4ed013a79c426236c224e67",
+          "label": "Elektroheizung / Infrarotheizung",
+          "page": 4
+        },
+        {
+          "id": "86b0d080b4ed013aec3e3eac1d33c6f3",
+          "label": "Elektrische Fußbodenheizung",
+          "page": 4
+        },
+        {
+          "id": "8d7d0250b4ed013ade7b4a96cf4698d2",
+          "label": "Durchlauferhitzer",
+          "page": 4
+        },
+        {
+          "id": "9ab8d060b4ed013ade7c4a96cf4698d2",
+          "label": "Weiß nicht / Beratung erwünscht",
+          "page": 4
+        }
+      ]
+    }
+  ],
+  "817": [
+    {
+      "id": "ffae2720d3c6013c307e4ea32dcb0014",
+      "label": "Um welches Gebäude handelt es sich?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "0d55a190d3c7013caac50a9c77abc38f",
+          "label": "Einfamilienhaus",
+          "page": 1
+        },
+        {
+          "id": "12261a60d3c7013c66f0267544773787",
+          "label": "Zweifamilienhaus",
+          "page": 1
+        },
+        {
+          "id": "17414c00d3c7013caac60a9c77abc38f",
+          "label": "Mehrfamilienhaus",
+          "page": 1
+        },
+        {
+          "id": "f752794003fa013e134112c912d23c45",
+          "label": "Gewerbe",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "44871200d3c7013c307f4ea32dcb0014",
+      "label": "Wird das Gebäude überwiegend als Wohngebäude genutzt?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "6fa4e120d3c7013c66f3267544773787",
+          "label": "Ja",
+          "page": 1
+        },
+        {
+          "id": "72e64cb0d3c7013caac80a9c77abc38f",
+          "label": "Nein",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "89a369d0d3c7013caac90a9c77abc38f",
+      "label": "Wann wurde das Gebäude gebaut?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "91733860d3c7013caaca0a9c77abc38f",
+          "label": "Vor 1995",
+          "page": 1
+        },
+        {
+          "id": "9a52bf10d3c7013c66f5267544773787",
+          "label": "1995-2013",
+          "page": 1
+        },
+        {
+          "id": "a4f10aa0d3c7013caacb0a9c77abc38f",
+          "label": "Nach 2014",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ab4b15605c81013da285069c85cd560a",
+      "label": "Welche der folgenden Maßnahmen planen Sie in nächster Zeit?",
+      "page": 1,
+      "answers": [
+        {
+          "id": "b89ee4405c81013d57a34292939f9465",
+          "label": "(unter 15 Fenster) Austausch von Fenstern (ca.10.000€)",
+          "page": 1
+        },
+        {
+          "id": "bdc8c4e05c81013da286069c85cd560a",
+          "label": "(Mehr als 15 Fenster) Austausch von Fenstern (ca. 20.000€)",
+          "page": 1
+        },
+        {
+          "id": "ce304b405c81013d2f0e7254d1943ee2",
+          "label": "Einbau neuer Dachfenster oder Haustüren (ca. 10.000€)",
+          "page": 1
+        },
+        {
+          "id": "d697c7805c81013d9a1d12c74f189f51",
+          "label": "Dachsanierung (z.B. Neueindeckung) (>20.000€)",
+          "page": 1
+        },
+        {
+          "id": "d812d7f05c81013db7d93e7bd17be337",
+          "label": "Fassadendämmung (>20.000€)",
+          "page": 1
+        },
+        {
+          "id": "c455ddd09884013ed59a6ed4bc53613c",
+          "label": "Solaranlage / Heizung",
+          "page": 1
+        },
+        {
+          "id": "3f8a3d506775013d2e097e65554ce3f8",
+          "label": "Keine Maßnahmen",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "e3aa16905c81013d9a1e12c74f189f51",
+      "label": "[Kunde unter 20.000€] Haben Sie dennoch Interesse an einer professionellen Energieberatung?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "ef82bd205c81013d57a54292939f9465",
+          "label": "Ja",
+          "page": 2
+        },
+        {
+          "id": "f24862b05c81013da287069c85cd560a",
+          "label": "Nein",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "7bea55e091c2013c984d2eaa1b5f41a4",
+      "label": "Handelt es sich bei dem Interessenten um den Eigentümer/Entscheider?",
+      "page": 2,
+      "answers": [
+        {
+          "id": "c3deae8091c2013c8ec5763b1c91c681",
+          "label": "Ja",
+          "page": 2
+        },
+        {
+          "id": "c687318091c2013c1bb75eb2aa4cadac",
+          "label": "Nein",
+          "page": 2
+        }
+      ]
+    }
+  ]
+}

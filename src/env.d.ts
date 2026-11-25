@@ -1,6 +1,13 @@
 /// <reference types="astro/client" />
 
 interface ImportMetaEnv {
+  readonly AROUNDHOME_API_URL?: string;
+  readonly AROUNDHOME_PARTNER_ID?: string;
+  readonly AROUNDHOME_ENABLED?: string;
+  readonly AROUNDHOME_TEST_MODE?: string;
+  readonly AROUNDHOME_CONTRACT_CONFIRMED?: string;
+  readonly AROUNDHOME_LIVE_APPROVED?: string;
+  readonly AROUNDHOME_TIMEOUT_MS?: string;
   /** Supabase-Projekt-URL, z.B. https://xxxxx.supabase.co. Nur serverseitig. */
   readonly SUPABASE_URL: string;
   /**

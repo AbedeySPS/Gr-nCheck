@@ -1,0 +1,22 @@
+{
+  "category": "photovoltaik",
+  "lead": {
+    "vorname": "Max",
+    "nachname": "Mustermann",
+    "email": "test@aroundhome.de",
+    "plz": "12161",
+    "telefon": "VOM_OPERATOR_EINTRAGEN",
+    "strasse": "TESTADRESSE_EINTRAGEN",
+    "ort": "TESTORT_EINTRAGEN",
+    "aroundhome_answers": {
+      "questions": {
+        "feb36d3079b90135e9883ca82a146178": [
+          "0b85f83079ba0135ce533ca82a128a24"
+        ],
+        "3f4b73c0b8af012d2fdb38ac6f7d89ab": [
+          "3f5c0c50b8af012d2fde38ac6f7d89ab"
+        ]
+      }
+    }
+  }
+}
