@@ -330,6 +330,7 @@ Die zentrale Auswahlmechanik in Rechner und Formularen — statt Radiobuttons wi
 - **Hover:** Kante `emerald-200`, Fläche Schleier bei 30–40 % Deckung.
 - **Ausgewählt:** Kante Solargrün Signal, Fläche Solargrün Schleier, Text Graphit 900, plus ein 20px-Häkchenkreis in Solargrün Signal rechts. Im Rechner zusätzlich der Auswahl-Halo.
 - Optionen tragen häufig ein zweites, kleineres Sublabel (Graphit 500, im ausgewählten Zustand Solargrün) — die Einordnung („≈ mittleres Haus") steht direkt am Wert.
+- Anfrageformulare: gelieferte SVG-Icons v2 links neben dem Label (32 px mobil, 48 px ab `sm`). Icons sind dekorativ; Optionen ohne passendes Motiv bleiben ohne Icon. Zuordnung: `src/lib/form-option-icons.ts`, Quellen: [docs/solar-icons.md](docs/solar-icons.md), [docs/heat-pump-icons.md](docs/heat-pump-icons.md).
 
 ### Navigation
 - **Header:** fixiert, 4rem hoch, Papier bei 95 % mit `backdrop-blur-md` und einer Haarlinie in Graphit 100/80. Wortmarke links (Logo 36px + „Grün" in Solargrün, „Check" in Graphit 900), Links mittig in 0.875rem/500 Graphit 500, CTA rechts in Solargrün Tief.
