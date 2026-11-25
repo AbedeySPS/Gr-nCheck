@@ -10,7 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run",
+    "test:db": "vitest run tests/aroundhome-db.test.ts",
+    "aroundhome:test": "node scripts/aroundhome-test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.2",
@@ -30,9 +33,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@electric-sql/pglite": "^0.5.8",
     "@tailwindcss/vite": "^4.2.2",
+    "happy-dom": "^20.14.5",
     "tailwindcss": "^4.2.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.3"
   },
   "overrides": {
     "path-to-regexp": "6.3.0"
