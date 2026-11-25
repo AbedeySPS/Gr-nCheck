@@ -56,14 +56,13 @@ export const SERVICES = [
     title: 'Solaranlagen',
     subtitle: 'Photovoltaik & Batteriespeicher',
     description:
-      'Vergleichen Sie geprüfte Solaranlagen-Anbieter in Ihrer Region. Von der Planung über die Installation bis zur Wartung — wir helfen Ihnen, den richtigen Partner für Ihre Photovoltaikanlage zu finden.',
+      'Vergleichen Sie Solaranlagen-Anbieter in Ihrer Region. Von der Planung über die Installation bis zur Wartung — wir helfen Ihnen, den richtigen Partner für Ihre Photovoltaikanlage zu finden.',
     benefits: [
       'Bis zu 30% Stromkosten sparen',
       'Staatliche Förderung nutzen',
       'Überschuss ins Netz einspeisen',
       'Kombination mit Batteriespeicher',
     ],
-    stats: { value: '23', unit: 'geprüfte Anbieter', suffix: '+' },
     color: 'amber',
   },
   {
@@ -79,7 +78,6 @@ export const SERVICES = [
       'Unabhängig von Gaspreisen',
       'Kühlfunktion im Sommer',
     ],
-    stats: { value: '18', unit: 'geprüfte Anbieter', suffix: '+' },
     color: 'blue',
   },
   {
@@ -95,25 +93,26 @@ export const SERVICES = [
       'Individueller Sanierungsfahrplan',
       'dena-gelistete Energieeffizienz-Experten',
     ],
-    stats: { value: '12', unit: 'geprüfte Berater', suffix: '+' },
     color: 'emerald',
   },
 ] as const;
 
-// ── Stats ──
-export const STATS = [
-  { value: '53', suffix: '+', label: 'Geprüfte Anbieter' },
-  { value: '1.284', suffix: '', label: 'Erfolgreiche Vergleiche' },
-  { value: '4,8', suffix: '★', label: 'Kundenbewertung' },
-  { value: '100', suffix: '%', label: 'Kostenlos & unverbindlich' },
+// ── Nachvollziehbare Vorteile ──
+export const TRUST_BENEFITS = [
+  { title: 'Kostenlos', description: 'Keine Gebühren für Ihren Vergleich bei GrünCheck.' },
+  { title: 'Unverbindlich', description: 'Ihr Vergleich verpflichtet Sie zu keinem Vertragsabschluss.' },
+  { title: 'Rechnen ohne Kontaktdaten', description: 'Der Einsparrechner braucht weder Name, E-Mail noch Telefonnummer.' },
+  { title: 'Ohne Registrierung', description: 'Rechner und Vergleich sind ohne Nutzerkonto verfügbar.' },
 ] as const;
+
+export const DATA_SHARING_NOTICE = 'Weitergabe nur mit Ihrer separaten Einwilligung';
 
 // ── FAQ ──
 export const FAQ_ITEMS = [
   {
     question: 'Wie funktioniert GrünCheck?',
     answer:
-      'GrünCheck ist ein kostenloses Vergleichsportal: Sie wählen die gewünschte Kategorie (Solar, Wärmepumpe oder Energieberatung), geben Ihre Postleitzahl ein und erhalten innerhalb kurzer Zeit passende, geprüfte Anbieter aus Ihrer Region.',
+      'Wählen Sie Photovoltaik, Wärmepumpe oder Energieberatung. Für Ihren Vergleich beantworten Sie im mehrstufigen Formular zunächst Fragen zu Ihrem Gebäude und Bedarf. Danach geben Sie Ihre Postleitzahl, Ihren Namen, Ihre E-Mail-Adresse und Telefonnummer an. Nach dem Absenden bestätigt GrünCheck den Eingang Ihrer Angaben mit einer Referenznummer. Eine Weitergabe an Aroundhome zur Vermittlung erfolgt nur mit Ihrer separaten, freiwilligen Einwilligung. Ohne diese bleiben Ihre Angaben bei GrünCheck.',
   },
   {
     question: 'Was kostet der Vergleich auf GrünCheck?',
@@ -121,14 +120,19 @@ export const FAQ_ITEMS = [
       'Unser Service ist für Verbraucher vollständig kostenlos und unverbindlich. Sie zahlen nichts für den Vergleich und sind zu nichts verpflichtet. Die Finanzierung erfolgt durch Provisionen der Anbieter, wenn ein Vertrag zustande kommt.',
   },
   {
-    question: 'Wie werden die Anbieter auf GrünCheck geprüft?',
+    question: 'Kann ich den Einsparrechner ohne Kontaktdaten nutzen?',
     answer:
-      'Wir prüfen jeden Anbieter sorgfältig: Gewerbeschein, Fachbetrieb-Zertifizierungen, Bewertungen, Versicherungsschutz und Referenzprojekte. Nur geprüfte Betriebe werden in unserer Datenbank gelistet.',
+      'Ja. Der Einsparrechner für Photovoltaik und Wärmepumpen funktioniert ohne Name, E-Mail-Adresse oder Telefonnummer. Sie erhalten einen unverbindlichen Richtwert auf Basis pauschaler Rechenannahmen. Erst wenn Sie einen Vergleich starten möchten, benötigen wir Ihre Kontaktdaten.',
+  },
+  {
+    question: 'Werden meine Angaben für den Vergleich weitergegeben?',
+    answer:
+      'Eine Weitergabe an Aroundhome zur Vermittlung erfolgt nur mit Ihrer separaten Einwilligung im Formular. Diese Einwilligung ist freiwillig. Ohne sie bleiben Ihre Angaben ausschließlich bei GrünCheck. Empfänger, Zweck und Widerrufsmöglichkeiten sind im Formular und in der Datenschutzerklärung beschrieben.',
   },
   {
     question: 'Welche Regionen werden abgedeckt?',
     answer:
-      'GrünCheck arbeitet deutschlandweit mit geprüften Fachbetrieben und Energieberatern. Geben Sie einfach Ihre Postleitzahl ein, damit wir passende Anbieter in Ihrer Region finden.',
+      'Sie können aus ganz Deutschland einen Vergleich starten. Geben Sie im Formular die Postleitzahl Ihres Vorhabens an.',
   },
   {
     question: 'Wie hoch ist die staatliche Förderung für Wärmepumpen?',
@@ -151,17 +155,17 @@ export const FAQ_ITEMS = [
 export const STEPS = [
   {
     number: '01',
-    title: 'Kategorie wählen',
-    description: 'Solaranlage, Wärmepumpe oder Energieberatung — wählen Sie, was Sie interessiert.',
+    title: 'Gebäude und Bedarf beschreiben',
+    description: 'Je nach Kategorie beantworten Sie Fragen zu Dach und Stromverbrauch, Heizung und Wohnfläche oder Sanierungszustand und Beratungsziel.',
   },
   {
     number: '02',
-    title: 'PLZ eingeben',
-    description: 'Geben Sie Ihre Postleitzahl ein, damit wir Anbieter in Ihrer Nähe finden.',
+    title: 'Standort und Kontakt angeben',
+    description: 'Danach geben Sie Ihre Postleitzahl, Ihren Namen, Ihre E-Mail-Adresse und Telefonnummer an.',
   },
   {
     number: '03',
-    title: 'Angebote vergleichen',
-    description: 'Erhalten Sie passende, geprüfte Anbieter und holen Sie sich kostenlose Angebote.',
+    title: 'Vergleich starten',
+    description: 'Lesen Sie die Datenschutzhinweise und senden Sie Ihre Angaben für den kostenlosen und unverbindlichen Vergleich an GrünCheck.',
   },
 ] as const;
