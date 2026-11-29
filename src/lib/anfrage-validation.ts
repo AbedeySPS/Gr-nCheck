@@ -1,3 +1,4 @@
+import { normalizePhone } from './phone';
 // Serverseitige Validierung für die drei Anfrage-Endpunkte.
 //
 // Die Endpunkte unter /api/anfrage-* sind öffentlich erreichbar. Ohne Prüfung
@@ -95,6 +96,8 @@ export function validateAnfrage(
   if (kontakt.email && !EMAIL_REGEX.test(kontakt.email)) {
     fehler.push('email ist keine gültige E-Mail-Adresse.');
   }
+  if (!['Herr', 'Frau', 'Divers'].includes(kontakt.salutation)) fehler.push('Ungültige Anrede.');
+  try { normalizePhone(kontakt.phone); } catch { fehler.push('Bitte geben Sie eine gültige Telefonnummer ein.'); }
   // Ohne dokumentierte Einwilligung darf die Anfrage die Datenbank nicht erreichen (DSGVO).
   if (roh.privacyAccepted !== true) {
     fehler.push('privacyAccepted muss true sein.');

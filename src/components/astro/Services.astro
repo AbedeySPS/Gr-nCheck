@@ -18,8 +18,7 @@ interface Service {
   description: string;
   benefits: readonly string[];
   imageBenefits?: readonly string[];
-  benefitsHeadline?: string;
-  stats: { value: string; unit: string; suffix: string };
+  benefitsHeadline: string;
 }
 
 const services: Service[] = [
@@ -33,7 +32,7 @@ const services: Service[] = [
       accent: 'mit der passenden Solaranlage',
     },
     description:
-      'Vergleichen Sie geprüfte Solaranlagen-Anbieter in Ihrer Region. Von der Planung über die Installation bis zur Wartung — wir helfen Ihnen, den richtigen Partner für Ihre Photovoltaikanlage zu finden.',
+      'Vergleichen Sie Solaranlagen-Anbieter in Ihrer Region. Von der Planung über die Installation bis zur Wartung — wir helfen Ihnen, den richtigen Partner für Ihre Photovoltaikanlage zu finden.',
     benefits: [
       'Bis zu 60% Stromkosten sparen',
       'Staatliche Förderung nutzen',
@@ -42,12 +41,11 @@ const services: Service[] = [
     ],
     benefitsHeadline: 'Ihre Vorteile mit einer Photovoltaikanlage',
     imageBenefits: [
-      'Geprüfte Fachbetriebe aus deiner Region',
+      'Kostenlos & unverbindlich vergleichen',
       'Angebote kostenlos vergleichen',
-      'Unabhängige Anbieterbewertung',
+      'Einsparrechner ohne Kontaktdaten',
       'Persönliche Beratung ohne Verpflichtung',
     ],
-    stats: { value: '23', unit: 'geprüfte Anbieter', suffix: '+' },
   },
   {
     id: 'waermepumpe',
@@ -55,25 +53,24 @@ const services: Service[] = [
     title: 'Wärmepumpen',
     subtitle: 'Wärmepumpe',
     headline: {
-      lead: 'Heizen mit bis zu 80 % BEG-Förderung',
+      lead: 'Heizen mit bis zu 70 % BEG-Förderung',
       accent: 'Wärmepumpe statt Öl & Gas',
     },
     description:
       'Finden Sie den passenden Wärmepumpen-Fachbetrieb in Ihrer Region. Ob Luft-Wasser-, Sole-Wasser- oder Luft-Luft-Wärmepumpe — wir vergleichen Angebote deutschlandweit transparent und kostenlos.',
     benefits: [
       'Bis zu 75% der Wärme kostenlos',
-      'Bis zu 80% Förderung (BEG)',
+      'Bis zu 70% Förderung (BEG)',
       'Unabhängig von Gas- und Ölpreisen',
       'Kühlfunktion im Sommer',
     ],
     imageBenefits: [
       'Förderfähige Wärmepumpen vergleichen',
-      'Geprüfte Anbieter aus Ihrer Region',
-      'Kostenlos & unverbindlich anfragen',
+      'Anbieter aus Ihrer Region',
+      'Kostenlos & unverbindlich vergleichen',
       'Schnell zur passenden Heizlösung',
     ],
     benefitsHeadline: 'Was Ihnen eine Wärmepumpe bringt',
-    stats: { value: '18', unit: 'geprüfte Anbieter', suffix: '+' },
   },
   {
     id: 'energieberatung',
@@ -87,7 +84,7 @@ const services: Service[] = [
     description:
       'Erfahrene Energieberater zeigen Ihnen, wo Ihr Gebäude Energie verliert und welche Maßnahmen sich lohnen. Professionelle Beratung für Sanierung, Förderanträge und Effizienzsteigerung.',
     benefits: [
-      'Fördermittel bis 80% möglich',
+      'Bis zu 50% Zuschuss für die Beratung',
       'Unabhängige Beratung',
       'Individueller Sanierungsfahrplan',
       'BAFA-zertifizierte Berater',
@@ -99,7 +96,6 @@ const services: Service[] = [
       'BAFA-zertifizierte Energieberater',
     ],
     benefitsHeadline: 'Ihre Vorteile durch professionelle Energieberatung',
-    stats: { value: '12', unit: 'geprüfte Berater', suffix: '+' },
   },
 ];
 
@@ -195,7 +191,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
               </ul>
 
               <a href={SERVICE_ANFRAGE_HREFS[service.id] ?? ANFRAGE_HREFS.uebersicht} class="btn-primary">
-                {service.title}-Anbieter finden
+                {service.title} vergleichen
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
@@ -206,21 +202,9 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
             <!-- Visual card -->
             <div class="reveal reveal-delay-1 h-full">
               <div class:list={['rounded-[2rem] border p-10 h-full min-h-[360px] flex flex-col justify-between', (service.id === 'solar' || service.id === 'waermepumpe' || service.id === 'energieberatung') && 'min-h-[560px]', accent.bg, accent.border]}>
-                <!-- Top: stat -->
-                <div class="flex items-center gap-4">
-                  {service.benefitsHeadline ? (
-                    <h3 class:list={['text-4xl font-bold tracking-tight leading-tight', accent.text]}>
-                      {service.benefitsHeadline}
-                    </h3>
-                  ) : (
-                    <>
-                      <div class:list={['text-5xl font-bold tracking-tight', accent.text]}>
-                        {service.stats.value}{service.stats.suffix}
-                      </div>
-                      <div class:list={['text-3xl font-bold leading-tight', accent.text]}>{service.stats.unit} auf GrünCheck</div>
-                    </>
-                  )}
-                </div>
+                <h3 class:list={['text-4xl font-bold tracking-tight leading-tight', accent.text]}>
+                  {service.benefitsHeadline}
+                </h3>
 
                 <!-- Middle: feature grid -->
                 <div class:list={[
@@ -242,7 +226,7 @@ const accents: Record<string, { bg: string; border: string; text: string; iconBg
                   href={SERVICE_ANFRAGE_HREFS[service.id] ?? ANFRAGE_HREFS.uebersicht}
                   class:list={['text-sm font-semibold flex items-center gap-1.5 transition-opacity hover:opacity-70', accent.text]}
                 >
-                  Jetzt vergleichen
+                  Vergleich starten
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                   </svg>

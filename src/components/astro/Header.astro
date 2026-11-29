@@ -2,6 +2,11 @@
 import { NAV_ITEMS } from '../../lib/constants';
 import MobileNav from '../react/MobileNav';
 
+interface Props {
+  ctaLabel?: string;
+}
+
+const { ctaLabel = 'Anfrage starten' } = Astro.props;
 const navItems = NAV_ITEMS.map(item => ({ label: item.label, href: item.href }));
 ---
 
@@ -40,12 +45,12 @@ const navItems = NAV_ITEMS.map(item => ({ label: item.label, href: item.href }))
         href="/anfrage"
         class="bg-emerald-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-emerald-800 transition-colors duration-150 active:scale-[0.98]"
       >
-        Anbieter finden
+        {ctaLabel}
       </a>
     </div>
 
     <!-- Mobile Nav -->
-    <MobileNav client:load navItems={navItems} />
+    <MobileNav client:load navItems={navItems} ctaLabel={ctaLabel} />
 
   </div>
 </header>

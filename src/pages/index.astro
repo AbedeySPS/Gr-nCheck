@@ -54,11 +54,11 @@ const serviceSchemas = SERVICES.map((service) => ({
 
 <BaseLayout
   title="Solaranlagen, Wärmepumpen & Energieberatung Deutschland"
-  description="GrünCheck vergleicht Anbieter für Photovoltaik, Wärmepumpen und Energieberatung in ganz Deutschland. Kostenlos anfragen und passende Fachbetriebe finden."
+  description="GrünCheck vergleicht Anbieter für Photovoltaik, Wärmepumpen und Energieberatung in ganz Deutschland. Kostenlos vergleichen und passende Fachbetriebe finden."
   extraJsonLd={[faqSchema, ...serviceSchemas]}
   noSuffix
 >
-  <Header />
+  <Header ctaLabel="Vergleich starten" />
 
   <main>
     <Hero />
@@ -140,7 +140,7 @@ const serviceSchemas = SERVICES.map((service) => ({
               Haben Sie weitere Fragen? Schreiben Sie uns — wir helfen gerne weiter.
             </p>
             <a
-              href="mailto:info@gruencheck.de"
+              href="mailto:info@xn--grncheck-75a.de"
               class="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
             >
               Frage stellen

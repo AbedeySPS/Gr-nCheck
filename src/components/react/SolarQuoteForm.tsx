@@ -7,6 +7,11 @@ import {
 } from '../../lib/analytics';
 import { getAttribution } from '../../lib/attribution';
 import { LEAD_WERTE } from '../../lib/constants';
+import { FORM_VERSION, CONSENT_VERSION } from '../../lib/aroundhome/shared';
+import { FORM_QUESTIONS } from '../../lib/aroundhome/questions';
+import { optionIcon } from '../../lib/form-option-icons';
+import { isValidPhone } from '../../lib/phone';
+import AroundhomeConsent from './AroundhomeConsent';
 import solarIcon from '../../assets/icon-solar-2-emerald.webp?url';
 import heatPumpIcon from '../../assets/icon-heatpump-2-emerald.webp?url';
 import energyIcon from '../../assets/icon-energy-3-emerald.webp?url';
@@ -51,114 +56,15 @@ interface StepMeta {
 
 // ── Step Data ─────────────────────────────────────────────────────────────────
 
-const OPTION_STEPS: StepMeta[] = [
-  {
-    field: 'roofType',
-    label: 'Dachtyp',
-    question: 'Welche Dachart haben Sie?',
-    options: [
-      { value: 'satteldach', label: 'Satteldach' },
-      { value: 'flachdach', label: 'Flachdach' },
-      { value: 'pultdach', label: 'Pultdach' },
-      { value: 'walmdach', label: 'Walmdach' },
-      { value: 'sonstiges', label: 'Sonstiges' },
-    ],
-    columns: 2,
-  },
-  {
-    field: 'roofMaterial',
-    label: 'Dacheindeckung',
-    question: 'Womit ist Ihr Dach gedeckt?',
-    options: [
-      { value: 'ziegel', label: 'Ziegel' },
-      { value: 'bitumen', label: 'Bitumen' },
-      { value: 'blech', label: 'Blech / Metall' },
-      { value: 'asbest', label: 'Asbest / Faserzement' },
-      { value: 'sonstiges', label: 'Sonstiges' },
-    ],
-    columns: 2,
-  },
-  {
-    field: 'roofDirection',
-    label: 'Ausrichtung',
-    question: 'In welche Richtung zeigt Ihr Dach?',
-    options: [
-      { value: 'sued', label: 'Süd' },
-      { value: 'ost-west', label: 'Ost / West' },
-      { value: 'nord', label: 'Nord' },
-      { value: 'unbekannt', label: 'Unbekannt' },
-    ],
-    columns: 2,
-  },
-  {
-    field: 'roofArea',
-    label: 'Dachfläche',
-    question: 'Wie groß ist die verfügbare Dachfläche?',
-    options: [
-      { value: 'unter-30', label: 'Unter 30 m²' },
-      { value: '30-60', label: '30 – 60 m²' },
-      { value: 'ueber-60', label: 'Über 60 m²' },
-      { value: 'unsicher', label: 'Bin unsicher' },
-    ],
-    columns: 2,
-  },
-  {
-    field: 'annualConsumption',
-    label: 'Jahresverbrauch',
-    question: 'Wie hoch ist Ihr jährlicher Stromverbrauch?',
-    options: [
-      { value: 'unter-3000', label: 'Unter 3.000 kWh' },
-      { value: '3000-5000', label: '3.000 – 5.000 kWh' },
-      { value: '5000-8000', label: '5.000 – 8.000 kWh' },
-      { value: 'ueber-8000', label: 'Über 8.000 kWh' },
-    ],
-    columns: 2,
-  },
-  {
-    field: 'storage',
-    label: 'Batteriespeicher',
-    question: 'Möchten Sie einen Stromspeicher?',
-    options: [
-      { value: 'ja', label: 'Ja, mit Speicher' },
-      { value: 'nein', label: 'Nein, ohne Speicher' },
-      { value: 'beratung', label: 'Beratung gewünscht' },
-    ],
-    columns: 1,
-  },
-  {
-    field: 'electricCar',
-    label: 'Elektroauto',
-    question: 'Besitzen Sie ein Elektroauto?',
-    options: [
-      { value: 'ja', label: 'Ja, vorhanden' },
-      { value: 'nein', label: 'Nein' },
-      { value: 'geplant', label: 'Geplant' },
-    ],
-    columns: 1,
-  },
-  {
-    field: 'installationTime',
-    label: 'Zeitplan',
-    question: 'Wann soll die Anlage installiert werden?',
-    options: [
-      { value: 'sofort', label: 'So bald wie möglich' },
-      { value: '3-6-monate', label: 'In 3 – 6 Monaten' },
-      { value: '6-12-monate', label: 'In 6 – 12 Monaten' },
-      { value: 'nur-info', label: 'Nur Informationen' },
-    ],
-    columns: 2,
-  },
-  {
-    field: 'ownHome',
-    label: 'Eigentum',
-    question: 'Ist es Ihr Eigenheim?',
-    options: [
-      { value: 'ja', label: 'Ja, Eigentümer' },
-      { value: 'nein', label: 'Nein, Mieter' },
-    ],
-    columns: 2,
-  },
-];
+// Fragen und Antworten kommen aus aroundhome/questions.ts – dieselbe Quelle
+// prüft der Server, und von dort stammt auch das Aroundhome-Mapping.
+const OPTION_STEPS: StepMeta[] = FORM_QUESTIONS.photovoltaik.map((q) => ({
+  field: q.field as keyof FormData,
+  label: q.label,
+  question: q.question,
+  options: q.choices.map(({ value, label }) => ({ value, label })),
+  columns: q.columns,
+}));
 
 const initialFormData: FormData = {
   roofType: null,
@@ -212,7 +118,7 @@ function validateStep(
   }
 
   if (step === 12) {
-    if (data.phone.replace(/\D/g, '').length < 7) {
+    if (!isValidPhone(data.phone)) {
       errs.phone = 'Bitte geben Sie eine gültige Telefonnummer ein.';
     }
   }
@@ -306,7 +212,7 @@ function TrustFooter() {
       </div>
       <div className="flex items-center gap-1.5">
         <span className="text-emerald-500"><ShieldIcon /></span>
-        Geprüfte Partner
+        Ohne Registrierung
       </div>
     </div>
   );
@@ -356,15 +262,21 @@ function ProgressHeader({
   );
 }
 
-function OptionCard({
-  label,
-  isSelected,
-  onSelect,
-}: {
+interface OptionCardProps {
   label: string;
+  icon?: string;
+  twoColumns: boolean;
   isSelected: boolean;
   onSelect: () => void;
-}) {
+}
+
+function OptionCard({
+  label,
+  icon,
+  twoColumns,
+  isSelected,
+  onSelect,
+}: OptionCardProps) {
   return (
     <button
       type="button"
@@ -376,7 +288,12 @@ function OptionCard({
       }`}
     >
       <div className="flex items-center justify-between gap-3">
-        <span>{label}</span>
+        <span className={icon && twoColumns ? 'flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3' : 'flex min-w-0 items-center gap-3'}>
+          {icon && (
+            <img src={icon} alt="" aria-hidden="true" width={48} height={48} loading="lazy" className="size-8 shrink-0 sm:size-12" />
+          )}
+          <span>{label}</span>
+        </span>
         {isSelected && (
           <span className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white shrink-0">
             <CheckSmallIcon />
@@ -537,8 +454,8 @@ function SuccessScreen({ referenceNumber }: { referenceNumber: string }) {
         Vielen Dank für Ihre Anfrage!
       </h2>
       <p className="text-zinc-500 text-sm leading-relaxed max-w-[38ch] mx-auto mb-8">
-        Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns zeitnah mit
-        passenden Angeboten von geprüften Anbietern.
+        Ihre Anfrage ist bei GrünCheck eingegangen. Sie werden zeitnah zu
+        Ihrem Vorhaben kontaktiert.
       </p>
       <div className="inline-flex items-center gap-3 bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3 mb-8">
         <span className="text-xs text-zinc-500">Ihre Referenznummer:</span>
@@ -583,6 +500,12 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
+  const [submitErrorMessage, setSubmitErrorMessage] = useState('');
+  const [aroundhomeConsent, setAroundhomeConsent] = useState(false);
+  // Ein Schlüssel pro Formularinstanz: "Erneut senden" nach einem Fehler
+  // erzeugt serverseitig keinen zweiten Lead.
+  const submissionKey = useRef<string | undefined>(undefined);
+  const submissionBusy = useRef(false);
   const [referenceNumber] = useState<string>(() => {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     return (
@@ -624,11 +547,14 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
   }
 
   async function handleSubmit() {
+    if (submissionBusy.current) return;
     const errs = validateStep(13, formData);
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       return;
     }
+    submissionBusy.current = true;
+    submissionKey.current ??= crypto.randomUUID();
     setIsSubmitting(true);
     setSubmitError(false);
     const consent = getConsentPrefs();
@@ -638,6 +564,10 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
+          formVersion: FORM_VERSION,
+          submissionKey: submissionKey.current,
+          aroundhomeConsentAccepted: aroundhomeConsent,
+          aroundhomeConsentVersion: aroundhomeConsent ? CONSENT_VERSION : null,
           referenceNumber: referenceNumber,
           // Kampagnen-Zuordnung und Consent-Status für die serverseitige
           // GA4-Meldung. Alles optional — eine fehlende Angabe darf die
@@ -647,15 +577,20 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
           marketingConsent: consent.marketing,
         }),
       });
-      if (!res.ok) throw new Error('Server error');
+      if (!res.ok) {
+        const response = await res.json().catch(() => ({}));
+        throw new Error(typeof response.error === 'string' ? response.error : '');
+      }
     } catch (e) {
       // Kein Wechsel zum Erfolgs-Screen: sonst geht die Anfrage unbemerkt verloren.
       // Die Eingaben bleiben im State, der Button dient als "Erneut senden".
-      console.error(e);
+      setSubmitErrorMessage(e instanceof Error ? e.message : '');
       setSubmitError(true);
+      submissionBusy.current = false;
       setIsSubmitting(false);
       return;
     }
+    submissionBusy.current = false;
     setIsSubmitting(false);
     // Löst in GTM ausschließlich den Google-Ads-Conversion-Tag aus.
     // Das GA4-Lead-Event kommt serverseitig aus /api/anfrage-solar.
@@ -694,7 +629,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
           </h1>
           <p className="text-zinc-500 text-base max-w-[44ch] mx-auto">
             Wählen Sie eine Kategorie und erhalten Sie kostenlose Angebote von
-            geprüften Anbietern in Ihrer Region.
+            Anbietern in Ihrer Region.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -734,7 +669,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
           </div>
           <div className="flex items-center gap-1.5">
             <span className="text-emerald-500"><ShieldIcon /></span>
-            Geprüfte Partner
+            Ohne Registrierung
           </div>
         </div>
       </div>
@@ -789,6 +724,8 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
                     <OptionCard
                       key={opt.value}
                       label={opt.label}
+                      icon={optionIcon('photovoltaik', stepMeta.field, opt.value)}
+                      twoColumns={stepMeta.columns === 2}
                       isSelected={formData[stepMeta.field] === opt.value}
                       onSelect={() => handleOptionSelect(stepMeta.field, opt.value)}
                     />
@@ -1011,6 +948,9 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
                   />
                 </div>
 
+                {/* Aroundhome-Einwilligung (freiwillig, nicht vorausgewählt) */}
+                <AroundhomeConsent checked={aroundhomeConsent} onChange={setAroundhomeConsent} />
+
                 {/* Datenschutz */}
                 <div className="mb-6">
                   <label className="flex items-start gap-3 cursor-pointer group">
@@ -1068,16 +1008,16 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
                   <div className="rounded-xl border-2 border-red-200 bg-red-50 px-4 py-3" role="alert">
                     <p className="text-sm font-bold text-red-900 flex items-center gap-2">
                       <WarningIcon />
-                      Ihre Anfrage konnte nicht gesendet werden
+                      {submitErrorMessage || 'Ihre Anfrage konnte nicht gesendet werden'}
                     </p>
                     <p className="text-xs text-red-800 leading-relaxed mt-1.5">
                       Ihre Eingaben sind gespeichert — bitte versuchen Sie es erneut.
                       Falls es weiterhin nicht klappt, erreichen Sie uns direkt unter{' '}
                       <a
-                        href="mailto:info@gruencheck.de"
+                        href="mailto:info@xn--grncheck-75a.de"
                         className="font-semibold underline underline-offset-2"
                       >
-                        info@gruencheck.de
+                        info@grüncheck.de
                       </a>
                       .
                     </p>

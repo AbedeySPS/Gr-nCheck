@@ -1,47 +1,10 @@
 import { useState } from 'react';
+import { FAQ_ITEMS } from '../../lib/constants';
 
 interface FAQItem {
   question: string;
   answer: string;
 }
-
-const DEFAULT_ITEMS: FAQItem[] = [
-  {
-    question: 'Wie funktioniert GrünCheck?',
-    answer:
-      'GrünCheck ist ein kostenloses Vergleichsportal: Sie wählen die gewünschte Kategorie (Solar, Wärmepumpe oder Energieberatung), geben Ihre Postleitzahl ein und erhalten innerhalb kurzer Zeit passende, geprüfte Anbieter aus Ihrer Region.',
-  },
-  {
-    question: 'Was kostet der Vergleich auf GrünCheck?',
-    answer:
-      'Unser Service ist für Verbraucher vollständig kostenlos und unverbindlich. Sie zahlen nichts für den Vergleich und sind zu nichts verpflichtet. Die Finanzierung erfolgt durch Provisionen der Anbieter, wenn ein Vertrag zustande kommt.',
-  },
-  {
-    question: 'Wie werden die Anbieter auf GrünCheck geprüft?',
-    answer:
-      'Wir prüfen jeden Anbieter sorgfältig: Gewerbeschein, Fachbetrieb-Zertifizierungen, Bewertungen, Versicherungsschutz und Referenzprojekte. Nur geprüfte Betriebe werden in unserer Datenbank gelistet.',
-  },
-  {
-    question: 'Welche Regionen werden abgedeckt?',
-    answer:
-      'GrünCheck arbeitet deutschlandweit mit geprüften Fachbetrieben und Energieberatern. Geben Sie einfach Ihre Postleitzahl ein, damit wir passende Anbieter in Ihrer Region finden.',
-  },
-  {
-    question: 'Wie hoch ist die staatliche Förderung für Wärmepumpen?',
-    answer:
-      'Über das Bundesförderungsprogramm für effiziente Gebäude (BEG) erhalten Sie bis zu 70% der Investitionskosten gefördert. Die genaue Höhe hängt von Ihrer Einkommenssituation, dem Gebäudetyp und der Art der Wärmepumpe ab. Unsere Anbieter beraten Sie kostenfrei.',
-  },
-  {
-    question: 'Lohnt sich eine Solaranlage in Deutschland?',
-    answer:
-      'Ja — Photovoltaik lohnt sich in vielen Regionen Deutschlands. Entscheidend sind Dachausrichtung, Verschattung, Stromverbrauch und Eigenverbrauchsanteil. Eine typische 10-kWp-Anlage amortisiert sich häufig innerhalb weniger Jahre und liefert danach langfristig günstigen Strom.',
-  },
-  {
-    question: 'Was ist ein individueller Sanierungsfahrplan (iSFP)?',
-    answer:
-      'Der iSFP ist ein staatlich geförderter Beratungsbericht, der Ihnen Schritt für Schritt zeigt, wie Sie Ihr Gebäude energetisch sanieren können. Die Energieberatung mit iSFP kann über das BAFA mit 50% Zuschuss bis zu den geltenden Höchstbeträgen gefördert werden, wenn sie durch einen Energieeffizienz-Experten aus der dena-Expertenliste erfolgt.',
-  },
-];
 
 function FAQItem({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boolean; onToggle: () => void }) {
   return (
@@ -93,10 +56,10 @@ function FAQItem({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boolean; o
 }
 
 interface FAQProps {
-  items?: FAQItem[];
+  items?: readonly FAQItem[];
 }
 
-export default function FAQ({ items = DEFAULT_ITEMS }: FAQProps) {
+export default function FAQ({ items = FAQ_ITEMS }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {

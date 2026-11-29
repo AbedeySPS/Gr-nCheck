@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://www.xn--grncheck-75a.de',
   output: 'server',
-  adapter: vercel({ imageService: true }),
+  adapter: vercel({ imageService: true, maxDuration: 60 }),
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

@@ -7,9 +7,10 @@ interface NavItem {
 
 interface Props {
   navItems: NavItem[];
+  ctaLabel?: string;
 }
 
-export default function MobileNav({ navItems }: Props) {
+export default function MobileNav({ navItems, ctaLabel = 'Anfrage starten' }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -51,7 +52,7 @@ export default function MobileNav({ navItems }: Props) {
               onClick={() => setOpen(false)}
               className="block py-2.5 px-3.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-colors text-center"
             >
-              Anbieter finden
+              {ctaLabel}
             </a>
           </div>
         </div>
