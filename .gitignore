@@ -32,3 +32,6 @@ Lighthouse_score/
 .agents/
 .claude/
 .codex/
+
+# Design-Review (impeccable): einmalige Screenshots/Vorschauen, nicht versionieren.
+.impeccable/review/
