@@ -104,3 +104,30 @@ it('still stops a batch on auth errors when database persistence fails', async (
   expect(fetcher).toHaveBeenCalledTimes(1);
   expect(store.finish).toHaveBeenCalledTimes(3);
 });
+it('sends lowercase country code only for explicit test leads', async () => {
+  const sentCountry = async (mode: 'live' | 'test') => {
+    const fetcher = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(JSON.stringify({ uuid: 'a'.repeat(32) })));
+    const modeConfig =
+      mode === 'test'
+        ? readConfig({
+            AROUNDHOME_PARTNER_ID: '123',
+            AROUNDHOME_ENABLED: 'true',
+            AROUNDHOME_TEST_MODE: 'true',
+            AROUNDHOME_CONTRACT_CONFIRMED: 'true',
+          })
+        : config;
+    await dispatchLead('photovoltaik', stored('photovoltaik').id, {
+      store: memoryStore(),
+      config: modeConfig,
+      fetcher,
+      mode,
+      countryCode: 'de',
+    });
+    const body = JSON.parse(String(fetcher.mock.calls[0][1]?.body));
+    return body.inquiry.contact.country_code;
+  };
+  expect(await sentCountry('test')).toBe('de');
+  expect(await sentCountry('live')).toBe('DE');
+});

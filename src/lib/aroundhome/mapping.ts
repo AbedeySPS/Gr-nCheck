@@ -16,6 +16,12 @@ import { normalizePhone } from "../phone";
 
 export { normalizePhone };
 
+/**
+ * Die API-Doku nennt "DE" (Tabelle) und "de" (Beispiele). Produktiv gilt "DE";
+ * "de" ist nur für explizite Testleads über das Operator-Skript zulässig.
+ */
+export type CountryCode = "DE" | "de";
+
 export interface AnswerSet {
   /** Aroundhome-Frage-UUID → genau eine Antwort-UUID. */
   questions: Record<string, string[]>;
@@ -30,9 +36,10 @@ export interface InquiryPayload {
       last_name: string;
       zip_code: string;
       phone: string;
-      address: string;
-      city: string;
-      country_code: "DE";
+      /** Laut API optional; wird weggelassen, wenn leer (nur Operator-Testleads). */
+      address?: string;
+      city?: string;
+      country_code: CountryCode;
     };
     questions: Record<string, string[]>;
     tracking: {
@@ -149,6 +156,7 @@ export function buildPayload(
   category: Category,
   lead: StoredLead,
   partnerId: number,
+  countryCode: CountryCode = "DE",
 ): InquiryPayload {
   const payload: InquiryPayload = {
     inquiry: {
@@ -160,9 +168,9 @@ export function buildPayload(
         last_name: lead.nachname,
         zip_code: lead.plz,
         phone: normalizePhone(lead.telefon),
-        address: lead.strasse,
-        city: lead.ort,
-        country_code: "DE",
+        ...(lead.strasse.trim() ? { address: lead.strasse } : {}),
+        ...(lead.ort.trim() ? { city: lead.ort } : {}),
+        country_code: countryCode,
       },
       questions: lead.aroundhome_answers.questions,
       tracking: {
@@ -193,7 +201,7 @@ export function validatePayload(payload: InquiryPayload): void {
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email) ||
     !/^\d{5}$/.test(c.zip_code) ||
     !/^\+[1-9]\d{6,14}$/.test(c.phone) ||
-    c.country_code !== "DE" ||
+    (c.country_code !== "DE" && c.country_code !== "de") ||
     i.language_code !== "de" ||
     !UUID.test(i.tracking.subid)
   )
