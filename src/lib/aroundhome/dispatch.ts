@@ -1,4 +1,4 @@
-import { buildPayload, eligible, type StoredLead } from './mapping';
+import { buildPayload, eligible, type CountryCode, type StoredLead } from './mapping';
 import { CONSENT_TEXT, CONSENT_VERSION, type Category } from './shared';
 import { canSend, sendInquiry, type AroundhomeConfig, type DeliveryResult } from './client';
 export interface ClaimedLead extends StoredLead {
@@ -13,6 +13,8 @@ export interface DispatchOptions {
   store: DeliveryStore;
   config: AroundhomeConfig;
   mode?: 'live' | 'test';
+  /** Nur im Testmodus wirksam; Liveleads senden immer "DE". */
+  countryCode?: CountryCode;
   fetcher?: typeof fetch;
 }
 export async function dispatchLead(
@@ -35,7 +37,12 @@ export async function dispatchLead(
   else {
     let payload;
     try {
-      payload = buildPayload(category, lead, config.partnerId);
+      payload = buildPayload(
+        category,
+        lead,
+        config.partnerId,
+        mode === 'test' ? (options.countryCode ?? 'DE') : 'DE',
+      );
     } catch {
       result = { kind: 'failed', reason: 'invalid_payload' };
     }

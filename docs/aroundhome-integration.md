@@ -1,6 +1,6 @@
 # Aroundhome API v2 – GrünCheck
 
-Stand: 25. November 2026. **Implementiert, standardmäßig deaktiviert. Keine externen Test- oder Produktionsleads gesendet.**
+Stand: 29. November 2026. **Implementiert, Liveversand gesperrt. Drei externe Testleads (30, 586, 817) am 29.11.2026 von der API angenommen; keine Produktionsleads gesendet.**
 
 **25.11.2026: Zurück zu den kurzen Formularen.** Die am 09.10. auf den vollständigen Aroundhome-Katalog erweiterten Formulare (Solar 16 Fragen, freiwillige Zusatzangaben) wurden zurückgenommen. Alle drei Formulare stellen wieder die ursprünglichen GrünCheck-Fragen (Solar 9, Wärmepumpe 8, Energieberatung 6). Laut API sind nur Kontaktdaten Pflicht; Produktfragen werden „nicht übermittelt, wenn nicht beantwortet“. Wo eine alte Antwortstufe nicht eindeutig zu Aroundhome passte, wurden die Antwortoptionen auf die Katalogstufen umgestellt – die Fragen selbst blieben.
 
@@ -43,7 +43,8 @@ Secrets zur Laufzeit über `process.env`, lokal DEV-Fallback wie bei Supabase; k
 
 1. API-PDF, physische Seiten 2 und 5 sowie Swagger: `partner_id`; Pflichtfeldliste auf Seite 3: `projekt_id`. Der Client verwendet das belegte JSON-Feld `partner_id` mit der Triple-A-Projekt-ID. Kein zweites Feld wird erfunden.
 2. Swagger Seite 9 verweist auf `bearer`, enthält aber keine `securityDefinitions`, Header-Spezifikation oder Token-Beschaffung. Beispiele nutzen nur JSON und `partner_id`. Der Client erfindet keinen Authorization-Header. `CRON_SECRET` ist ausdrücklich **keine** Aroundhome-Authentifizierung. Verlangt Aroundhome zusätzlich Authentifizierung, muss der Client nach verbindlicher Spezifikation erweitert werden; Freigabe bleibt bis dahin gesperrt.
-3. Tabelle Seite 3 nennt `DE`, Beispiele verwenden `de`. Implementierter Wert ist `DE`; schriftliche Bestätigung einholen.
+   **Stand 29.11.2026:** Die drei Testleads wurden ohne Authorization-Header mit HTTP-Erfolg und Inquiry-UUID angenommen. Ein Token ist für den Endpoint derzeit offenbar nicht nötig; schriftliche Bestätigung durch Aroundhome steht aus.
+3. Tabelle Seite 3 nennt `DE`, Beispiele verwenden `de`. Liveleads senden `DE`. Das Operator-Skript kann mit `--country=de` die Variante aus den Beispielen senden; die Testleads vom 29.11.2026 liefen mit `de` und wurden angenommen. `DE` ist extern noch nicht getestet. Schriftliche Bestätigung einholen.
 4. Es ist keine Idempotenzgarantie für `tracking.subid` dokumentiert. Sub-ID ist ausschließlich Zuordnung, kein behaupteter Idempotency-Key.
 5. Produkt-PDFs listen Fragen/Antworten, aber keine vollständige Pflichtfragen-, Bedingungs- oder Mehrfachauswahl-Spezifikation. Trennzeilen im Heizungs-PDF werden nicht als Fragen gesendet. Das kurze Formular sendet weder Mehrfachauswahl noch Freitext (`texts` entfällt).
 6. Der curl-Beispieltext „Eigentümer“ unter einer Finanzierungsantwort ist fachlich widersprüchlich. Dieses Beispiel wird nicht als Freitextberechtigung verwendet.
@@ -196,7 +197,7 @@ npm run build
 
 Vitest prüft Mapping, alle Produktkataloge, Consent, Eingabegrenzen, HTTP-/Fehlercodes, APIs, Speicherfallback, Idempotenz und gemockten Versand. `@electric-sql/pglite` ist ausschließlich eine Entwicklungsabhängigkeit: Migrationen und PostgreSQL-Funktionen werden lokal in einer isolierten PostgreSQL-Engine geprüft, ohne produktive Supabase-Verbindung. Parallele Claim-Aufrufe werden an dieselbe Engine gestellt; unabhängige Netzwerk-Sessions und Vercel-Scheduling sind damit nicht simuliert. Beim Staging-Deployment zusätzlich zwei parallele Aufrufe gegen eine separate Supabase-Testdatenbank prüfen.
 
-Ein separates Operator-Kommando validiert eine selbst bereitgestellte JSON-Fixture. Enthalten sein müssen `category` und `lead` mit Kontaktspalten `vorname`, `nachname`, `email=test@aroundhome.de`, `plz`, `telefon`, `strasse`, `ort` sowie `aroundhome_answers={questions}`. Beispiel-UUIDs im folgenden Anhang verwenden. Keine echten Kundendaten für Testleads. Eine Musterstruktur liegt in `docs/aroundhome-test-fixture.example.json`; Telefon und Adresse müssen ausdrücklich vom Operator gewählt werden.
+Ein separates Operator-Kommando validiert eine selbst bereitgestellte JSON-Fixture. Enthalten sein müssen `category` und `lead` mit Kontaktspalten `vorname`, `nachname`, `email=test@aroundhome.de`, `plz`, `telefon`, `strasse`, `ort` sowie `aroundhome_answers={questions}`. Beispiel-UUIDs im folgenden Anhang verwenden. Keine echten Kundendaten für Testleads. Eine Musterstruktur liegt in `docs/aroundhome-test-fixture.example.json`; Telefon und Adresse müssen ausdrücklich vom Operator gewählt werden. Straße und Ort sind laut API optional: Leere Werte (`""`) werden in der Datenbank gespeichert, aber nicht an Aroundhome übertragen. Formularleads haben immer Straße und Ort.
 
 ```sh
 # Nur Payload validieren; keine API und keine Datenbankschreiboperation:
@@ -204,9 +205,24 @@ npm run aroundhome:test -- --fixture=/absolute/path/test-lead.json
 
 # Ausschließlich nach API-/Rechtstextklärung, Einrichtung und ausdrücklicher Testfreigabe:
 npm run aroundhome:test -- --fixture=/absolute/path/test-lead.json --send
+
+# Ländercode wie in den API-Beispielen (Standard: DE; nur für Testleads wirksam):
+npm run aroundhome:test -- --fixture=/absolute/path/test-lead.json --country=de --send
 ```
 
 Externe Testvoraussetzungen: gültige Projekt-ID, `ENABLED=true`, `TEST_MODE=true`, `CONTRACT_CONFIRMED=true`, Supabase samt Migration. Das Kommando speichert den Testlead und nutzt denselben Claim-/Start-/Finish-Prozess. Jeder Aufruf mit `--send` erstellt einen neuen Testvorgang; nicht blind wiederholen. Inquiry-UUID im Dashboard prüfen und von Aroundhome bestätigen lassen. Je einen bestätigten Test für 30, 586, 817; Tests schalten keinen Livebetrieb frei.
+
+### Gesendete Testleads
+
+29.11.2026, offizielle Testdaten aus der API-Dokumentation: Max Mustermann, `test@aroundhome.de`, Telefon `123456789` (normalisiert gesendet als `+49123456789`), PLZ 12161, `country_code=de`, ohne Straße und Ort. Antworten: jeweils erste Option jeder Formularfrage.
+
+| Produkt | Interne Lead-ID | Aroundhome-Inquiry-UUID | Ergebnis |
+|---|---|---|---|
+| Solar (30) | `ae0ab2b4-1e02-435e-8f33-7691e4be3f22` | `1513c196a5014fa69c8ad0d075b50191` | `submitted` |
+| Heizung (586) | `282047c8-13cd-417b-8df5-4a62c5eb8ba0` | `d22fbe2665e74268b7dce7ac778dc215` | `submitted` |
+| Energieberatung (817) | `a8bfd2ec-9ba5-40b1-a088-d9f3b00cec79` | `4537c35bf53948579a72f2c545bb1b02` | `submitted` |
+
+Alle drei sind in Supabase als `aroundhome_is_test=true` markiert und belegen keinen Pilotplatz. Sichtprüfung im Aroundhome-Dashboard und Bestätigung durch Aroundhome stehen aus.
 
 ## Deployment
 
@@ -223,7 +239,7 @@ Externe Testvoraussetzungen: gültige Projekt-ID, `ENABLED=true`, `TEST_MODE=tru
 - Kurzformulare vom 25.11.2026: 130 Tests in neun Dateien, Typprüfung ohne Fehler, Warnungen oder Hinweise, Production-Build erfolgreich. Ein Interaktionstest klickt alle drei Formulare vollständig durch und schickt den erzeugten Request durch dieselbe Prüfung wie der Server; weitere Tests decken Einwilligung, Telefonprüfung, Fehlermeldung mit Wiederholung unter gleichem Submission-Key und Doppelklick ab. HTTP, Datenbank und Tracking sind gemockt; keine echten Leads versendet. Eine visuelle Prüfung im Browser (Desktop/Mobil) steht aus.
 - Prüfstand vom 08.10.2026: Das Operator-Kommando validierte Fixtures für 30, 586 und 817 erfolgreich im Dry-Run ohne API-Aufruf oder Datenbankschreibzugriff. Die Browser-Assets enthielten keine privaten Supabase-/Aroundhome-Konfigurationsvariablen, die erzeugte Vercel-Function hatte `maxDuration=60`.
 - Migration am 25.11.2026 auf dem produktiven Supabase-Projekt GruenCheck angewendet (Version 20261125204454; vorher Fehlerkorrektur in `aroundhome_claim`: fehlendes `where id=$1` hätte alle Zeilen reserviert). Vercel-Umgebungsvariablen sind nicht geprüft.
-- Mit Aroundhome klären: Authentifizierung, DE/de, ob die gekürzten Fragen für die Qualifizierung reichen (v. a. Energieberatung ohne Maßnahmen), ob Dachflächen-Spannen als Freitext gesendet werden dürfen, ob ein Baujahr 2014 zu „Nach 2014“ zählt, mögliche Idempotenz/Abgleichmöglichkeiten.
+- Mit Aroundhome schriftlich bestätigen lassen: kein Token nötig und `DE`/`de` (beides technisch durch die Testleads vom 29.11. gestützt, siehe oben). Weiter klären: ob die gekürzten Fragen für die Qualifizierung reichen (v. a. Energieberatung ohne Maßnahmen), ob Dachflächen-Spannen als Freitext gesendet werden dürfen, ob ein Baujahr 2014 zu „Nach 2014“ zählt, mögliche Idempotenz/Abgleichmöglichkeiten.
 - Pilotzählung bleibt bewusst bis nach Einrichtung offen. Kein Liveversand ohne definierte Regel.
 - Rechtstexte und Nachweis-/Aufbewahrungsprozess sind zu prüfen; ältere Leads bleiben intern.
 - `npm audit` meldete acht bereits im ursprünglichen Lockfile vorhandene Dependency-Befunde (ein moderater, sieben hohe). Sie wurden nicht durch die Integration eingeführt oder mit ungeprüften Framework-Upgrades behoben.

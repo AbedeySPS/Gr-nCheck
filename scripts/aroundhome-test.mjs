@@ -7,8 +7,11 @@ const args = process.argv.slice(2);
 const fixtureArg = args.find((a) => a.startsWith('--fixture='));
 if (!fixtureArg)
   throw new Error(
-    'Usage: npm run aroundhome:test -- --fixture=/absolute/path/test-lead.json [--send]',
+    'Usage: npm run aroundhome:test -- --fixture=/absolute/path/test-lead.json [--country=DE|de] [--send]',
   );
+const countryArg = args.find((a) => a.startsWith('--country='));
+const countryCode = countryArg ? countryArg.slice('--country='.length) : 'DE';
+if (countryCode !== 'DE' && countryCode !== 'de') throw new Error('--country must be DE or de');
 for (const [key, value] of Object.entries(loadEnv('development', process.cwd(), '')))
   if (process.env[key] === undefined) process.env[key] = value;
 const vite = await createServer({
@@ -42,9 +45,11 @@ try {
     aroundhome_uuid: null,
     aroundhome_attempts: 0,
   };
-  const payload = mapping.buildPayload(category, lead, config.partnerId);
+  const payload = mapping.buildPayload(category, lead, config.partnerId, countryCode);
   if (!args.includes('--send')) {
-    console.log(JSON.stringify({ valid: true, dryRun: true, product: payload.inquiry.product.id }));
+    console.log(
+      JSON.stringify({ valid: true, dryRun: true, product: payload.inquiry.product.id, countryCode }),
+    );
   } else {
     if (!client.canSend(config, 'test'))
       throw new Error('Test integration/configuration not released');
@@ -101,8 +106,11 @@ try {
       store: store.deliveryStore,
       config,
       mode: 'test',
+      countryCode,
     });
-    console.log(JSON.stringify({ leadId: lead.id, product: payload.inquiry.product.id, outcome }));
+    console.log(
+      JSON.stringify({ leadId: lead.id, product: payload.inquiry.product.id, countryCode, outcome }),
+    );
     if (outcome !== 'submitted') process.exitCode = 1;
   }
 } finally {

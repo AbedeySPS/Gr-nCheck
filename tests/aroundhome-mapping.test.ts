@@ -106,6 +106,18 @@ describe('Mapping', () => {
     expect(payload.inquiry.contact).not.toHaveProperty('gender');
   });
 
+  it('omits empty street and city instead of sending blanks', () => {
+    const payload = buildPayload(
+      'photovoltaik',
+      { ...stored('photovoltaik'), strasse: '', ort: ' ' },
+      123,
+      'de',
+    );
+    expect(payload.inquiry.contact).not.toHaveProperty('address');
+    expect(payload.inquiry.contact).not.toHaveProperty('city');
+    expect(payload.inquiry.contact.country_code).toBe('de');
+  });
+
   it('maps solar answers by internal value and keeps internal-only questions out', () => {
     const body = form('photovoltaik');
     Object.assign(body, {
