@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "src/components/react/SolarQuoteForm.tsx"
+        ],
+        "createdAt": "2026-10-08T22:32:26.651Z",
+        "reason": "Codex review: mutually exclusive radio-card branches. Unselected cards use text-zinc-700 on bg-white; selected cards use text-emerald-950 on bg-emerald-50. Hover and detail text switch to emerald as well. The detector combines class strings across branches."
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "src/components/react/HeatPumpQuoteForm.tsx"
+        ],
+        "createdAt": "2026-10-08T22:41:05.545Z",
+        "reason": "Codex review: mutually exclusive radio-card branches use zinc text on white, emerald-950 text on emerald-50 when selected, and emerald-950 on emerald-50 on hover. Detail text changes to emerald-900 on the same states. The detector combines class strings across branches."
+      }
+    ]
+  }
+}
