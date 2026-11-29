@@ -833,10 +833,10 @@ export default function EnergyConsultingQuoteForm() {
                       Ihre Eingaben sind gespeichert — bitte versuchen Sie es erneut.
                       Falls es weiterhin nicht klappt, erreichen Sie uns direkt unter{' '}
                       <a
-                        href="mailto:info@gruencheck.de"
+                        href="mailto:info@xn--grncheck-75a.de"
                         className="font-semibold underline underline-offset-2"
                       >
-                        info@gruencheck.de
+                        info@grüncheck.de
                       </a>
                       .
                     </p>

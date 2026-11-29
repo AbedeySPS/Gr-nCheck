@@ -131,7 +131,7 @@ Diese Idempotenz betrifft denselben Anfragevorgang. Neue unabhängige Formularvo
 - SQL-Trigger schützt bereits gespeicherte Nachweise und exklusive Empfängerbindung auch bei Dashboard-Updates; einem bestehenden Lead kann nachträglich keine Aroundhome-Einwilligung hinzugefügt werden. Außerhalb dieses Systems darf ein reservierter Lead ebenfalls keinem anderen Vermittler weitergegeben werden.
 - Alter wird anhand `created_at` unmittelbar vor jedem Versuch geprüft: maximal 14 Tage. Keine nachträgliche Einwilligung für Altbestände.
 - Widerruf nach Identitäts-/Anfrageprüfung im Dashboard durch Setzen von `aroundhome_revoked_at=now()` auf dem richtigen Lead dokumentieren. Pending/Retry wird gesperrt, Start prüft erneut. Dieses Timestamp kann nicht wieder entfernt werden.
-- Kein öffentlicher, ungeschützter Widerrufsendpoint. E-Mail-Kontakt `info@gruencheck.de` ist in Formular und Datenschutz genannt. Vorgänge regelmäßig prüfen, bevor Versand freigegeben wird.
+- Kein öffentlicher, ungeschützter Widerrufsendpoint. E-Mail-Kontakt `info@grüncheck.de` ist in Formular und Datenschutz genannt. Vorgänge regelmäßig prüfen, bevor Versand freigegeben wird.
 - Hat HTTP bereits begonnen, kann ein Widerruf den bereits übertragenen Request nicht rückgängig machen. Aroundhome informieren und dortige Bearbeitung/Löschung abstimmen; keine automatische Datenlöschungszusage.
 
 ## Zustellung und Fehler

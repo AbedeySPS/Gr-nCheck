@@ -5,7 +5,7 @@ export const SITE = {
   industry: 'Vergleichsportal für Solaranlagen, Wärmepumpen und Energieberatung',
   city: 'Deutschland',
   url: 'https://www.xn--grncheck-75a.de',
-  email: 'info@gruencheck.de',
+  email: 'info@grüncheck.de',
 } as const;
 
 // ── Navigation ──
@@ -74,7 +74,7 @@ export const SERVICES = [
       'Finden Sie den passenden Wärmepumpen-Fachbetrieb in Ihrer Region. Ob Luft-Wasser-, Sole-Wasser- oder Luft-Luft-Wärmepumpe — wir vergleichen Angebote deutschlandweit transparent und kostenlos.',
     benefits: [
       'Bis zu 75% der Wärme kostenlos',
-      'Bis zu 80% Förderung (BEG)',
+      'Bis zu 70% Förderung (BEG)',
       'Unabhängig von Gaspreisen',
       'Kühlfunktion im Sommer',
     ],
@@ -137,7 +137,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Wie hoch ist die staatliche Förderung für Wärmepumpen?',
     answer:
-      'Über das Bundesförderungsprogramm für effiziente Gebäude (BEG) erhalten Sie bis zu 70% der Investitionskosten gefördert. Die genaue Höhe hängt von Ihrer Einkommenssituation, dem Gebäudetyp und der Art der Wärmepumpe ab. Unsere Anbieter beraten Sie kostenfrei.',
+      'Über die KfW-Heizungsförderung (Programm 458) erhalten Sie bis zu 70% der förderfähigen Kosten als Zuschuss. Selbstnutzende Eigentümer mit einem zu versteuernden Haushaltseinkommen bis 30.000 € (mit minderjährigem Kind bis 40.000 €) erhalten bis zu 80%. Die Grundförderung beträgt 30%, zusätzliche Boni gibt es nur für selbst genutzten Wohnraum. Bei einem Einfamilienhaus werden Kosten bis 28.000 € berücksichtigt. Stand: November 2026.',
   },
   {
     question: 'Lohnt sich eine Solaranlage in Deutschland?',

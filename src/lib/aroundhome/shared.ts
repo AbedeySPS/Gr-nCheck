@@ -19,10 +19,10 @@ export const FORM_VERSION = "aroundhome-2026-11-25-v3";
 export function supportedFormVersion(version: unknown): boolean {
   return version === FORM_VERSION;
 }
-export const CONSENT_VERSION = "aroundhome-2026-10-08-v1";
+export const CONSENT_VERSION = "aroundhome-2026-11-29-v2";
 // DRAFT: must be reviewed legally and by Aroundhome before external tests/live activation.
 export const CONSENT_TEXT =
-  "Ich willige freiwillig ein, dass GrünCheck meine Kontakt- und Objektangaben zur Vermittlung passender Angebote an Aroundhome (be Around) weitergibt. Aroundhome darf mich dazu telefonisch und per E-Mail kontaktieren und meine Anfrage an geeignete Fachunternehmen zur Angebotserstellung vermitteln. Ich kann diese Einwilligung jederzeit mit Wirkung für die Zukunft über info@gruencheck.de widerrufen. Ohne diese Einwilligung wird meine Anfrage ausschließlich bei GrünCheck bearbeitet.";
+  "Ich willige freiwillig ein, dass GrünCheck meine Kontakt- und Objektangaben zur Vermittlung passender Angebote an Aroundhome (be Around) weitergibt. Aroundhome darf mich dazu telefonisch und per E-Mail kontaktieren und meine Anfrage an geeignete Fachunternehmen zur Angebotserstellung vermitteln. Ich kann diese Einwilligung jederzeit mit Wirkung für die Zukunft über info@grüncheck.de widerrufen. Ohne diese Einwilligung wird meine Anfrage ausschließlich bei GrünCheck bearbeitet.";
 export const UUID32 = /^[a-f0-9]{32}$/i;
 export const UUID =
   /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
