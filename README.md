@@ -26,4 +26,4 @@ npm run dev            # http://localhost:4321
 
 - [CLAUDE.md](CLAUDE.md): Entwicklungsregeln
 - [PRODUCT.md](PRODUCT.md) und [DESIGN.md](DESIGN.md): Produkt und Gestaltung
-- [docs/aroundhome-integration.md](docs/aroundhome-integration.md): Lead-Weiterleitung
+- `docs/` (nur lokal, nicht im Repo): interne Notizen, z. B. `aroundhome-integration.md` zur Lead-Weiterleitung

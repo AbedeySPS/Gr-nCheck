@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** `light` für dunkle Flächen (Footer) */
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { tone = 'dark', class: className = '' } = Astro.props;
+---
+
+<a href="/" class:list={['group inline-flex items-center gap-2.5 shrink-0', className]} aria-label="GrünCheck Startseite">
+  <Icon
+    name="leaf"
+    class:list={['h-8 w-8 transition-transform duration-200 group-hover:-rotate-6', tone === 'dark' ? 'text-brand' : 'text-signal']}
+    strokeWidth={2.2}
+  />
+  <span class="text-2xl font-extrabold leading-none tracking-tight">
+    <span class={tone === 'dark' ? 'text-ink' : 'text-white'}>Grün</span><span class={tone === 'dark' ? 'text-brand' : 'text-signal'}>Check</span>
+  </span>
+</a>

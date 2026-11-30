@@ -1,52 +1,58 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { FAQ_ITEMS } from '../../lib/constants';
+import Icon from './Icon';
 
-interface FAQItem {
+interface FAQEntry {
   question: string;
   answer: string;
 }
 
-function FAQItem({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boolean; onToggle: () => void }) {
+interface FAQItemProps {
+  item: FAQEntry;
+  isOpen: boolean;
+  onToggle: () => void;
+  id: string;
+}
+
+function FAQItem({ item, isOpen, onToggle, id }: FAQItemProps) {
   return (
-    <div className="border-b border-zinc-100 last:border-0">
-      <button
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        className="w-full flex items-center justify-between gap-6 py-5 text-left group"
-      >
-        <span className="text-sm font-semibold text-zinc-800 group-hover:text-zinc-900 transition-colors leading-snug">
-          {item.question}
-        </span>
-        <span
-          className={`shrink-0 w-7 h-7 rounded-full border-2 border-zinc-200 flex items-center justify-center transition-all duration-200 ${
-            isOpen ? 'bg-emerald-600 border-emerald-600 rotate-45' : 'group-hover:border-zinc-400'
-          }`}
-          aria-hidden="true"
+    <div className="border-b border-zinc-200">
+      <h3>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={`${id}-panel`}
+          id={`${id}-button`}
+          className="group flex w-full items-center justify-between gap-4 py-6 text-left md:gap-6"
         >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke={isOpen ? 'white' : 'currentColor'}
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="text-zinc-400"
+          <span className="min-w-0 text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-brand md:text-xl">
+            {item.question}
+          </span>
+          <span
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-200 ease-snappy ${
+              isOpen ? 'rotate-45 border-signal bg-signal text-white' : 'border-zinc-300 text-ink group-hover:border-brand'
+            }`}
+            aria-hidden="true"
           >
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-        </span>
-      </button>
+            <Icon name="plus" className="h-5 w-5" strokeWidth={2.75} />
+          </span>
+        </button>
+      </h3>
 
       <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-          isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-        }`}
+        id={`${id}-panel`}
+        role="region"
+        aria-labelledby={`${id}-button`}
+        className={`grid transition-[grid-template-rows] duration-200 ease-snappy motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
         aria-hidden={!isOpen}
       >
         <div className="overflow-hidden">
-          <p className={`text-sm text-zinc-500 leading-relaxed pb-5 max-w-[60ch] transition-opacity duration-200 ${isOpen ? 'opacity-100 delay-100' : 'opacity-0 delay-0'}`}>
+          <p
+            className={`max-w-[68ch] pb-7 text-lg leading-relaxed text-zinc-600 transition-opacity duration-200 ease-snappy ${
+              isOpen ? 'opacity-100 delay-75' : 'opacity-0 delay-0'
+            }`}
+          >
             {item.answer}
           </p>
         </div>
@@ -56,24 +62,22 @@ function FAQItem({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boolean; o
 }
 
 interface FAQProps {
-  items?: readonly FAQItem[];
+  items?: readonly FAQEntry[];
 }
 
 export default function FAQ({ items = FAQ_ITEMS }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  const uid = useId();
 
   return (
-    <div className="divide-y-0">
+    <div className="border-t border-zinc-200 lg:border-t-0">
       {items.map((item, index) => (
         <FAQItem
-          key={index}
+          key={item.question}
+          id={`${uid}-${index}`}
           item={item}
           isOpen={openIndex === index}
-          onToggle={() => toggle(index)}
+          onToggle={() => setOpenIndex(openIndex === index ? null : index)}
         />
       ))}
     </div>

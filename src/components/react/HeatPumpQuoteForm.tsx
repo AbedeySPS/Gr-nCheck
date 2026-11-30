@@ -12,6 +12,8 @@ import { FORM_QUESTIONS } from '../../lib/aroundhome/questions';
 import { optionIcon } from '../../lib/form-option-icons';
 import { isValidPhone } from '../../lib/phone';
 import AroundhomeConsent from './AroundhomeConsent';
+import Icon from './Icon';
+import { readPrefillPlz } from '../../lib/plz-prefill';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -150,11 +152,7 @@ const ChevronLeftIcon = () => (
   </svg>
 );
 
-const ArrowRightIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M5 12h14M12 5l7 7-7 7" />
-  </svg>
-);
+const ArrowRightIcon = () => <Icon name="arrow" className="h-4 w-4" strokeWidth={2.5} />;
 
 const ShieldIcon = () => (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -185,17 +183,17 @@ const WarningIcon = () => (
 
 function TrustFooter() {
   return (
-    <div className="flex flex-wrap justify-center gap-6 text-xs text-zinc-500 pt-6 border-t border-zinc-100">
+    <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-600 pt-6 border-t border-zinc-200">
       <div className="flex items-center gap-1.5">
-        <span className="text-emerald-500"><CheckTrustIcon /></span>
+        <span className="text-signal"><CheckTrustIcon /></span>
         Kostenlos
       </div>
       <div className="flex items-center gap-1.5">
-        <span className="text-emerald-500"><CheckTrustIcon /></span>
+        <span className="text-signal"><CheckTrustIcon /></span>
         Unverbindlich
       </div>
       <div className="flex items-center gap-1.5">
-        <span className="text-emerald-500"><ShieldIcon /></span>
+        <span className="text-signal"><ShieldIcon /></span>
         Ohne Registrierung
       </div>
     </div>
@@ -216,21 +214,21 @@ function ProgressHeader({
         <button
           type="button"
           onClick={onBack}
-          className="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-600 transition-colors"
+          className="-ml-2 flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-medium text-zinc-600 transition-colors hover:bg-mint hover:text-brand"
           aria-label="Zurück"
         >
           <ChevronLeftIcon />
           Zurück
         </button>
-        <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
+        <span className="hidden sm:inline-block rounded-md bg-mint px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-brand">
           Wärmepumpe
         </span>
-        <span className="text-xs text-zinc-500 tabular-nums">
+        <span className="text-xs sm:text-sm font-medium text-zinc-600 tabular-nums">
           Schritt {currentStep} von {TOTAL_STEPS}
         </span>
       </div>
       <div
-        className="w-full h-1.5 bg-zinc-100 rounded-full overflow-hidden"
+        className="w-full h-2 bg-mint-strong rounded-full overflow-hidden"
         role="progressbar"
         aria-valuenow={currentStep}
         aria-valuemin={1}
@@ -238,11 +236,31 @@ function ProgressHeader({
         aria-label={`Schritt ${currentStep} von ${TOTAL_STEPS}`}
       >
         <div
-          className="h-full bg-emerald-500 rounded-full transition-all duration-500 ease-out"
+          className="h-full bg-brand rounded-full transition-all duration-500 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
     </div>
+  );
+}
+
+interface StepLabelProps {
+  step: number;
+  children: React.ReactNode;
+}
+
+/** Schritt-Kennung im Hero-Stil: grüner Kreis mit weißer Zahl, daneben das Thema. */
+function StepLabel({ step, children }: StepLabelProps) {
+  return (
+    <p className="mb-3 flex items-center gap-2.5 text-sm font-semibold text-ink">
+      <span
+        aria-hidden="true"
+        className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white tabular-nums"
+      >
+        {step}
+      </span>
+      {children}
+    </p>
   );
 }
 
@@ -265,10 +283,10 @@ function OptionCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`w-full text-left px-5 py-4 rounded-2xl border-2 font-medium text-sm transition-all duration-150 active:scale-[0.98] ${
+      className={`w-full text-left px-4 py-4 sm:px-5 rounded-xl border-2 font-semibold text-sm sm:text-base transition-colors duration-150 active:scale-[0.98] ${
         isSelected
-          ? 'border-emerald-500 bg-emerald-50 text-zinc-900'
-          : 'border-zinc-100 bg-white text-zinc-700 hover:border-emerald-200 hover:bg-emerald-50/40'
+          ? 'border-brand bg-mint text-brand'
+          : 'border-zinc-200 bg-white text-ink hover:border-brand'
       }`}
     >
       <div className="flex items-center justify-between gap-3">
@@ -279,7 +297,7 @@ function OptionCard({
           <span>{label}</span>
         </span>
         {isSelected && (
-          <span className="w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white shrink-0">
+          <span className="w-6 h-6 rounded-full bg-brand flex items-center justify-center text-white shrink-0">
             <CheckSmallIcon />
           </span>
         )}
@@ -313,7 +331,7 @@ function TextInput({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-zinc-700">
+      <label htmlFor={id} className="text-sm font-semibold text-ink">
         {label}
       </label>
       <input
@@ -325,14 +343,14 @@ function TextInput({
         autoFocus={autoFocus}
         inputMode={inputMode}
         maxLength={maxLength}
-        className={`w-full px-4 py-3 rounded-xl border-2 text-zinc-900 text-sm placeholder-zinc-400 bg-zinc-50 focus:outline-none focus:bg-white transition-all ${
+        className={`w-full px-4 py-3 rounded-xl border-[1.5px] bg-white text-ink text-base placeholder-zinc-400 focus:outline-none focus:ring-4 transition-[border-color,box-shadow] ${
           error
-            ? 'border-red-300 focus:border-red-400'
-            : 'border-zinc-100 focus:border-emerald-400'
+            ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
+            : 'border-zinc-300 focus:border-brand focus:ring-brand/15'
         }`}
       />
       {error && (
-        <p className="text-xs text-red-500 flex items-center gap-1 mt-0.5">
+        <p className="text-sm font-medium text-red-600 flex items-center gap-1.5 mt-0.5">
           <span><WarningIcon /></span>
           {error}
         </p>
@@ -344,25 +362,25 @@ function TextInput({
 function SuccessScreen({ referenceNumber }: { referenceNumber: string }) {
   return (
     <div className="text-center py-10 px-4 animate-fade-in-up">
-      <div className="w-20 h-20 bg-emerald-50 border border-emerald-100 rounded-[1.5rem] flex items-center justify-center mx-auto mb-6 text-emerald-600">
+      <div className="w-20 h-20 bg-mint rounded-2xl flex items-center justify-center mx-auto mb-6 text-brand">
         <CheckLargeIcon />
       </div>
-      <h2 className="text-2xl md:text-3xl font-bold text-zinc-900 tracking-tight mb-3">
+      <h2 className="text-2xl md:text-3xl font-extrabold text-ink tracking-tight mb-3">
         Vielen Dank für Ihre Anfrage!
       </h2>
-      <p className="text-zinc-500 text-sm leading-relaxed max-w-[38ch] mx-auto mb-8">
+      <p className="text-zinc-600 text-base leading-relaxed max-w-[40ch] mx-auto mb-8">
         Ihre Anfrage ist bei GrünCheck eingegangen. Sie werden zeitnah zu
         Ihrem Vorhaben kontaktiert.
       </p>
-      <div className="inline-flex items-center gap-3 bg-zinc-50 border border-zinc-200 rounded-xl px-5 py-3 mb-8">
-        <span className="text-xs text-zinc-500">Ihre Referenznummer:</span>
-        <span className="text-sm font-bold text-zinc-900 font-mono tracking-wider">
+      <div className="inline-flex flex-col sm:flex-row items-center gap-1 sm:gap-3 bg-mint border-2 border-dashed border-brand/30 rounded-xl px-6 py-4 mb-8">
+        <span className="text-sm text-zinc-600">Ihre Referenznummer:</span>
+        <span className="text-lg font-bold text-brand font-mono tracking-wider">
           {referenceNumber}
         </span>
       </div>
       <a
         href="/"
-        className="block w-full max-w-xs mx-auto bg-zinc-900 text-white py-4 rounded-xl text-sm font-bold hover:bg-zinc-800 active:scale-[0.98] transition-all text-center"
+        className="btn-primary w-full sm:w-auto"
       >
         Zurück zur Startseite
       </a>
@@ -419,6 +437,13 @@ export default function HeatPumpQuoteForm() {
     maxSchritt.current = currentStep;
     trackAnfrageStep(KATEGORIE, currentStep, schrittName(currentStep));
   }, [showSuccess, currentStep]);
+
+  // PLZ-Vorbelegung von der Startseite. Bewusst erst nach dem Mounten und nicht
+  // im initialen State, sonst weicht das Client-Markup vom SSR-Markup ab.
+  useEffect(() => {
+    const plz = readPrefillPlz();
+    if (plz) setFormData((prev) => (prev.plz ? prev : { ...prev, plz }));
+  }, []);
 
   function handleBack() {
     setErrors({});
@@ -516,8 +541,8 @@ export default function HeatPumpQuoteForm() {
   if (showSuccess) {
     return (
       <div className="max-w-2xl mx-auto animate-fade-in-up">
-        <div className="bg-white rounded-[2.5rem] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.1)] overflow-hidden">
-          <div className="px-8 py-10">
+        <div className="card-offset-lg">
+          <div className="px-6 py-8 md:px-10 md:py-10">
             <SuccessScreen referenceNumber={referenceNumber} />
           </div>
         </div>
@@ -528,24 +553,22 @@ export default function HeatPumpQuoteForm() {
   // ── Form ─────────────────────────────────────────────────────────────────────
   return (
     <div className="max-w-2xl mx-auto w-full animate-fade-in-up">
-      <div className="bg-white rounded-[2.5rem] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.1)] overflow-hidden">
+      <div className="card-offset-lg">
 
         {/* Progress Header */}
-        <div className="px-8 pt-8">
+        <div className="px-6 pt-6 md:px-10 md:pt-8">
           <ProgressHeader currentStep={currentStep} onBack={handleBack} />
         </div>
 
         {/* Step Content */}
-        <div className="mx-5 mb-5 bg-gradient-to-b from-emerald-50/60 to-white/80 rounded-2xl px-6 py-8">
+        <div className="px-6 pb-8 md:px-10 md:pb-10">
           <div key={currentStep} className="animate-fade-in-up">
 
             {/* Steps 1–8: Option Cards */}
             {isOptionStep && stepMeta && (
               <div>
-                <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-2">
-                  {stepMeta.label}
-                </p>
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-6">
+                <StepLabel step={currentStep}>{stepMeta.label}</StepLabel>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   {stepMeta.question}
                 </h2>
                 <div className={`grid gap-3 ${stepMeta.columns === 2 ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -561,7 +584,7 @@ export default function HeatPumpQuoteForm() {
                   ))}
                 </div>
                 {errors[stepMeta.field] && (
-                  <p className="text-xs text-red-500 flex items-center gap-1 mt-3">
+                  <p className="text-sm font-medium text-red-600 flex items-center gap-1.5 mt-3">
                     <WarningIcon />
                     {errors[stepMeta.field]}
                   </p>
@@ -572,10 +595,8 @@ export default function HeatPumpQuoteForm() {
             {/* Step 9: PLZ */}
             {currentStep === 9 && (
               <div>
-                <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-2">
-                  Standort
-                </p>
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-6">
+                <StepLabel step={currentStep}>Standort</StepLabel>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Postleitzahl
                 </h2>
                 <TextInput
@@ -594,13 +615,13 @@ export default function HeatPumpQuoteForm() {
                   maxLength={5}
                   autoFocus
                 />
-                <p className="text-xs text-zinc-500 mt-2">
+                <p className="text-sm text-zinc-600 mt-2">
                   Wir suchen Anbieter in einem Umkreis von 50 km.
                 </p>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="mt-6 w-full bg-emerald-700 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="btn-primary mt-8 w-full"
                 >
                   Weiter
                   <ArrowRightIcon />
@@ -611,16 +632,14 @@ export default function HeatPumpQuoteForm() {
             {/* Step 10: Kontaktdaten */}
             {currentStep === 10 && (
               <div>
-                <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-2">
-                  Kontakt
-                </p>
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-6">
+                <StepLabel step={currentStep}>Kontakt</StepLabel>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Kontaktdaten
                 </h2>
 
                 {/* Anrede */}
                 <div className="mb-4">
-                  <p className="text-sm font-medium text-zinc-700 mb-2">Anrede</p>
+                  <p className="text-sm font-semibold text-ink mb-2">Anrede</p>
                   <div className="flex flex-wrap gap-2">
                     {['Herr', 'Frau', 'Divers'].map((sal) => (
                       <button
@@ -631,10 +650,10 @@ export default function HeatPumpQuoteForm() {
                           if (errors.salutation)
                             setErrors((prev) => ({ ...prev, salutation: undefined }));
                         }}
-                        className={`px-4 py-2 rounded-xl border-2 text-sm font-medium transition-all duration-150 ${
+                        className={`min-w-20 px-5 py-2.5 rounded-xl border-2 text-base font-semibold transition-colors duration-150 ${
                           formData.salutation === sal
-                            ? 'border-emerald-500 bg-emerald-50 text-zinc-900'
-                            : 'border-zinc-100 bg-white text-zinc-600 hover:border-emerald-200'
+                            ? 'border-brand bg-mint text-brand'
+                            : 'border-zinc-200 bg-white text-ink hover:border-brand'
                         }`}
                       >
                         {sal}
@@ -642,7 +661,7 @@ export default function HeatPumpQuoteForm() {
                     ))}
                   </div>
                   {errors.salutation && (
-                    <p className="text-xs text-red-500 flex items-center gap-1 mt-1.5">
+                    <p className="text-sm font-medium text-red-600 flex items-center gap-1.5 mt-1.5">
                       <WarningIcon />
                       {errors.salutation}
                     </p>
@@ -684,7 +703,7 @@ export default function HeatPumpQuoteForm() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="mt-6 w-full bg-emerald-700 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="btn-primary mt-8 w-full"
                 >
                   Weiter
                   <ArrowRightIcon />
@@ -695,16 +714,16 @@ export default function HeatPumpQuoteForm() {
             {/* Step 11: Telefon */}
             {currentStep === 11 && (
               <div>
-                <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-2">
-                  Telefon
-                </p>
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-6">
+                <StepLabel step={currentStep}>Telefon</StepLabel>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Telefonnummer
                 </h2>
                 <div>
-                  <p className="text-sm font-medium text-zinc-700 mb-1.5">Telefonnummer</p>
+                  <label htmlFor="phone" className="block text-sm font-semibold text-ink mb-1.5">
+                    Telefonnummer
+                  </label>
                   <div className="flex gap-2">
-                    <div className="flex items-center px-4 py-3 rounded-xl border-2 border-zinc-100 bg-zinc-50 text-zinc-500 text-sm font-medium shrink-0 select-none">
+                    <div className="flex items-center px-4 py-3 rounded-xl border-[1.5px] border-mint-strong bg-mint text-brand text-base font-semibold shrink-0 select-none">
                       +49
                     </div>
                     <div className="flex-1">
@@ -720,16 +739,16 @@ export default function HeatPumpQuoteForm() {
                         }}
                         placeholder="151 12345678"
                         autoFocus
-                        className={`w-full px-4 py-3 rounded-xl border-2 text-zinc-900 text-sm placeholder-zinc-400 bg-zinc-50 focus:outline-none focus:bg-white transition-all ${
+                        className={`w-full px-4 py-3 rounded-xl border-[1.5px] bg-white text-ink text-base placeholder-zinc-400 focus:outline-none focus:ring-4 transition-[border-color,box-shadow] ${
                           errors.phone
-                            ? 'border-red-300 focus:border-red-400'
-                            : 'border-zinc-100 focus:border-emerald-400'
+                            ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15'
+                            : 'border-zinc-300 focus:border-brand focus:ring-brand/15'
                         }`}
                       />
                     </div>
                   </div>
                   {errors.phone && (
-                    <p className="text-xs text-red-500 flex items-center gap-1 mt-1.5">
+                    <p className="text-sm font-medium text-red-600 flex items-center gap-1.5 mt-1.5">
                       <WarningIcon />
                       {errors.phone}
                     </p>
@@ -738,7 +757,7 @@ export default function HeatPumpQuoteForm() {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="mt-6 w-full bg-emerald-700 text-white py-3.5 rounded-xl font-semibold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                  className="btn-primary mt-8 w-full"
                 >
                   Weiter
                   <ArrowRightIcon />
@@ -749,10 +768,8 @@ export default function HeatPumpQuoteForm() {
             {/* Step 12: Adresse + Datenschutz */}
             {currentStep === 12 && (
               <div>
-                <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-2">
-                  Adresse
-                </p>
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-6">
+                <StepLabel step={currentStep}>Adresse</StepLabel>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Adresse
                 </h2>
                 <div className="flex flex-col gap-4 mb-6">
@@ -782,10 +799,10 @@ export default function HeatPumpQuoteForm() {
                 <div className="mb-6">
                   <label className="flex items-start gap-3 cursor-pointer group">
                     <div
-                      className={`mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-all ${
+                      className={`mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-all group-has-[input:focus-visible]:ring-2 group-has-[input:focus-visible]:ring-brand group-has-[input:focus-visible]:ring-offset-2 ${
                         formData.privacyAccepted
-                          ? 'bg-emerald-600 border-emerald-600'
-                          : 'border-zinc-300 bg-white group-hover:border-emerald-300'
+                          ? 'bg-brand border-brand'
+                          : 'border-zinc-300 bg-white group-hover:border-brand'
                       }`}
                     >
                       {formData.privacyAccepted && (
@@ -806,13 +823,13 @@ export default function HeatPumpQuoteForm() {
                       }}
                       aria-label="Datenschutzerklärung akzeptieren"
                     />
-                    <span className="text-xs text-zinc-500 leading-relaxed">
+                    <span className="text-sm text-zinc-600 leading-relaxed">
                       Ich habe die{' '}
                       <a
                         href="/datenschutz"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-emerald-700 hover:text-emerald-800 underline underline-offset-2"
+                        className="font-medium text-brand hover:text-brand-deep underline underline-offset-2"
                         onClick={(e) => e.stopPropagation()}
                       >
                         Datenschutzerklärung
@@ -821,7 +838,7 @@ export default function HeatPumpQuoteForm() {
                     </span>
                   </label>
                   {errors.privacyAccepted && (
-                    <p className="text-xs text-red-500 flex items-center gap-1 mt-2">
+                    <p className="text-sm font-medium text-red-600 flex items-center gap-1.5 mt-2">
                       <WarningIcon />
                       {errors.privacyAccepted}
                     </p>
@@ -829,12 +846,12 @@ export default function HeatPumpQuoteForm() {
                 </div>
 
                 {submitError && (
-                  <div className="rounded-xl border-2 border-red-200 bg-red-50 px-4 py-3" role="alert">
+                  <div className="mb-4 rounded-xl border-2 border-red-200 bg-red-50 px-4 py-3" role="alert">
                     <p className="text-sm font-bold text-red-900 flex items-center gap-2">
                       <WarningIcon />
                       {submitErrorMessage || 'Ihre Anfrage konnte nicht gesendet werden'}
                     </p>
-                    <p className="text-xs text-red-800 leading-relaxed mt-1.5">
+                    <p className="text-sm text-red-800 leading-relaxed mt-1.5">
                       Ihre Eingaben sind gespeichert — bitte versuchen Sie es erneut.
                       Falls es weiterhin nicht klappt, erreichen Sie uns direkt unter{' '}
                       <a
@@ -852,7 +869,7 @@ export default function HeatPumpQuoteForm() {
                   type="button"
                   onClick={handleSubmit}
                   disabled={isSubmitting}
-                  className="w-full bg-emerald-700 text-white py-4 rounded-xl font-bold text-sm hover:bg-emerald-800 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 flex items-center justify-center gap-2"
+                  className="btn-primary w-full"
                 >
                   {isSubmitting ? (
                     <>
@@ -873,7 +890,7 @@ export default function HeatPumpQuoteForm() {
         </div>
 
         {/* Trust Footer */}
-        <div className="px-8 pb-8">
+        <div className="px-6 pb-8 md:px-10">
           <TrustFooter />
         </div>
 

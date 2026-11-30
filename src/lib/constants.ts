@@ -13,7 +13,6 @@ export const NAV_ITEMS = [
   { label: 'Photovoltaik', href: '/photovoltaik' },
   { label: 'Wärmepumpen', href: '/waermepumpe' },
   { label: 'Energieberatung', href: '/energieberatung' },
-  { label: 'So funktioniert\'s', href: '/#wie-es-funktioniert' },
 ] as const;
 
 // ── Anfrage-Routen ──
@@ -97,12 +96,11 @@ export const SERVICES = [
   },
 ] as const;
 
-// ── Nachvollziehbare Vorteile ──
-export const TRUST_BENEFITS = [
-  { title: 'Kostenlos', description: 'Keine Gebühren für Ihren Vergleich bei GrünCheck.' },
-  { title: 'Unverbindlich', description: 'Ihr Vergleich verpflichtet Sie zu keinem Vertragsabschluss.' },
-  { title: 'Rechnen ohne Kontaktdaten', description: 'Der Einsparrechner braucht weder Name, E-Mail noch Telefonnummer.' },
-  { title: 'Ohne Registrierung', description: 'Rechner und Vergleich sind ohne Nutzerkonto verfügbar.' },
+// ── Vorteile (Startseite, Abschnitt „Ihre Vorteile“) ──
+export const HOME_ADVANTAGES = [
+  { title: 'Kostenlos', description: 'Sie zahlen nichts für unsere Vermittlung.' },
+  { title: 'Unverbindlich', description: 'Sie entscheiden, ob und mit wem Sie weitermachen.' },
+  { title: 'Betriebe aus Ihrer Region', description: 'Passend zu Ihrem Vorhaben.' },
 ] as const;
 
 export const DATA_SHARING_NOTICE = 'Weitergabe nur mit Ihrer separaten Einwilligung';
@@ -154,18 +152,15 @@ export const FAQ_ITEMS = [
 // ── How it works steps ──
 export const STEPS = [
   {
-    number: '01',
-    title: 'Gebäude und Bedarf beschreiben',
-    description: 'Je nach Kategorie beantworten Sie Fragen zu Dach und Stromverbrauch, Heizung und Wohnfläche oder Sanierungszustand und Beratungsziel.',
+    title: 'Anfrage ausfüllen',
+    description: 'Wählen Sie zwischen Solaranlage, Wärmepumpe und Energieberatung. Dann folgen Fragen zu Haus, Vorhaben und Ihrer Person.',
   },
   {
-    number: '02',
-    title: 'Standort und Kontakt angeben',
-    description: 'Danach geben Sie Ihre Postleitzahl, Ihren Namen, Ihre E-Mail-Adresse und Telefonnummer an.',
+    title: 'Anfrage wird vermittelt',
+    description: 'Ihre Anfrage geht an mehrere passende Fachbetriebe aus Ihrer Region.',
   },
   {
-    number: '03',
-    title: 'Vergleich starten',
-    description: 'Lesen Sie die Datenschutzhinweise und senden Sie Ihre Angaben für den kostenlosen und unverbindlichen Vergleich an GrünCheck.',
+    title: 'Betriebe melden sich',
+    description: 'Schon am nächsten Tag kann sich ein Fachbetrieb bei Ihnen melden. Sie vergleichen die Angebote und entscheiden allein.',
   },
 ] as const;

@@ -1,0 +1,38 @@
+---
+/**
+ * Punkte + „Wischen für mehr ➜“ unter einem Wisch-Karussell (nur Handy).
+ * Gehört in ein Element mit `data-carousel`; Logik in src/scripts/carousel.ts.
+ */
+interface Props {
+  count: number;
+  /** Farbe von Punkten und Hinweis: `light` auf Grün, `dark` auf Hell */
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { count, tone = 'light', class: className = '' } = Astro.props;
+---
+
+<div class:list={['mt-4 flex flex-col items-center gap-1 md:hidden', tone === 'light' ? 'text-white' : 'text-brand', className]}>
+  <div class="flex items-center">
+    {Array.from({ length: count }, (_, i) => (
+      <button
+        type="button"
+        data-carousel-dot
+        aria-label={`Karte ${i + 1} von ${count} anzeigen`}
+        aria-current={i === 0 ? 'true' : 'false'}
+        class="group flex h-11 min-w-8 items-center justify-center px-1"
+      >
+        <span class="carousel-dot"></span>
+      </button>
+    ))}
+  </div>
+  <p data-carousel-hint class="text-sm font-semibold transition-opacity duration-200 ease-snappy motion-reduce:hidden">
+    Wischen für mehr <span aria-hidden="true">➜</span>
+  </p>
+</div>
+
+<script>
+  import { initCarousels } from '../../scripts/carousel';
+  initCarousels();
+</script>

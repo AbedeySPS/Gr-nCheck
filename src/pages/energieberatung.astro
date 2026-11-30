@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import FAQ from '../components/react/FAQ';
+import Icon from '../components/astro/Icon.astro';
 import energieberatungBringt from '../assets/energieberatung-bringt.png';
 import energieberatungKosten from '../assets/energieberatung-kosten.png';
 
@@ -71,90 +72,77 @@ const leistungen = [
   <main>
 
     <!-- Hero -->
-    <section class="relative pt-32 pb-20 px-6 bg-gradient-to-b from-emerald-100 via-emerald-50 to-zinc-50 overflow-hidden">
-      <div
-        class="absolute inset-0 pointer-events-none"
-        style="background-image: radial-gradient(circle, #d4d4d8 1px, transparent 1px); background-size: 40px 40px; opacity: 0.3;"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="absolute -top-32 -right-32 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style="background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);"
-        aria-hidden="true"
-      ></div>
+    <section class="bg-brand px-6 pt-32 pb-20 md:pt-40 md:pb-28">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-4xl">
+          <h1 class="mb-6 text-[2.125rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl md:text-6xl">
+            <span class="mark-sun">Energieberatung</span> in Deutschland<br class="hidden sm:block" />
+            Energieeffizienz-Experten<br class="hidden sm:block" />
+            kostenlos finden
+          </h1>
 
-      <div class="relative max-w-4xl mx-auto">
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.1] mb-6">
-          Energieberatung in Deutschland<br class="hidden sm:block" />
-          <span class="text-emerald-600">Energieeffizienz-Experten</span><br class="hidden sm:block" />
-          kostenlos finden
-        </h1>
+          <p class="mb-10 max-w-[52ch] text-lg leading-relaxed text-white/85 md:text-xl">
+            GrünCheck vermittelt qualifizierte Energieeffizienz-Experten aus der
+            dena-Expertenliste in ganz Deutschland — für Gebäudeanalyse, Sanierungsfahrplan
+            und Förderberatung.
+          </p>
 
-        <p class="text-lg text-zinc-500 leading-relaxed max-w-[52ch] mb-10">
-          GrünCheck vermittelt qualifizierte Energieeffizienz-Experten aus der
-          dena-Expertenliste in ganz Deutschland — für Gebäudeanalyse, Sanierungsfahrplan
-          und Förderberatung.
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a
-            href="/anfrage-energieberatung"
-            class="inline-flex items-center justify-center gap-2 bg-emerald-500 text-white px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-emerald-600 active:scale-[0.98] transition-all"
-          >
-            Berater anfragen
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </a>
-          <a
-            href="/rechner"
-            class="inline-flex items-center justify-center gap-2 bg-white border border-emerald-200 text-emerald-700 px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-emerald-50 active:scale-[0.98] transition-all"
-          >
-            Einsparrechner
-          </a>
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a href="/anfrage-energieberatung" class="btn-on-dark">
+              Berater anfragen
+              <Icon name="arrow" class="h-4 w-4" strokeWidth={2.5} />
+            </a>
+            <a
+              href="/rechner"
+              class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/40 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+            >
+              Einsparrechner
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Intro -->
-    <section class="py-20 px-6 bg-white">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="reveal text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-8">
-          Was bringt eine professionelle Energieberatung?
-        </h2>
-
-        <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 items-stretch">
-          <div class="reveal h-full space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
-            <p>
-              Eine qualifizierte Energieberatung analysiert den energetischen Zustand Ihres
-              Gebäudes und zeigt konkrete Schwachstellen auf: Wo geht Wärme verloren? Welche
-              Maßnahmen haben den größten Effekt? Welche Investitionen helfen dabei,
-              Kosten zu senken?
-            </p>
-            <p>
-              Das Ergebnis ist kein allgemeiner Ratgeber, sondern ein individueller Plan für
-              Ihr Gebäude — auf Wunsch in Form des staatlich geförderten individuellen
-              Sanierungsfahrplans (iSFP). Dieser zeigt Schritt für Schritt, wie Sie Ihr
-              Gebäude durch aufeinander abgestimmte Maßnahmen energetisch verbessern und
-              Förderchancen nutzen
-              können.
-            </p>
-            <p>
-              Für geförderte Beratungen und viele Förderprogramme sind
-              Energieeffizienz-Experten aus der dena-Expertenliste
-              relevant. GrünCheck vermittelt qualifizierte Berater aus Ihrer Region, die beide
-              Seiten kennen: die Technik und die staatliche Förderung.
-            </p>
+    <section class="bg-white px-6 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+          <div class="reveal">
+            <h2 class="mb-8 text-3xl font-bold tracking-tight text-ink md:text-4xl">
+              Was bringt eine professionelle Energieberatung?
+            </h2>
+            <div class="max-w-[65ch] space-y-4 text-base leading-relaxed text-zinc-600 md:text-lg">
+              <p>
+                Eine qualifizierte Energieberatung analysiert den energetischen Zustand Ihres
+                Gebäudes und zeigt konkrete Schwachstellen auf: Wo geht Wärme verloren? Welche
+                Maßnahmen haben den größten Effekt? Welche Investitionen helfen dabei,
+                Kosten zu senken?
+              </p>
+              <p>
+                Das Ergebnis ist kein allgemeiner Ratgeber, sondern ein individueller Plan für
+                Ihr Gebäude — auf Wunsch in Form des staatlich geförderten individuellen
+                Sanierungsfahrplans (iSFP). Dieser zeigt Schritt für Schritt, wie Sie Ihr
+                Gebäude durch aufeinander abgestimmte Maßnahmen energetisch verbessern und
+                Förderchancen nutzen
+                können.
+              </p>
+              <p>
+                Für geförderte Beratungen und viele Förderprogramme sind
+                Energieeffizienz-Experten aus der dena-Expertenliste
+                relevant. GrünCheck vermittelt qualifizierte Berater aus Ihrer Region, die beide
+                Seiten kennen: die Technik und die staatliche Förderung.
+              </p>
+            </div>
           </div>
 
-          <div class="reveal reveal-delay-1 h-full">
+          <div class="reveal reveal-delay-1 pr-2 pb-2 md:pr-3.5 md:pb-3.5">
             <Image
               src={energieberatungBringt}
               alt="Energieberater bespricht Ergebnisse mit einem Ehepaar"
               loading="lazy"
               format="webp"
               quality={80}
-              class="w-full h-full aspect-[4/3] min-h-[320px] object-cover rounded-2xl shadow-sm"
+              class="aspect-[4/3] min-h-[320px] w-full rounded-[1.5rem] object-cover shadow-[8px_8px_0_var(--color-signal)] md:shadow-[14px_14px_0_var(--color-signal)]"
             />
           </div>
         </div>
@@ -162,19 +150,24 @@ const leistungen = [
     </section>
 
     <!-- Leistungen -->
-    <section class="py-20 px-6 bg-emerald-500">
-      <div class="max-w-4xl mx-auto">
-        <div class="mb-12 reveal">
-          <p class="text-xs font-semibold text-emerald-100 uppercase tracking-widest mb-3">Leistungen</p>
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-white">
+    <section class="bg-mint px-6 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-12 max-w-3xl">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">Leistungen</p>
+          <h2 class="text-3xl font-bold tracking-tight text-ink md:text-4xl">
             Was umfasst eine Energieberatung?
           </h2>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-6">
           {leistungen.map((item, i) => (
-            <div class:list={['bg-white rounded-xl p-6 shadow-sm reveal', i % 2 === 1 && 'reveal-delay-1']}>
-              <h3 class="text-base font-bold text-zinc-900 mb-2">{item.title}</h3>
-              <p class="text-sm text-zinc-500 leading-relaxed">{item.text}</p>
+            <div class:list={['card-offset reveal flex items-start gap-5 p-6 md:p-8', i % 2 === 1 && 'reveal-delay-1']}>
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-mint text-brand">
+                <Icon name={(['consulting', 'chart', 'leaf', 'check'] as const)[i] ?? 'check'} class="h-6 w-6" />
+              </div>
+              <div>
+                <h3 class="mb-2 text-lg font-bold text-ink">{item.title}</h3>
+                <p class="text-base leading-relaxed text-zinc-600">{item.text}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -182,81 +175,84 @@ const leistungen = [
     </section>
 
     <!-- Für wen -->
-    <section class="py-20 px-6 bg-white">
-      <div class="max-w-4xl mx-auto reveal">
-        <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Zielgruppe</p>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-5">
-          Für wen lohnt sich eine Energieberatung besonders?
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {[
-            'Eigentümer älterer Gebäude, die eine Sanierung planen',
-            'Käufer von Bestandsimmobilien vor der ersten Renovierung',
-            'Eigentümer, die den Heizkessel austauschen möchten',
-            'Haushalte mit auffällig hohem Heizkostenverbrauch',
-            'Eigentümer, die Fördermittel für Sanierungsmaßnahmen beantragen möchten',
-            'Vermieter, die die Energieeffizienzklasse ihres Gebäudes verbessern wollen',
-          ].map((text, i) => (
-            <div class:list={['flex items-start gap-3 bg-emerald-500 rounded-xl p-5 reveal', i % 2 === 1 && 'reveal-delay-1']}>
-              <svg class="w-5 h-5 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6 9 17l-5-5"/>
-              </svg>
-              <span class="text-base font-semibold text-white leading-relaxed">{text}</span>
-            </div>
-          ))}
+    <section class="bg-white px-6 py-20 md:py-24">
+      <div class="reveal mx-auto max-w-7xl">
+        <div class="mb-12 max-w-3xl">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">Zielgruppe</p>
+          <h2 class="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+            Für wen lohnt sich eine Energieberatung besonders?
+          </h2>
+        </div>
+        <div class="card-offset-lg border border-zinc-200 p-6 sm:p-8 md:p-10">
+          <ul class="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
+            {[
+              'Eigentümer älterer Gebäude, die eine Sanierung planen',
+              'Käufer von Bestandsimmobilien vor der ersten Renovierung',
+              'Eigentümer, die den Heizkessel austauschen möchten',
+              'Haushalte mit auffällig hohem Heizkostenverbrauch',
+              'Eigentümer, die Fördermittel für Sanierungsmaßnahmen beantragen möchten',
+              'Vermieter, die die Energieeffizienzklasse ihres Gebäudes verbessern wollen',
+            ].map((text) => (
+              <li class="flex items-start gap-4">
+                <Icon name="check" class="mt-0.5 h-6 w-6 shrink-0 text-signal" strokeWidth={2.5} />
+                <span class="text-lg font-semibold leading-relaxed text-ink">{text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- Kosten -->
-    <section class="py-20 px-6 bg-zinc-50">
-      <div class="max-w-4xl mx-auto">
-        <p class="reveal text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Kosten</p>
-        <h2 class="reveal text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-8">
-          Was kostet eine Energieberatung in Deutschland?
-        </h2>
-
-        <div class="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 items-stretch">
-          <div class="reveal h-full">
+    <section class="bg-mint px-6 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <div class="reveal order-2 pr-2 pb-2 md:pr-3.5 md:pb-3.5 lg:order-1">
             <Image
               src={energieberatungKosten}
               alt="Thermografie-Kamera zur Prüfung der Gebäudehülle"
               loading="lazy"
               format="webp"
               quality={80}
-              class="w-full h-full aspect-[4/3] min-h-[320px] object-cover rounded-2xl shadow-sm"
+              class="aspect-[4/3] min-h-[320px] w-full rounded-[1.5rem] object-cover shadow-[8px_8px_0_var(--color-signal)] md:shadow-[14px_14px_0_var(--color-signal)]"
             />
           </div>
 
-          <div class="reveal reveal-delay-1 h-full space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
-            <p>
-              Die Kosten einer Energieberatung richten sich nach Gebäudegröße, Umfang der
-              Beratung und dem beauftragten Berater. Für eine vollständige Vor-Ort-Beratung
-              mit Gebäudeanalyse und individuellem Sanierungsfahrplan (iSFP) entstehen
-              Honorarkosten, die jedoch durch
-              staatliche Förderprogramme
-              erheblich reduziert werden können.
-            </p>
-            <p>
-              Die konkrete Kostenauskunft erhalten Sie direkt von den Beratern auf GrünCheck.
-              Über GrünCheck anfragen ist
-              kostenlos und unverbindlich.
-            </p>
+          <div class="reveal reveal-delay-1 order-1 lg:order-2">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">Kosten</p>
+            <h2 class="mb-8 text-3xl font-bold tracking-tight text-ink md:text-4xl">
+              Was kostet eine Energieberatung in Deutschland?
+            </h2>
+            <div class="max-w-[65ch] space-y-4 text-base leading-relaxed text-zinc-600 md:text-lg">
+              <p>
+                Die Kosten einer Energieberatung richten sich nach Gebäudegröße, Umfang der
+                Beratung und dem beauftragten Berater. Für eine vollständige Vor-Ort-Beratung
+                mit Gebäudeanalyse und individuellem Sanierungsfahrplan (iSFP) entstehen
+                Honorarkosten, die jedoch durch
+                staatliche Förderprogramme
+                erheblich reduziert werden können.
+              </p>
+              <p>
+                Die konkrete Kostenauskunft erhalten Sie direkt von den Beratern auf GrünCheck.
+                Über GrünCheck anfragen ist
+                kostenlos und unverbindlich.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Ablauf -->
-    <section class="py-20 px-6 bg-white">
-      <div class="max-w-4xl mx-auto">
-        <div class="mb-12 reveal">
-          <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Ablauf</p>
-          <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900">
+    <section class="bg-brand px-6 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="reveal mb-12 max-w-3xl">
+          <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-mint-strong">Ablauf</p>
+          <h2 class="text-3xl font-bold tracking-tight text-white md:text-4xl">
             Vom Erstkontakt zum Beratungsbericht
           </h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {[
             {
               step: '01',
@@ -280,16 +276,16 @@ const leistungen = [
             },
           ].map((item, i) => (
             <div class:list={[
-              'bg-emerald-500 rounded-2xl p-6 md:p-8 flex flex-col items-start reveal',
+              'card-offset reveal flex flex-col items-start p-6 md:p-8',
               i === 1 && 'reveal-delay-1',
               i === 2 && 'reveal-delay-2',
               i === 3 && 'reveal-delay-3',
             ]}>
-              <div class="w-12 h-12 rounded-xl bg-white/20 border border-white/30 text-white flex items-center justify-center font-bold text-lg mb-5 select-none">
+              <div class="mb-5 flex h-12 w-12 select-none items-center justify-center rounded-xl bg-mint text-lg font-bold text-brand">
                 {i + 1}.
               </div>
-              <h3 class="text-base font-bold text-white mb-2">{item.title}</h3>
-              <p class="text-sm text-emerald-50 leading-relaxed">{item.text}</p>
+              <h3 class="mb-2 text-lg font-bold text-ink">{item.title}</h3>
+              <p class="text-base leading-relaxed text-zinc-600">{item.text}</p>
             </div>
           ))}
         </div>
@@ -297,84 +293,80 @@ const leistungen = [
     </section>
 
     <!-- Förderung -->
-    <section class="py-20 px-6 bg-zinc-50">
-      <div class="max-w-4xl mx-auto">
-        <p class="reveal text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">Förderung</p>
-        <h2 class="reveal text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-8">
-          Welche Förderung gibt es für Energieberatung?
-        </h2>
-
-        <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-12 items-start">
-          <div class="reveal space-y-4 text-zinc-500 text-base leading-relaxed max-w-[65ch]">
-            <p>
-              Energieberatungen können über das BAFA-Programm „Bundesförderung für
-              Energieberatung für Wohngebäude" (EBW) bezuschusst werden — insbesondere
-              dann, wenn der individuelle Sanierungsfahrplan (iSFP) Bestandteil der
-              Beratung ist.
-            </p>
-            <p>
-              Aktuell beträgt der Zuschuss 50% des förderfähigen Beratungshonorars, maximal
-              650 Euro bei Ein- oder Zweifamilienhäusern und 850 Euro bei Wohngebäuden ab
-              drei Wohneinheiten. Voraussetzung ist, dass die Beratung durch einen
-              Energieeffizienz-Experten aus der dena-Expertenliste
-              erfolgt.
-            </p>
-            <p>
-              Programme und Konditionen können sich ändern. Ihr Berater informiert Sie im
-              Erstgespräch über den aktuellen Stand und mögliche ergänzende Förderprogramme
-              von Städten, Gemeinden oder Bundesländern.
-            </p>
+    <section id="foerderung" class="scroll-mt-16 bg-mint px-6 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+          <div class="reveal">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">Förderung</p>
+            <h2 class="mb-8 text-3xl font-bold tracking-tight text-ink md:text-4xl">
+              Welche Förderung gibt es für Energieberatung?
+            </h2>
+            <div class="max-w-[65ch] space-y-4 text-base leading-relaxed text-zinc-600 md:text-lg">
+              <p>
+                Energieberatungen können über das BAFA-Programm „Bundesförderung für
+                Energieberatung für Wohngebäude" (EBW) bezuschusst werden — insbesondere
+                dann, wenn der individuelle Sanierungsfahrplan (iSFP) Bestandteil der
+                Beratung ist.
+              </p>
+              <p>
+                Aktuell beträgt der Zuschuss 50% des förderfähigen Beratungshonorars, maximal
+                650 Euro bei Ein- oder Zweifamilienhäusern und 850 Euro bei Wohngebäuden ab
+                drei Wohneinheiten. Voraussetzung ist, dass die Beratung durch einen
+                Energieeffizienz-Experten aus der dena-Expertenliste
+                erfolgt.
+              </p>
+              <p>
+                Programme und Konditionen können sich ändern. Ihr Berater informiert Sie im
+                Erstgespräch über den aktuellen Stand und mögliche ergänzende Förderprogramme
+                von Städten, Gemeinden oder Bundesländern.
+              </p>
+            </div>
           </div>
 
-          <div class="space-y-4">
+          <div class="space-y-6 lg:pt-14">
             {[
               { title: 'Bis zu 20 % Zuschuss für Dämmung und Fenster', text: '15 % Grundförderung, dazu 5 % iSFP-Bonus ab 30.000 € Investition im Einfamilienhaus.' },
               { title: 'Bis zu 50 % Förderung für Ihre Energieberatung', text: 'Eine Investition, die sich schon bei der ersten Maßnahme auszahlt.' },
             ].map((item, i) => (
-              <div class:list={['reveal flex items-start gap-3 bg-emerald-500 rounded-xl p-5', i === 1 && 'reveal-delay-1']}>
-                <svg class="w-5 h-5 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
+              <div class:list={['card-offset reveal flex items-start gap-4 p-6', i === 1 && 'reveal-delay-1']}>
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mint text-brand">
+                  <Icon name="check" class="h-5 w-5" strokeWidth={2.5} />
+                </div>
                 <div>
-                  <span class="text-base font-semibold text-white block">{item.title}</span>
-                  <span class="text-sm text-emerald-50 leading-relaxed">{item.text}</span>
+                  <span class="block text-lg font-bold leading-snug text-ink">{item.title}</span>
+                  <span class="mt-1 block text-base leading-relaxed text-zinc-600">{item.text}</span>
                 </div>
               </div>
             ))}
-            <a
-              href="/anfrage-energieberatung"
-              class="reveal reveal-delay-2 flex items-center justify-center gap-2 bg-white border border-emerald-200 text-emerald-700 px-7 py-3.5 rounded-xl text-sm font-semibold hover:bg-emerald-500 hover:text-white hover:border-emerald-500 hover:scale-105 active:scale-[0.98] transition-all duration-[2000ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
-            >
-              Jetzt kostenlos Berater vergleichen
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
+            <div class="reveal reveal-delay-2 pt-2">
+              <a href="/anfrage-energieberatung" class="btn-primary w-full sm:w-auto">
+                Jetzt kostenlos Berater vergleichen
+                <Icon name="arrow" class="h-4 w-4" strokeWidth={2.5} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="py-20 px-6 bg-white">
-      <div class="max-w-4xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-[40fr_60fr] gap-12 items-start">
-          <div class="lg:sticky lg:top-28 reveal">
-            <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">FAQ</p>
-            <h2 class="text-2xl md:text-3xl font-bold tracking-tight text-zinc-900 mb-4">
+    <section class="bg-white px-6 py-20 md:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
+          <div class="reveal lg:sticky lg:top-28">
+            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">FAQ</p>
+            <h2 class="mb-5 text-3xl font-bold leading-[1.1] tracking-tight text-ink md:text-5xl">
               Häufige Fragen zur Energieberatung
             </h2>
-            <p class="text-zinc-500 text-sm leading-relaxed">
+            <p class="text-base leading-relaxed text-zinc-600 md:text-lg">
               Weitere Fragen? Schreiben Sie uns direkt.
             </p>
             <a
               href="mailto:info@xn--grncheck-75a.de"
-              class="inline-flex items-center gap-2 mt-4 text-sm font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+              class="mt-6 inline-flex items-center gap-2 text-base font-semibold text-brand transition-colors hover:text-brand-deep"
             >
               Frage stellen
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
+              <Icon name="arrow" class="h-4 w-4" strokeWidth={2.5} />
             </a>
           </div>
           <div class="reveal reveal-delay-1">
@@ -385,30 +377,27 @@ const leistungen = [
     </section>
 
     <!-- Final CTA -->
-    <section class="py-20 px-6 bg-emerald-600 relative overflow-hidden" aria-label="Jetzt anfragen">
-      <div
-        class="absolute inset-0 pointer-events-none opacity-10"
-        style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 32px 32px;"
-        aria-hidden="true"
-      ></div>
-      <div class="relative max-w-4xl mx-auto text-center">
-        <h2 class="text-2xl md:text-3xl font-bold text-white tracking-tight mb-4">
-          Jetzt Energieeffizienz-Experten in Deutschland finden
-        </h2>
-        <p class="text-emerald-100 text-base mb-8 max-w-[48ch] mx-auto leading-relaxed">
-          Stellen Sie Ihre Anfrage — kostenlos und unverbindlich.
-          Qualifizierte Berater aus Ihrer Region melden sich bei Ihnen.
-        </p>
-        <a
-          href="/anfrage-energieberatung"
-          class="inline-flex items-center justify-center gap-2 bg-white text-emerald-700 px-8 py-4 rounded-xl text-sm font-bold hover:bg-emerald-50 active:scale-[0.98] transition-all shadow-lg"
-        >
-          Berater anfragen
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
-        <p class="text-emerald-200 text-xs mt-5">Kein Account erforderlich</p>
+    <section class="bg-brand px-6 py-20 md:py-24" aria-label="Jetzt anfragen">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+        <div>
+          <h2 class="mb-5 text-3xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl">
+            Jetzt Energieeffizienz-Experten in Deutschland finden
+          </h2>
+          <p class="max-w-[52ch] text-lg leading-relaxed text-white/85">
+            Stellen Sie Ihre Anfrage — kostenlos und unverbindlich.
+            Qualifizierte Berater aus Ihrer Region melden sich bei Ihnen.
+          </p>
+        </div>
+        <div class="flex flex-col items-start gap-5 lg:items-end">
+          <a href="/anfrage-energieberatung" class="btn-sun w-full sm:w-auto">
+            Berater anfragen
+            <Icon name="arrow" class="h-5 w-5" strokeWidth={2.5} />
+          </a>
+          <p class="flex items-center gap-2 text-sm font-semibold text-white">
+            <Icon name="check" class="h-4 w-4 text-sun" strokeWidth={2.5} />
+            Kein Account erforderlich
+          </p>
+        </div>
       </div>
     </section>
 

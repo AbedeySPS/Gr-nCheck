@@ -1,7 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { pushDataLayer, DL_EVENTS } from '../../lib/analytics';
-import solarCalculatorIcon from '../../assets/icon-solar-2-emerald.webp?url';
-import heatPumpCalculatorIcon from '../../assets/icon-heatpump-2-emerald.webp?url';
+import Icon from './Icon';
 import {
   PV_STEPS,
   HEAT_PUMP_STEPS,
@@ -42,34 +41,18 @@ interface HeatPumpState {
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
 
-const SunIcon = () => (
-  <img src={solarCalculatorIcon} alt="" className="h-11 w-11 object-contain" />
-);
+const CheckIcon = () => <Icon name="check" className="h-3 w-3" strokeWidth={3} />;
 
-const HeatIcon = () => (
-  <img src={heatPumpCalculatorIcon} alt="" className="h-11 w-11 object-contain" />
-);
-
-const CheckIcon = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-);
-
-const ArrowRightIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M5 12h14M12 5l7 7-7 7" />
-  </svg>
-);
+const ArrowRightIcon = () => <Icon name="arrow" className="h-4 w-4" strokeWidth={2.5} />;
 
 const ChevronLeftIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M15 18l-6-6 6-6" />
   </svg>
 );
 
 const RefreshIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
     <path d="M3 3v5h5" />
   </svg>
@@ -89,9 +72,9 @@ function ProgressIndicator({ total, current }: { total: number; current: number 
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 ${
                 isCompleted
-                  ? 'bg-emerald-700 text-white'
+                  ? 'bg-brand text-white'
                   : isActive
-                  ? 'bg-emerald-700 text-white ring-4 ring-emerald-100'
+                  ? 'bg-brand text-white ring-4 ring-mint-strong'
                   : 'bg-zinc-100 text-zinc-500'
               }`}
             >
@@ -100,7 +83,7 @@ function ProgressIndicator({ total, current }: { total: number; current: number 
             {step < total && (
               <div
                 className={`h-0.5 w-8 transition-all duration-300 ${
-                  isCompleted ? 'bg-emerald-500' : 'bg-zinc-100'
+                  isCompleted ? 'bg-signal' : 'bg-zinc-200'
                 }`}
               />
             )}
@@ -124,25 +107,26 @@ function OptionCard({
     <button
       type="button"
       onClick={onSelect}
-      className={`w-full text-left p-4 md:p-5 rounded-2xl border-2 transition-all duration-150 active:scale-[0.98] group ${
+      aria-pressed={isSelected}
+      className={`group h-full w-full rounded-xl border-2 p-4 text-left transition-colors duration-150 active:scale-[0.98] md:p-5 ${
         isSelected
-          ? 'border-emerald-500 bg-emerald-50 shadow-[0_0_0_4px_rgba(16,185,129,0.08)]'
-          : 'border-zinc-100 bg-white hover:border-emerald-200 hover:bg-emerald-50/30'
+          ? 'border-brand bg-mint text-brand'
+          : 'border-zinc-200 bg-white hover:border-brand/50 hover:bg-mint/50'
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className={`font-semibold text-sm md:text-base leading-tight ${isSelected ? 'text-zinc-900' : 'text-zinc-800'}`}>
+          <p className={`text-sm font-semibold leading-tight md:text-base ${isSelected ? 'text-brand' : 'text-ink'}`}>
             {option.label}
           </p>
           {option.subLabel && (
-            <p className={`text-xs mt-1 ${isSelected ? 'text-emerald-600' : 'text-zinc-500'}`}>
+            <p className={`mt-1 text-xs ${isSelected ? 'text-brand/80' : 'text-zinc-500'}`}>
               {option.subLabel}
             </p>
           )}
         </div>
         <div className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
-          isSelected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-zinc-200 group-hover:border-emerald-300'
+          isSelected ? 'border-brand bg-brand text-white' : 'border-zinc-300 group-hover:border-brand/60'
         }`}>
           {isSelected && <CheckIcon />}
         </div>
@@ -184,9 +168,9 @@ function OptionGrid({
 
 function ResultMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col gap-1 p-4 bg-zinc-50 rounded-xl border border-zinc-100">
-      <span className="text-xs text-zinc-500 font-medium">{label}</span>
-      <span className="text-base font-bold text-zinc-800">{value}</span>
+    <div className="flex flex-col gap-1 rounded-xl border border-zinc-200 bg-white p-4">
+      <span className="text-xs font-medium text-zinc-500">{label}</span>
+      <span className="text-base font-bold text-ink tabular-nums">{value}</span>
     </div>
   );
 }
@@ -201,15 +185,15 @@ function ResultHighlight({
   accent?: boolean;
 }) {
   return (
-    <div className={`flex flex-col items-center gap-1 p-5 rounded-2xl text-center ${
+    <div className={`flex flex-col items-center justify-center gap-1 rounded-xl p-5 text-center ${
       accent
-        ? 'bg-emerald-700 text-white shadow-[0_8px_24px_-4px_rgba(16,185,129,0.35)]'
-        : 'bg-emerald-50 border border-emerald-100'
+        ? 'bg-brand text-white shadow-[5px_5px_0_var(--color-sun)]'
+        : 'border border-mint-strong bg-mint'
     }`}>
-      <span className={`text-xs font-semibold uppercase tracking-widest ${accent ? 'text-emerald-100' : 'text-emerald-600'}`}>
+      <span className={`text-xs font-semibold uppercase tracking-wider ${accent ? 'text-mint' : 'text-brand'}`}>
         {label}
       </span>
-      <span className={`text-2xl font-bold tracking-tight ${accent ? 'text-white' : 'text-emerald-700'}`}>
+      <span className={`text-2xl font-extrabold tracking-tight tabular-nums ${accent ? 'text-white' : 'text-brand'}`}>
         {value}
       </span>
     </div>
@@ -245,13 +229,13 @@ function PvResultsPanel({
   return (
     <div className="animate-fade-in-up">
       <div className="text-center mb-8">
-        <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-2">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand">
           Ihr Ergebnis
         </p>
-        <h2 className="text-2xl md:text-3xl font-bold text-zinc-900 tracking-tight mb-2">
+        <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
           Ihr Einsparpotenzial
         </h2>
-        <p className="text-sm text-zinc-500">{subtitle}</p>
+        <p className="text-sm text-zinc-600">{subtitle}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 mb-6">
@@ -273,7 +257,7 @@ function PvResultsPanel({
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-3 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <ResultHighlight
           label="Vorteil / Jahr"
           value={formatEuro(results.annualBenefit)}
@@ -289,11 +273,11 @@ function PvResultsPanel({
         />
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col gap-4 sm:flex-row">
         <button
           type="button"
           onClick={onReset}
-          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-zinc-200 text-zinc-700 text-sm font-semibold hover:border-zinc-300 hover:bg-zinc-50 transition-all active:scale-[0.98]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand transition-colors hover:bg-mint active:scale-[0.98]"
         >
           <RefreshIcon />
           Neu berechnen
@@ -301,7 +285,7 @@ function PvResultsPanel({
         <a
           href={CTA_HREFS.pv}
           data-cta-quelle="rechner-pv"
-          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition-all active:scale-[0.98]"
+          className="btn-primary flex-1"
         >
           Jetzt Angebot erhalten
           <ArrowRightIcon />
@@ -343,13 +327,13 @@ function HeatPumpResultsPanel({
   return (
     <div className="animate-fade-in-up">
       <div className="text-center mb-8">
-        <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-2">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand">
           Ihr Ergebnis
         </p>
-        <h2 className="text-2xl md:text-3xl font-bold text-zinc-900 tracking-tight mb-2">
+        <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
           Ihr Einsparpotenzial
         </h2>
-        <p className="text-sm text-zinc-500">{subtitle}</p>
+        <p className="text-sm text-zinc-600">{subtitle}</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 mb-6">
@@ -371,7 +355,7 @@ function HeatPumpResultsPanel({
         />
       </div>
 
-      <div className="grid grid-cols-3 gap-3 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <ResultHighlight
           label={annualDisplay.label}
           value={annualDisplay.value}
@@ -387,11 +371,11 @@ function HeatPumpResultsPanel({
         />
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col gap-4 sm:flex-row">
         <button
           type="button"
           onClick={onReset}
-          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-2 border-zinc-200 text-zinc-700 text-sm font-semibold hover:border-zinc-300 hover:bg-zinc-50 transition-all active:scale-[0.98]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand transition-colors hover:bg-mint active:scale-[0.98]"
         >
           <RefreshIcon />
           Neu berechnen
@@ -399,7 +383,7 @@ function HeatPumpResultsPanel({
         <a
           href={CTA_HREFS.heatpump}
           data-cta-quelle="rechner-waermepumpe"
-          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 transition-all active:scale-[0.98]"
+          className="btn-primary flex-1"
         >
           Jetzt Angebot erhalten
           <ArrowRightIcon />
@@ -479,12 +463,12 @@ function PvCalculator({ onBack }: { onBack: () => void }) {
         <button
           type="button"
           onClick={handleBack}
-          className="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-600 transition-colors"
+          className="flex items-center gap-1 text-xs font-medium text-zinc-500 transition-colors hover:text-brand"
         >
           <ChevronLeftIcon />
           Zurück
         </button>
-        <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
+        <span className="text-xs font-semibold uppercase tracking-widest text-brand">
           Photovoltaik
         </span>
         <span className="text-xs text-zinc-500 tabular-nums w-16 text-right">
@@ -495,10 +479,10 @@ function PvCalculator({ onBack }: { onBack: () => void }) {
       <ProgressIndicator total={TOTAL} current={step} />
 
       <div key={step} className="animate-fade-in-up">
-        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-2 text-center">
+        <h2 className="mb-2 text-center text-xl font-extrabold tracking-tight text-ink md:text-2xl">
           {stepDef.question}
         </h2>
-        <p className="text-sm text-zinc-500 text-center mb-7">
+        <p className="mb-7 text-center text-sm text-zinc-600">
           {stepDef.subTitle}
         </p>
         <OptionGrid
@@ -603,12 +587,12 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
         <button
           type="button"
           onClick={handleStepBack}
-          className="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-600 transition-colors"
+          className="flex items-center gap-1 text-xs font-medium text-zinc-500 transition-colors hover:text-brand"
         >
           <ChevronLeftIcon />
           Zurück
         </button>
-        <span className="text-xs font-semibold text-emerald-600 uppercase tracking-widest">
+        <span className="text-xs font-semibold uppercase tracking-widest text-brand">
           Wärmepumpe
         </span>
         <span className="text-xs text-zinc-500 tabular-nums w-16 text-right">
@@ -619,10 +603,10 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
       <ProgressIndicator total={TOTAL} current={step} />
 
       <div key={step} className="animate-fade-in-up">
-        <h2 className="text-xl md:text-2xl font-bold tracking-tight text-zinc-900 mb-2 text-center">
+        <h2 className="mb-2 text-center text-xl font-extrabold tracking-tight text-ink md:text-2xl">
           {stepDef.question}
         </h2>
-        <p className="text-sm text-zinc-500 text-center mb-7">
+        <p className="mb-7 text-center text-sm text-zinc-600">
           {stepDef.subTitle}
         </p>
         <OptionGrid
@@ -640,12 +624,14 @@ function HeatPumpCalculator({ onBack }: { onBack: () => void }) {
 
 function SelectorCard({
   icon,
+  tag,
   title,
   description,
   buttonLabel,
   onSelect,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
+  tag: string;
   title: string;
   description: string;
   buttonLabel: string;
@@ -653,32 +639,44 @@ function SelectorCard({
 }) {
   return (
     <div
-      className="bg-white rounded-[2rem] border-2 border-zinc-100 p-8 flex flex-col gap-5 hover:border-emerald-200 hover:shadow-[0_8px_32px_-8px_rgba(16,185,129,0.12)] transition-all duration-200 cursor-pointer group active:scale-[0.99]"
+      className="card-offset group flex h-full cursor-pointer flex-col gap-5 p-6 transition-transform duration-200 active:scale-[0.99] sm:flex-row sm:gap-6 md:p-8"
       onClick={onSelect}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelect()}
     >
-      <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 group-hover:bg-emerald-100 transition-colors">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-mint text-brand transition-colors group-hover:bg-mint-strong">
         {icon}
       </div>
-      <div>
-        <h3 className="text-lg font-bold text-zinc-900 mb-2">{title}</h3>
-        <p className="text-sm text-zinc-500 leading-relaxed">{description}</p>
+      <div className="flex flex-1 flex-col">
+        <span className="self-start rounded-md bg-sun px-2 py-0.5 text-xs font-semibold text-ink">
+          {tag}
+        </span>
+        <h3 className="mt-2 text-xl font-extrabold tracking-tight text-ink md:text-2xl">{title}</h3>
+        <p className="mt-2 text-base leading-relaxed text-zinc-600">{description}</p>
+        <button
+          type="button"
+          className="btn-primary mt-6 self-start"
+          onClick={(e) => { e.stopPropagation(); onSelect(); }}
+        >
+          {buttonLabel}
+          <ArrowRightIcon />
+        </button>
       </div>
-      <button
-        type="button"
-        className="mt-auto w-full bg-emerald-700 text-white py-3 px-5 rounded-xl text-sm font-bold hover:bg-emerald-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
-        onClick={(e) => { e.stopPropagation(); onSelect(); }}
-      >
-        {buttonLabel}
-        <ArrowRightIcon />
-      </button>
     </div>
   );
 }
 
 // ── Main Component ────────────────────────────────────────────────────────────
+
+type CalculatorType = Exclude<CalculatorView, 'selector'>;
+
+/** Query-Parameter `?rechner=` → Rechner-Ansicht (Links von der Startseite). */
+function viewFromQuery(param: string | null): CalculatorType | null {
+  if (param === 'pv') return 'pv';
+  if (param === 'waermepumpe') return 'heatpump';
+  return null;
+}
 
 export default function SavingsCalculator({
   showHeader = true,
@@ -687,40 +685,57 @@ export default function SavingsCalculator({
   const [view, setView] = useState<CalculatorView>('selector');
   const isStackedSelector = selectorLayout === 'stacked';
 
+  function startCalculator(type: CalculatorType) {
+    pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: type });
+    setView(type);
+  }
+
+  // Direkteinstieg über /rechner?rechner=pv bzw. ?rechner=waermepumpe.
+  // Erst nach dem Mounten lesen, damit Server- und Client-Markup beim
+  // Hydrieren übereinstimmen.
+  useEffect(() => {
+    const target = viewFromQuery(new URLSearchParams(window.location.search).get('rechner'));
+    if (target) startCalculator(target);
+  }, []);
+
+  const calculatorWrapperClass = `animate-fade-in-up ${isStackedSelector ? '' : 'mx-auto max-w-2xl'}`;
+
   return (
-    <div className={`max-w-2xl w-full ${isStackedSelector ? 'h-full' : 'mx-auto'}`}>
+    <div className={`w-full ${isStackedSelector ? 'h-full max-w-2xl' : 'mx-auto max-w-5xl'}`}>
 
       {/* Selector */}
       {view === 'selector' && (
         <div key="selector" className={`animate-fade-in-up ${isStackedSelector ? 'h-full' : ''}`}>
           {showHeader && (
-            <div className="text-center mb-10">
-              <p className="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">
+            <div className="mb-10 text-center">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">
                 Einsparrechner
               </p>
-              <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 mb-4">
+              <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
                 Welche Lösung möchten<br className="hidden sm:block" /> Sie berechnen?
               </h1>
-              <p className="text-zinc-500 text-base max-w-[44ch] mx-auto">
+              <p className="mx-auto max-w-[44ch] text-base text-zinc-600">
                 Wählen Sie die passende Technologie, um Ihr individuelles
                 Einsparpotenzial zu ermitteln.
               </p>
             </div>
           )}
-          <div className={`grid grid-cols-1 gap-5 ${isStackedSelector ? 'h-full grid-rows-2' : 'md:grid-cols-2'}`}>
+          <div className={`grid grid-cols-1 gap-8 ${isStackedSelector ? 'h-full grid-rows-2' : 'lg:grid-cols-2'}`}>
             <SelectorCard
-              icon={<SunIcon />}
-              title="Photovoltaik"
+              icon={<Icon name="solar" className="h-8 w-8" />}
+              tag="Photovoltaik"
+              title="Wie viel Stromkosten spare ich mir?"
               description="Ermitteln Sie, wie viel Stromkosten Sie mit einer PV-Anlage einsparen können."
               buttonLabel="Solar-Einsparrechner"
-              onSelect={() => { pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: 'pv' }); setView('pv'); }}
+              onSelect={() => startCalculator('pv')}
             />
             <SelectorCard
-              icon={<HeatIcon />}
-              title="Wärmepumpe"
+              icon={<Icon name="heatpump" className="h-8 w-8" />}
+              tag="Wärmepumpe"
+              title="Wie viel Heizkosten spare ich mir?"
               description="Berechnen Sie Ihr Einsparpotenzial beim Umstieg auf eine Wärmepumpe."
               buttonLabel="Wärmepumpe-Einsparrechner"
-              onSelect={() => { pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: 'heatpump' }); setView('heatpump'); }}
+              onSelect={() => startCalculator('heatpump')}
             />
           </div>
         </div>
@@ -728,22 +743,18 @@ export default function SavingsCalculator({
 
       {/* PV Calculator Card */}
       {view === 'pv' && (
-        <div key="pv" className="animate-fade-in-up">
-          <div className="bg-white rounded-[2.5rem] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.1)] overflow-hidden">
-            <div className="p-8 md:p-10">
-              <PvCalculator onBack={() => setView('selector')} />
-            </div>
+        <div key="pv" className={calculatorWrapperClass}>
+          <div className="card-offset-lg p-6 sm:p-8 md:p-10">
+            <PvCalculator onBack={() => setView('selector')} />
           </div>
         </div>
       )}
 
       {/* Heat Pump Calculator Card */}
       {view === 'heatpump' && (
-        <div key="heatpump" className="animate-fade-in-up">
-          <div className="bg-white rounded-[2.5rem] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.1)] overflow-hidden">
-            <div className="p-8 md:p-10">
-              <HeatPumpCalculator onBack={() => setView('selector')} />
-            </div>
+        <div key="heatpump" className={calculatorWrapperClass}>
+          <div className="card-offset-lg p-6 sm:p-8 md:p-10">
+            <HeatPumpCalculator onBack={() => setView('selector')} />
           </div>
         </div>
       )}

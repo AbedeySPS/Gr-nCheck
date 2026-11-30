@@ -1,62 +1,62 @@
 ---
+import { Picture } from 'astro:assets';
+import solarImage from '../../assets/startseite-solar-service-bg.webp';
+import heatPumpImage from '../../assets/startseite-waermepumpe-service-bg.webp';
+import consultingImage from '../../assets/startseite-energieberatung-service-bg.webp';
+import Icon from './Icon.astro';
+import QuickRequest from '../react/QuickRequest';
+
+const strip = [
+  { src: solarImage, position: 'object-center' },
+  { src: heatPumpImage, position: 'object-[center_70%]' },
+  { src: consultingImage, position: 'object-[70%_center]' },
+];
 ---
 
-<section class="py-24 px-6 bg-emerald-600 relative overflow-hidden" aria-label="Vergleich starten">
-  <!-- Background texture -->
-  <div
-    class="absolute inset-0 pointer-events-none opacity-10"
-    style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 32px 32px;"
-    aria-hidden="true"
-  ></div>
+<section class="bg-brand px-6 py-20 md:py-28" aria-labelledby="abschluss-titel">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
 
-  <!-- Glow -->
-  <div
-    class="absolute -bottom-32 -right-32 w-[500px] h-[500px] rounded-full pointer-events-none"
-    style="background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative max-w-7xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center">
-
-      <!-- Copy -->
-      <div class="reveal">
-        <h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
-          Was möchten Sie für Ihr Haus vergleichen?
-        </h2>
-        <p class="text-emerald-100 text-base leading-relaxed max-w-[50ch]">
-          Wählen Sie Ihre Kategorie, beantworten Sie Fragen zu Ihrem Gebäude
-          und geben Sie anschließend Ihre Kontaktdaten an.
-        </p>
-
-        <!-- Trust row -->
-        <ul class="flex flex-wrap gap-5 mt-6 text-sm text-emerald-100">
-          {[
-            'Kostenlos & unverbindlich',
-            'Ohne Registrierung',
-            'Keine versteckten Gebühren',
-          ].map(item => (
-            <li class="flex items-center gap-2">
-              <svg class="w-4 h-4 text-emerald-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 6 9 17l-5-5"/>
-              </svg>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- CTA -->
-      <div class="flex flex-col gap-3 shrink-0 reveal reveal-delay-1">
-        <a href="/anfrage" class="btn-on-dark">
-          Vergleich starten
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </a>
-        <p class="text-center text-xs text-emerald-200">Kein Account erforderlich</p>
-      </div>
-
+    <div class="reveal">
+      <h2 id="abschluss-titel" class="max-w-[16ch] text-4xl font-extrabold leading-[1.08] tracking-tight text-white md:text-[3.25rem]">
+        Jetzt passende Fachbetriebe in Deutschland finden
+      </h2>
+      <p class="mt-6 max-w-[50ch] text-lg leading-relaxed text-white/95 md:text-xl">
+        Starten Sie Ihre Anfrage für Photovoltaik, Wärmepumpe oder Energieberatung. Ihre Angaben gehen an passende Fachbetriebe aus Ihrer Region.
+      </p>
+      <ul class="mt-7 space-y-3 text-lg font-semibold text-white">
+        {['Ohne Registrierung', 'Dauert ca. 3 Minuten', 'Sie entscheiden allein'].map(item => (
+          <li class="flex items-center gap-3">
+            <Icon name="check" class="h-5 w-5 shrink-0 text-sun" strokeWidth={3} />
+            {item}
+          </li>
+        ))}
+      </ul>
+      <!-- Handy/Tablet: nur der Button, das Formular gibt es ab Laptop -->
+      <a href="/anfrage" data-cta-quelle="startseite-abschluss-mobil" class="btn-sun mt-9 w-full sm:w-auto lg:hidden">
+        Anfrage stellen
+        <Icon name="arrow" class="h-6 w-6" strokeWidth={2.5} />
+      </a>
     </div>
+
+    <div class="card-offset-lg hidden overflow-hidden reveal reveal-delay-1 lg:block">
+      <div class="grid h-36 grid-cols-3 gap-1 bg-white" aria-hidden="true">
+        {strip.map(img => (
+          <Picture
+            src={img.src}
+            formats={['avif', 'webp']}
+            widths={[240, 400]}
+            sizes="160px"
+            alt=""
+            class:list={['h-full w-full object-cover', img.position]}
+            loading="lazy"
+          />
+        ))}
+      </div>
+      <div class="p-6 sm:p-8">
+        <h3 class="mb-5 text-2xl font-bold tracking-tight text-ink">Ihre Anfrage</h3>
+        <QuickRequest variant="card" quelle="startseite-abschluss" client:visible />
+      </div>
+    </div>
+
   </div>
 </section>

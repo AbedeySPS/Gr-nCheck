@@ -35,7 +35,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className={`relative w-10 h-6 rounded-full transition-colors duration-200 shrink-0 ${
-        checked ? 'bg-emerald-500' : 'bg-zinc-300'
+        checked ? 'bg-brand' : 'bg-zinc-300'
       }`}
     >
       <span
@@ -121,48 +121,47 @@ export default function CookieBanner() {
       role="dialog"
       aria-label="Cookie-Einstellungen"
     >
-      <div className="max-w-2xl mx-auto bg-white rounded-[1.75rem] shadow-[0_24px_80px_-16px_rgba(0,0,0,0.18)] border border-zinc-100 overflow-hidden">
+      <div className="card-offset mx-auto max-h-[calc(100dvh-2rem)] max-w-2xl overflow-y-auto border border-zinc-200">
 
         {!showCustom ? (
           /* ── Default Banner ─────────────────────────────── */
           <div className="p-6 md:p-8">
             <div className="flex items-start gap-4 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0 mt-0.5">
+              <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-mint text-brand">
                 <ShieldIcon />
               </div>
               <div>
-                <h2 className="text-base font-bold text-zinc-900 mb-1">
+                <h2 className="mb-1 text-lg font-bold tracking-tight text-ink">
                   Ihre Privatsphäre ist uns wichtig
                 </h2>
-                <p className="text-sm text-zinc-500 leading-relaxed">
+                <p className="text-sm leading-relaxed text-zinc-600">
                   Wir verwenden Cookies, um die Website zu betreiben und zu verbessern. Technisch notwendige Cookies sind immer aktiv. Analyse- und Marketing-Cookies helfen uns, die Nutzung zu verstehen und den Erfolg unserer Werbung zu messen — diese setzen wir nur mit Ihrer Einwilligung.{' '}
-                  <a href="/cookies" className="text-emerald-700 hover:text-emerald-800 underline underline-offset-2">
+                  <a href="/cookies" className="font-medium text-brand underline underline-offset-2 hover:text-brand-deep">
                     Mehr erfahren
                   </a>
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2.5">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 active:scale-[0.98] transition-all"
+                className="btn-primary flex-1"
               >
-                <CheckIcon />
                 Alle akzeptieren
               </button>
               <button
                 type="button"
                 onClick={handleRejectAll}
-                className="flex-1 px-5 py-3 rounded-xl border-2 border-zinc-200 text-zinc-700 text-sm font-semibold hover:border-zinc-300 hover:bg-zinc-50 active:scale-[0.98] transition-all"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand shadow-[5px_5px_0_var(--color-sun)] transition-colors hover:bg-mint active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_var(--color-sun)]"
               >
                 Nur notwendige
               </button>
               <button
                 type="button"
                 onClick={() => setShowCustom(true)}
-                className="flex-1 px-5 py-3 rounded-xl text-zinc-500 text-sm font-medium hover:text-zinc-700 hover:bg-zinc-50 active:scale-[0.98] transition-all"
+                className="flex-1 rounded-lg px-5 py-3 text-base font-semibold leading-5 text-zinc-600 transition-colors hover:bg-mint hover:text-brand active:scale-[0.98]"
               >
                 Einstellungen
               </button>
@@ -174,7 +173,7 @@ export default function CookieBanner() {
             <button
               type="button"
               onClick={() => setShowCustom(false)}
-              className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-600 transition-colors mb-5"
+              className="mb-5 flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-brand"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M15 18l-6-6 6-6" />
@@ -182,29 +181,29 @@ export default function CookieBanner() {
               Zurück
             </button>
 
-            <h2 className="text-base font-bold text-zinc-900 mb-5">Cookie-Einstellungen</h2>
+            <h2 className="mb-5 text-lg font-bold tracking-tight text-ink">Cookie-Einstellungen</h2>
 
             <div className="space-y-4 mb-6">
               {/* Necessary */}
-              <div className="flex items-start justify-between gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-100">
+              <div className="flex items-start justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4">
                 <div>
-                  <p className="text-sm font-semibold text-zinc-800 mb-1">Technisch notwendig</p>
-                  <p className="text-xs text-zinc-500 leading-relaxed">
+                  <p className="mb-1 text-sm font-semibold text-ink">Technisch notwendig</p>
+                  <p className="text-xs leading-relaxed text-zinc-600">
                     Für die Grundfunktionen der Website erforderlich. Können nicht deaktiviert werden.
                   </p>
                 </div>
-                <div className="w-10 h-6 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="text-emerald-600">
+                <div className="mt-0.5 flex h-6 w-10 shrink-0 items-center justify-center rounded-full bg-mint-strong">
+                  <span className="text-brand">
                     <CheckIcon />
                   </span>
                 </div>
               </div>
 
               {/* Analytics */}
-              <div className="flex items-start justify-between gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-100">
+              <div className="flex items-start justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4">
                 <div>
-                  <p className="text-sm font-semibold text-zinc-800 mb-1">Analyse-Cookies</p>
-                  <p className="text-xs text-zinc-500 leading-relaxed">
+                  <p className="mb-1 text-sm font-semibold text-ink">Analyse-Cookies</p>
+                  <p className="text-xs leading-relaxed text-zinc-600">
                     Helfen uns zu verstehen, wie Besucher die Website nutzen (Google Analytics).
                   </p>
                 </div>
@@ -212,10 +211,10 @@ export default function CookieBanner() {
               </div>
 
               {/* Marketing */}
-              <div className="flex items-start justify-between gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-100">
+              <div className="flex items-start justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4">
                 <div>
-                  <p className="text-sm font-semibold text-zinc-800 mb-1">Marketing-Cookies</p>
-                  <p className="text-xs text-zinc-500 leading-relaxed">
+                  <p className="mb-1 text-sm font-semibold text-ink">Marketing-Cookies</p>
+                  <p className="text-xs leading-relaxed text-zinc-600">
                     Ermöglichen die Messung des Erfolgs unserer Werbekampagnen (Google Ads über Google Tag Manager).
                   </p>
                 </div>
@@ -223,18 +222,18 @@ export default function CookieBanner() {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2.5">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <button
                 type="button"
                 onClick={handleSaveCustom}
-                className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 text-white text-sm font-bold hover:bg-emerald-800 active:scale-[0.98] transition-all"
+                className="btn-primary flex-1"
               >
                 Einstellungen speichern
               </button>
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="flex-1 px-5 py-3 rounded-xl border-2 border-zinc-200 text-zinc-700 text-sm font-semibold hover:border-zinc-300 hover:bg-zinc-50 active:scale-[0.98] transition-all"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand shadow-[5px_5px_0_var(--color-sun)] transition-colors hover:bg-mint active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_var(--color-sun)]"
               >
                 Alle akzeptieren
               </button>
