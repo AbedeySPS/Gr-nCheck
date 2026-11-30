@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import Icon from './Icon';
 
 interface NavItem {
   label: string;
@@ -7,56 +9,161 @@ interface NavItem {
 
 interface Props {
   navItems: NavItem[];
-  ctaLabel?: string;
+  /** Weitere Einträge unter einer Trennlinie (So funktioniert's, FAQ, Kontakt) */
+  secondaryItems?: NavItem[];
 }
 
-export default function MobileNav({ navItems, ctaLabel = 'Anfrage starten' }: Props) {
+/**
+ * Handy-Menü: gleitet von rechts ein (250 ms), Hintergrund abgedunkelt.
+ * Schließt per Kreuz, Tippen daneben, Wischen nach rechts oder Escape.
+ * Solange es offen ist, scrollt die Seite dahinter nicht.
+ *
+ * Panel per Portal in <body>: der Header nutzt `fixed`, und ein Vorfahr mit
+ * Filter/Transform würde das Panel sonst auf Header-Höhe einsperren.
+ */
+export default function MobileNav({ navItems, secondaryItems = [] }: Props) {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  return (
-    <div className="lg:hidden relative">
-      <button
-        onClick={() => setOpen(!open)}
-        aria-label={open ? 'Menü schließen' : 'Menü öffnen'}
-        aria-expanded={open}
-        className="p-2 rounded-lg text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 transition-colors"
+  useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      // Fokusfalle: Tab und Shift+Tab bleiben im offenen Menü
+      if (e.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+      const first = focusables[0];
+      const last = focusables.at(-1);
+      if (!first || !last) return;
+      const current = document.activeElement;
+      const outside = !panel.contains(current);
+      if (e.shiftKey && (current === first || outside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (current === last || outside)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    // Wechsel auf Desktop-Breite (Drehen, Fenster vergrößern): Menü ist dann
+    // per lg:hidden unsichtbar — schließen, damit die Scroll-Sperre fällt.
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const onBreakpoint = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', onBreakpoint);
+    closeRef.current?.focus();
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', onBreakpoint);
+      if (!desktop.matches) toggleRef.current?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
+
+  const linkClass =
+    'flex min-h-12 items-center rounded-xl px-4 text-lg font-semibold text-ink transition-colors duration-150 hover:bg-mint hover:text-brand';
+
+  const panel = (
+    <div className="lg:hidden" inert={!open}>
+      {/* Abdunklung */}
+      <div
+        onClick={close}
+        aria-hidden="true"
+        className={`fixed inset-0 z-[60] bg-ink/50 transition-opacity duration-[250ms] ease-snappy ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+      <div
+        ref={panelRef}
+        id="mobile-nav-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menü"
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          const start = touchStartX.current;
+          const end = e.changedTouches[0]?.clientX;
+          if (start !== null && end !== undefined && end - start > 60) close();
+          touchStartX.current = null;
+        }}
+        className={`fixed inset-y-0 right-0 z-[61] flex w-[min(20rem,85vw)] flex-col bg-white shadow-[-8px_0_0_var(--color-signal)] transition-transform duration-[250ms] ease-snappy motion-reduce:transition-none ${
+          open ? 'translate-x-0' : 'translate-x-[calc(100%+8px)]'
+        }`}
       >
-        {open ? (
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        ) : (
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        )}
-      </button>
+        <div className="flex h-14 items-center justify-end px-4">
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={close}
+            aria-label="Menü schließen"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-mint"
+          >
+            <Icon name="close" className="h-6 w-6" />
+          </button>
+        </div>
 
-      {open && (
-        <div className="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl border border-zinc-100 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.12)] py-3 px-3">
-          <nav className="flex flex-col gap-0.5">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="py-2.5 px-3.5 text-sm font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 rounded-xl transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <div className="mt-2 pt-2 border-t border-zinc-100 px-1">
+        <nav className="flex flex-1 flex-col overflow-y-auto px-3 pb-6" aria-label="Mobile Navigation">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} onClick={close} className={linkClass}>
+              {item.label}
+            </a>
+          ))}
+          {secondaryItems.length > 0 && <hr className="mx-4 my-3 border-zinc-200" />}
+          {secondaryItems.map((item) => (
+            <a key={item.href} href={item.href} onClick={close} className={`${linkClass} font-medium! text-zinc-700`}>
+              {item.label}
+            </a>
+          ))}
+          <div className="mt-auto px-1 pt-6">
             <a
               href="/anfrage"
-              onClick={() => setOpen(false)}
-              className="block py-2.5 px-3.5 text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition-colors text-center"
+              data-cta-quelle="header-mobil"
+              data-cta-scroll
+              onClick={close}
+              className="btn-primary w-full"
             >
-              {ctaLabel}
+              Kostenlos Angebote anfordern
             </a>
           </div>
-        </div>
-      )}
+        </nav>
+      </div>
     </div>
+  );
+
+  return (
+    <>
+      <button
+        ref={toggleRef}
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Menü öffnen"
+        aria-expanded={open}
+        aria-controls="mobile-nav-panel"
+        className="flex h-11 w-11 items-center justify-center rounded-lg text-ink transition-colors hover:bg-mint lg:hidden"
+      >
+        <Icon name="menu" className="h-6 w-6" />
+      </button>
+      {mounted && createPortal(panel, document.body)}
+    </>
   );
 }

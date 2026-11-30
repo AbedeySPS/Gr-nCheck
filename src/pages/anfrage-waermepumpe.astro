@@ -10,8 +10,12 @@ import HeatPumpQuoteForm from '../components/react/HeatPumpQuoteForm';
   description="Beschreiben Sie Ihr Gebäude und Ihren Heizbedarf Schritt für Schritt. Stellen Sie Ihre Wärmepumpen-Anfrage kostenlos und unverbindlich bei GrünCheck."
 >
   <Header />
-  <main class="min-h-[100dvh] pt-16 bg-gradient-to-br from-emerald-50 via-white to-zinc-50">
-    <div class="px-4 py-12 md:py-20">
+  <main class="min-h-[100dvh] bg-mint pt-14 lg:pt-16">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20">
+      <header class="mx-auto mb-8 max-w-2xl text-center md:mb-10">
+        <h1 class="text-3xl font-extrabold tracking-tight text-ink md:text-4xl">Wärmepumpen-Angebote kostenlos anfragen</h1>
+        <p class="mt-3 text-base text-zinc-600 md:text-lg">Ein paar Fragen zu Gebäude und Heizung, dann Ihre Kontaktdaten. Kostenlos und unverbindlich.</p>
+      </header>
       <HeatPumpQuoteForm client:load />
     </div>
   </main>

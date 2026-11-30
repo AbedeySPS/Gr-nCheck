@@ -1,0 +1,118 @@
+---
+import { Picture } from 'astro:assets';
+import familyImage from '../../assets/einsparrechner-familie.webp';
+import Icon from './Icon.astro';
+import CarouselControls from './CarouselControls.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Feature {
+  icon: IconName;
+  label: string;
+}
+
+interface Teaser {
+  icon: IconName;
+  tag: string;
+  title: string;
+  text: string;
+  cta: string;
+  href: string;
+}
+
+const features: Feature[] = [
+  { icon: 'lock', label: 'Ohne Eintragung von Nummer oder Mail' },
+  { icon: 'clock', label: 'Schnelle Abfrage unter 1 Minute' },
+  { icon: 'chart', label: 'Einsparerfolg direkt einsehbar' },
+];
+
+const teasers: Teaser[] = [
+  {
+    icon: 'solar',
+    tag: 'Solaranlage',
+    title: 'Wie viel Stromkosten spare ich mir?',
+    text: 'Werden Sie Ihr eigener Stromproduzent. Rechnen Sie vorher nach, was dabei für Sie drin ist.',
+    cta: 'Solar-Ersparnisrechner',
+    href: '/rechner?rechner=pv#rechner',
+  },
+  {
+    icon: 'heatpump',
+    tag: 'Wärmepumpe',
+    title: 'Wie viel Heizkosten spare ich mir?',
+    text: 'Nie mehr Öl tanken, sondern mit Umweltwärme heizen. Finden Sie jetzt heraus, was Sie sparen können.',
+    cta: 'Wärmepumpen-Ersparnisrechner',
+    href: '/rechner?rechner=waermepumpe#rechner',
+  },
+  {
+    icon: 'consulting',
+    tag: 'Energieberatung',
+    title: 'Wie viel Geld bekomme ich vom Staat dazu?',
+    text: 'Holen Sie sich, was Ihnen für Ihre Sanierung zusteht. Finden Sie heraus, was möglich ist.',
+    cta: 'Förderung ansehen',
+    href: '/energieberatung#foerderung',
+  },
+];
+---
+
+<section id="rechner" class="bg-brand px-6 py-20 md:py-24" aria-labelledby="rechner-titel">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-[0.68fr_1fr] lg:gap-14">
+
+    <!-- Links -->
+    <div class="reveal">
+      <h2 id="rechner-titel" class="text-[2.75rem] font-extrabold leading-none tracking-tight text-white sm:text-7xl lg:text-8xl">
+        <span class="mark-sun">Einspar</span>rechner
+      </h2>
+      <p class="mt-8 max-w-[24ch] text-2xl font-semibold leading-snug text-white md:text-[1.75rem]">
+        Rechnen Sie nach und finden Sie heraus, wie viel Geld Sie sparen können.
+      </p>
+
+      <ul class="mt-8 space-y-4">
+        {features.map(f => (
+          <li class="flex items-center gap-4 rounded-xl border-l-[6px] border-sun bg-white px-5 py-4 shadow-[5px_5px_0_var(--color-signal)]">
+            <Icon name={f.icon} class="h-6 w-6 shrink-0 text-brand" />
+            <span class="text-lg font-bold text-ink">{f.label}</span>
+          </li>
+        ))}
+      </ul>
+
+      <Picture
+        src={familyImage}
+        formats={['avif', 'webp']}
+        widths={[480, 640, 860]}
+        sizes="(min-width: 1024px) 430px, 100vw"
+        alt="Familie rechnet am Küchentisch mit Taschenrechner und Laptop ihre Energiekosten durch"
+        class="mt-10 aspect-[5/4] w-full rounded-[1.5rem] object-cover shadow-[10px_10px_0_var(--color-signal)]"
+        loading="lazy"
+      />
+    </div>
+
+    <!-- Rechner-Karten: Handy = Wisch-Karussell (unter dem Foto), ab md untereinander -->
+    <div data-carousel class="min-w-0 reveal lg:pt-36">
+    <ul
+      data-carousel-track
+      aria-label="Einsparrechner"
+      class="no-scrollbar relative -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 focus-visible:outline-signal md:mx-0 md:flex-col md:gap-8 md:overflow-visible md:px-0 md:pb-0"
+    >
+      {teasers.map(t => (
+        <li class="card-offset flex shrink-0 basis-[84%] snap-start p-4 sm:p-8 md:basis-auto">
+          <div class="flex flex-1 flex-col gap-5 sm:flex-row sm:gap-6">
+            <span class="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-mint text-brand md:flex">
+              <Icon name={t.icon} class="h-8 w-8" />
+            </span>
+            <div class="flex min-w-0 flex-1 flex-col">
+              <span class="self-start rounded-md bg-sun px-2 py-0.5 text-sm font-semibold text-ink">{t.tag}</span>
+              <h3 class="mt-2 text-lg font-bold leading-snug tracking-tight text-ink sm:text-[1.375rem]">{t.title}</h3>
+              <p class="mb-5 mt-2 text-base leading-relaxed text-zinc-600 sm:mb-6 sm:mt-3 sm:text-lg">{t.text}</p>
+              <a href={t.href} class="btn-primary mt-auto self-start px-4! text-left md:px-6!">
+                {t.cta}
+                <Icon name="arrow" class="h-5 w-5" strokeWidth={2.5} />
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <CarouselControls count={teasers.length} tone="light" />
+    </div>
+
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  /** `light` für dunkle Flächen (Footer) */
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { tone = 'dark', class: className = '' } = Astro.props;
+---
+
+<a href="/" class:list={['group inline-flex items-center gap-2.5 shrink-0', className]} aria-label="GrünCheck Startseite">
+  <!-- Blatt mit Blitz — dieselbe Marke wie Favicon und /images/gruencheck-logo.png (vektorisiert) -->
+  <svg
+    viewBox="40 30 440 452"
+    aria-hidden="true"
+    focusable="false"
+    class:list={['h-8 w-8 transition-transform duration-200 group-hover:-rotate-6', tone === 'dark' ? 'text-[#059169]' : 'text-signal']}
+  >
+    <path fill="currentColor" fill-rule="evenodd" d="M473 33L471.5 33.5L456 46L388 114L381 123L319 184L315 190L311.5 193L311 194L312.5 194.5L321.5 193.5L390.5 182L409.5 178.5L421.5 177.5L422.5 178L422 179L271.5 279.5L224.5 311.5L213.5 319.5L174.5 345.5L150.5 360.5L149.5 362L149.5 362.5L152 363L169 361L193 361L201 360L215 360L244 357L266.5 353.5L291.5 346.5L308 341L315 338L340 325L358.5 313.5L375 301L378 297L384 293L397 280L401 274L406 270L421.5 249.5L432 233L441.5 217.5L449 202L456 186L461.5 169.5L467.5 149.5L471.5 132.5L473 122L476 98L476 88L477 80L477 70L476 62L476 52L474 35ZM380.5 73.5L361 76L336 78L319 80L315 80L294 83L277.5 85.5L267.5 87.5L247.5 92.5L229 98L218 102L192.5 113.5L172.5 125.5L162.5 132.5L148 144L143 150L137 154L131 162L126 166L115.5 179.5L108.5 189.5L97.5 207.5L88 228L81.5 248.5L76.5 266.5L74 286L73 294L73 318L74.5 329.5L77 339L78.5 341.5L82.5 346.5L83.5 349.5L84 352L83.5 356.5L83 359L80.5 363.5L67.5 380.5L58.5 394.5L48 416L46.5 421.5L42.5 435.5L42 440L42 449L42.5 453.5L45 462L49 469L52 474L57.5 478.5L58.5 479L59.5 479L61 477L66 462L74 443L81 429L87 417L94 406L106.5 386.5L121 367L134 352L161 325L167 321L174 313L180 309L187 301L193 297L196 293L202 289L206 284L212 280L214 277L227 267L230 263L243 253L247 248L294.5 208L294.5 207L293.5 206.5L282 207L263 209L257 209L239 211L222 212L205 214L199 214L191.5 215L190.5 214.5L191 213.5L259.5 161.5L318.5 118.5L359.5 89.5L381.5 75.5L382.5 74L382.5 73.5Z" />
+  </svg>
+  <span class="text-2xl font-extrabold leading-none tracking-tight">
+    <span class={tone === 'dark' ? 'text-ink' : 'text-white'}>Grün</span><span class={tone === 'dark' ? 'text-brand' : 'text-signal'}>Check</span>
+  </span>
+</a>

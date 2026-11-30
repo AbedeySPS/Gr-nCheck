@@ -22,10 +22,10 @@ export default function AroundhomeConsent({ checked, onChange }: AroundhomeConse
         />
         <span
           aria-hidden="true"
-          className={`mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2 ${
+          className={`mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-all peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 ${
             checked
-              ? 'bg-emerald-600 border-emerald-600 text-white'
-              : 'border-zinc-300 bg-white group-hover:border-emerald-300'
+              ? 'bg-brand border-brand text-white'
+              : 'border-zinc-300 bg-white group-hover:border-brand'
           }`}
         >
           {checked && (
@@ -34,13 +34,13 @@ export default function AroundhomeConsent({ checked, onChange }: AroundhomeConse
             </svg>
           )}
         </span>
-        <span className="text-xs text-zinc-500 leading-relaxed">
+        <span className="text-sm text-zinc-600 leading-relaxed">
           {CONSENT_TEXT}{' '}
           <a
             href="/datenschutz#aroundhome"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-700 hover:text-emerald-800 underline underline-offset-2"
+            className="font-medium text-brand hover:text-brand-deep underline underline-offset-2"
             onClick={(e) => e.stopPropagation()}
           >
             Datenschutzhinweise

@@ -1,14 +1,57 @@
-@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
 
+/*
+ * GrünCheck Design-System v12
+ * Quelle: Design-Vorlage „gesamtseite-laptop-v12“ (PDF, liegt nur lokal in docs/)
+ *
+ * Markenkern: sattes Grün als Fläche, Akzentgrün als harter, versetzter
+ * Schatten unter Karten, Orange als Unterstreichung und Button-Schatten.
+ */
 @theme {
-  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* Grün — Flächen, Buttons, Icons */
+  --color-brand: #07794a;
+  --color-brand-deep: #05603a;
+  /* Akzentgrün — versetzte Karten-Schatten, Checks auf Hell */
+  --color-signal: #2ebf70;
+  /* Orange — Unterstreichung, Button-Schatten, Haupt-CTA auf Grün */
+  --color-sun: #fb8a21;
+  --color-sun-deep: #d9700f;
+  /* Mint — helle Flächen, Icon-Kacheln, ausgewählte Optionen */
+  --color-mint: #ebf8f2;
+  --color-mint-strong: #d6efe2;
+  /* Text & Footer */
+  --color-ink: #141414;
+  --color-night: #0c0b0d;
+
+  /* Bewegung (Spezifikation Handy-Funktionen): schnell starten, weich bremsen */
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ── Base ── */
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fff;
+  color: var(--color-ink);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+/* Sicherheitsnetz: ein überlanges Wort in einer Überschrift bricht um,
+   statt die Seite auf dem Handy seitlich verschiebbar zu machen. */
+h1, h2, h3 {
+  overflow-wrap: break-word;
 }
 
 /* ── Animations ── */
@@ -32,12 +75,12 @@ html {
   animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* ── Scroll Reveal ── */
+/* ── Scroll Reveal (einmalig, 12 px, 350 ms — nicht im Hero, nicht bei Formularen) ── */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(12px);
+  transition: opacity 350ms var(--ease-snappy),
+              transform 350ms var(--ease-snappy);
 }
 
 .reveal.is-visible {
@@ -45,9 +88,9 @@ html {
   transform: none;
 }
 
-.reveal-delay-1 { transition-delay: 0.12s; }
-.reveal-delay-2 { transition-delay: 0.24s; }
-.reveal-delay-3 { transition-delay: 0.36s; }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
@@ -57,48 +100,197 @@ html {
   }
 }
 
+/* ── Orange Unterstreichung (Headlines) ──
+   Balken sitzt auf der Grundlinie, Unterlängen laufen darüber. */
+@utility mark-sun {
+  background-image: linear-gradient(var(--color-sun), var(--color-sun));
+  background-repeat: no-repeat;
+  background-size: 100% 0.15em;
+  background-position: 0 88%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Hero: Balken zeichnen sich beim Laden von links nach rechts (400 ms je Wort).
+   Versatz pro Wort über animation-delay an der Stelle, die es nutzt. */
+@keyframes mark-draw {
+  from { background-size: 0% 0.15em; }
+  to { background-size: 100% 0.15em; }
+}
+
+@utility mark-draw {
+  animation: mark-draw 400ms var(--ease-snappy) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* ── Karten mit versetztem Akzentgrün-Schatten ── */
+@utility card-offset {
+  background-color: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 8px 8px 0 var(--color-signal);
+}
+
+@utility card-offset-lg {
+  background-color: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 8px 8px 0 var(--color-signal);
+
+  @media (width >= 48rem) {
+    box-shadow: 14px 14px 0 var(--color-signal);
+  }
+}
+
 /* ── Buttons ── */
+
+/* Grün mit orangem Versatz-Schatten — Standard-CTA */
 @utility btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.75rem;
-  background-color: var(--color-emerald-600);
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-brand);
   color: #fff;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.25rem;
-  transition: background-color 150ms ease, transform 150ms ease;
+  box-shadow: 5px 5px 0 var(--color-sun);
+  transition: background-color 150ms var(--ease-snappy), transform 120ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy);
 
-  &:hover {
-    background-color: var(--color-emerald-700);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-brand-deep);
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 0 var(--color-sun);
+    }
   }
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
   }
 }
 
+/* Grün ohne Schatten — sekundäre Buttons in Karten */
+@utility btn-flat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-brand);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  transition: background-color 150ms var(--ease-snappy), transform 120ms var(--ease-snappy);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-brand-deep);
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Orange — Haupt-Absenden auf grüner Fläche */
+@utility btn-sun {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 1rem 2rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-sun);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  box-shadow: 0 5px 0 var(--color-sun-deep);
+  transition: background-color 150ms var(--ease-snappy), transform 120ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: #ff9a3a;
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Weiß auf Grün */
 @utility btn-on-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   padding: 1rem 2rem;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   background-color: #fff;
-  color: var(--color-emerald-700);
-  font-size: 0.875rem;
+  color: var(--color-brand);
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.25rem;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  transition: background-color 150ms ease, transform 150ms ease;
+  box-shadow: 5px 5px 0 var(--color-sun);
+  transition: background-color 150ms var(--ease-snappy), transform 120ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy);
 
-  &:hover {
-    background-color: var(--color-emerald-50);
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-mint);
+    }
   }
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
+}
+
+/* ── Formularfelder mit schwebendem Label (Wo? / Ihre PLZ) ── */
+@utility field-box {
+  display: block;
+  border: 1.5px solid #d9dedb;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  padding: 0.5rem 1.25rem 0.625rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+
+  &:focus-within {
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(7 121 74 / 0.15);
+  }
+}
+
+/* ── Wisch-Karussell (Handy) ──
+   Reines CSS-Scroll-Snap; Punkte und Hinweis steuert src/scripts/carousel.ts.
+   Ab md wird daraus ein normales Raster (Klassen an der Stelle, die es nutzt). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.carousel-dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background-color: currentColor;
+  opacity: 0.45;
+  transition: width 150ms var(--ease-snappy), opacity 150ms var(--ease-snappy);
+}
+
+[aria-current='true'] > .carousel-dot {
+  width: 1.5rem;
+  opacity: 1;
 }

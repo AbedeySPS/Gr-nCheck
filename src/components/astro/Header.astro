@@ -1,56 +1,94 @@
 ---
 import { NAV_ITEMS } from '../../lib/constants';
 import MobileNav from '../react/MobileNav';
+import Logo from './Logo.astro';
 
 interface Props {
   ctaLabel?: string;
 }
 
-const { ctaLabel = 'Anfrage starten' } = Astro.props;
+const { ctaLabel = 'Jetzt prüfen' } = Astro.props;
 const navItems = NAV_ITEMS.map(item => ({ label: item.label, href: item.href }));
+// Zusätzliche Einträge nur im Handy-Menü (Spezifikation Handy-Funktionen, Abschnitt 2)
+const secondaryItems = [
+  { label: 'So funktioniert\'s', href: '/#wie-es-funktioniert' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Kontakt', href: '#kontakt' },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, '');
 ---
 
-<header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-zinc-100/80">
-  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<header
+  data-site-header
+  class="fixed top-0 z-50 w-full bg-white transition-shadow duration-200 ease-snappy data-[scrolled]:shadow-[0_1px_8px_rgb(0_0_0/0.08)]"
+>
+  <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-16 lg:gap-6">
 
-    <!-- Logo -->
-    <a href="/" class="flex items-center gap-2.5 group shrink-0" aria-label="GrünCheck Startseite">
-      <img
-        src="/images/gruencheck-logo.webp"
-        alt=""
-        width="36"
-        height="36"
-        class="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-[1.05]"
-      />
-      <span class="text-[24px] leading-none font-bold text-zinc-900 tracking-tight">
-        <span class="text-emerald-600">Grün</span><span class="text-zinc-900">Check</span>
-      </span>
-    </a>
+    <Logo />
 
     <!-- Desktop Navigation -->
-    <nav class="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
-      {navItems.map(item => (
-        <a
-          href={item.href}
-          class="px-3.5 py-2 text-sm font-medium text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 rounded-lg transition-all duration-150"
-        >
-          {item.label}
-        </a>
-      ))}
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
+      {navItems.map(item => {
+        const active = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'text-base transition-colors duration-150 hover:text-brand',
+              active ? 'font-semibold text-brand' : 'text-zinc-600',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </nav>
 
-    <!-- Desktop CTA -->
-    <div class="hidden lg:flex items-center gap-3 shrink-0">
+    <div class="flex items-center gap-2">
+      <!-- CTA: springt auf der Startseite zum Formular, sonst zur Anfrage-Auswahl -->
       <a
         href="/anfrage"
-        class="bg-emerald-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-emerald-800 transition-colors duration-150 active:scale-[0.98]"
+        data-cta-quelle="header"
+        data-cta-scroll
+        class="btn-primary px-4! py-2.5! text-sm! shadow-none! lg:px-6! lg:py-3! lg:text-base! lg:shadow-[5px_5px_0_var(--color-sun)]!"
       >
         {ctaLabel}
       </a>
-    </div>
 
-    <!-- Mobile Nav -->
-    <MobileNav client:load navItems={navItems} ctaLabel={ctaLabel} />
+      <!-- Mobile Nav -->
+      <MobileNav client:load navItems={navItems} secondaryItems={secondaryItems} />
+    </div>
 
   </div>
 </header>
+
+<script>
+  // Dünner Schatten ab dem ersten Scroll
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 4);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  // „Jetzt prüfen“ & Co.: auf der Startseite weich zum Formular scrollen —
+  // zum Hero-Formular, oder zu „Direkt anfragen“, wenn man schon darunter ist.
+  // Auf anderen Seiten bleibt der normale Link zu /anfrage.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-cta-scroll]');
+    if (!link) return;
+    const heroForm = document.getElementById('schnellanfrage');
+    const bandForm = document.getElementById('direkt-anfragen');
+    if (!heroForm) return;
+
+    event.preventDefault();
+    const heroBottom = heroForm.getBoundingClientRect().bottom + window.scrollY;
+    const target = bandForm && window.scrollY > heroBottom ? bandForm : heroForm;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Ein Frame Pause: das Handy-Menü gibt erst die Scroll-Sperre frei.
+    requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+</script>

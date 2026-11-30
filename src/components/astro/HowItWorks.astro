@@ -1,54 +1,99 @@
 ---
-import { STEPS } from '../../lib/constants';
+import { Picture } from 'astro:assets';
+import roofImage from '../../assets/PV-Bereich.jpg';
+import advantagesImage from '../../assets/energieberatung-bringt.png';
+import Icon from './Icon.astro';
+import CarouselControls from './CarouselControls.astro';
+import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
 ---
 
-<section id="wie-es-funktioniert" class="py-24 px-6 bg-white">
-  <div class="max-w-7xl mx-auto">
+<section id="wie-es-funktioniert" class="relative bg-gradient-to-b from-white to-mint/60" aria-labelledby="schritte-titel">
 
-    <!-- Header -->
-    <div class="mb-16 reveal">
-      <p class="text-xs font-semibold text-emerald-600 uppercase tracking-widest mb-3">So funktioniert's</p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 max-w-[20ch]">
-        Wie läuft Ihr Vergleich ab?
-      </h2>
-      <p class="text-sm text-zinc-500 mt-3 max-w-[48ch] leading-relaxed">
-        Wählen Sie Photovoltaik, Wärmepumpe oder Energieberatung.
-        Ihr Vergleich beginnt mit einem mehrstufigen Formular mit folgendem Ablauf:
-      </p>
+  <!-- Kopf + Schritte. Das Foto-Band reicht auf dem Handy bis unter die
+       Karussell-Punkte, ab md nur hinter Überschrift und obere Kartenhälfte. -->
+  <div class="relative">
+    <div class="absolute inset-0 overflow-hidden md:bottom-auto md:h-[22rem]" aria-hidden="true">
+      <Picture
+        src={roofImage}
+        formats={['avif', 'webp']}
+        widths={[768, 1280, 1920]}
+        sizes="100vw"
+        alt=""
+        class="h-full w-full object-cover object-[center_35%] blur-[2px]"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-brand/75 mix-blend-multiply"></div>
+      <div class="absolute inset-0 bg-brand/35"></div>
     </div>
 
-    <!-- Steps -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-
-      {STEPS.map((step, i) => (
-        <div class:list={['rounded-2xl bg-emerald-700 p-6 md:p-8 flex flex-col items-center text-center reveal', i === 1 && 'reveal-delay-1', i === 2 && 'reveal-delay-2']}>
-          <!-- Number bubble -->
-          <div class="flex items-center justify-center mb-5 w-20 h-20 rounded-2xl bg-white/15 border-2 border-white/25">
-            <span class="text-3xl font-black text-white select-none">{i + 1}.</span>
-          </div>
-
-          <h3 class="text-lg font-bold text-white mb-2">{step.title}</h3>
-          <p class="text-sm text-emerald-100 leading-relaxed max-w-[32ch]">{step.description}</p>
-        </div>
-      ))}
-    </div>
-
-    <!-- CTA -->
-    <div class="mt-16 pt-12 border-t border-zinc-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 reveal">
-      <div>
-        <h3 class="text-lg font-semibold text-zinc-900 mb-2">Was passiert nach dem Absenden?</h3>
-        <p class="text-zinc-500 text-sm max-w-[60ch] leading-relaxed">
-          Sie erhalten eine Bestätigung des Eingangs bei GrünCheck mit Ihrer Referenznummer.
-          Eine Weitergabe an Aroundhome zur Vermittlung erfolgt nur mit Ihrer separaten,
-          freiwilligen Einwilligung. Ohne diese bleiben Ihre Angaben bei GrünCheck.
+    <div class="relative mx-auto max-w-5xl px-6 pb-8 pt-14 md:pb-0 md:pt-24">
+      <div class="reveal">
+        <h2 id="schritte-titel" class="text-3xl font-extrabold tracking-tight text-white md:text-[2.5rem] md:leading-tight">
+          In 3 Schritten zum passenden Fachbetrieb
+        </h2>
+        <p class="mt-3 max-w-[58ch] text-lg leading-snug text-white/95">
+          Finden Sie das passende Angebot für Ihr Haus. Wir vermitteln Ihre Anfrage an Fachbetriebe aus Ihrer Region.
         </p>
       </div>
-      <a href="/anfrage" class="btn-primary shrink-0">
-        Vergleich starten
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-      </a>
+
+      <!-- Schritte: Handy = Wisch-Karussell, ab md drei Spalten -->
+      <div data-carousel class="mt-8 reveal md:mt-12">
+        <ol
+          data-carousel-track
+          aria-label="Die drei Schritte"
+          class="no-scrollbar relative -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 focus-visible:outline-signal md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+        >
+          {STEPS.map((step, i) => (
+            <li class="card-offset shrink-0 basis-[84%] snap-start p-5 md:basis-auto md:p-7">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-lg font-bold text-white md:h-11 md:w-11" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="mt-4 text-xl font-bold tracking-tight text-ink md:mt-5">{step.title}</h3>
+              <p class="mt-2 text-base leading-relaxed text-zinc-600">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+        <CarouselControls count={STEPS.length} tone="light" />
+      </div>
+    </div>
+  </div>
+
+  <div class="relative mx-auto max-w-5xl px-6 pb-20 pt-12 md:pb-24 md:pt-20">
+
+    <!-- Vorteile -->
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+      <div class="reveal">
+        <h2 class="text-2xl font-bold tracking-tight text-ink">Ihre Vorteile:</h2>
+        <ul class="mt-5 space-y-3.5">
+          {HOME_ADVANTAGES.map(item => (
+            <li class="flex items-center gap-4 rounded-2xl border-2 border-signal bg-white px-4 py-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white" aria-hidden="true">
+                <Icon name="check" class="h-5 w-5" strokeWidth={3} />
+              </span>
+              <span>
+                <strong class="block text-lg font-bold text-ink">{item.title}</strong>
+                <span class="block text-[0.95rem] text-zinc-600">{item.description}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <a href="/anfrage" data-cta-quelle="startseite-vorteile" data-cta-scroll class="btn-primary mt-9 w-full sm:w-auto">
+          Kostenlos Angebote anfordern
+          <Icon name="arrow" class="h-5 w-5" strokeWidth={2.5} />
+        </a>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <Picture
+          src={advantagesImage}
+          formats={['avif', 'webp']}
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 460px, 100vw"
+          alt="Energieberater bespricht mit einem Ehepaar am Küchentisch die Sanierung ihres Hauses"
+          class="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[14px_14px_0_var(--color-signal)]"
+          loading="lazy"
+        />
+      </div>
     </div>
 
   </div>

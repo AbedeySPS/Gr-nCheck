@@ -2,7 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
+import Icon from '../components/astro/Icon.astro';
 import SavingsCalculator from '../components/react/SavingsCalculator';
+import type { IconName } from '../lib/icons';
+
+interface Benefit {
+  icon: IconName;
+  text: string;
+}
+
+const benefits: Benefit[] = [
+  { icon: 'lock', text: 'Ohne Eintragung von Nummer oder Mail' },
+  { icon: 'clock', text: 'Schnelle Abfrage unter 1 Minute' },
+  { icon: 'chart', text: 'Einsparerfolg direkt einsehbar' },
+];
 ---
 
 <BaseLayout
@@ -10,10 +23,43 @@ import SavingsCalculator from '../components/react/SavingsCalculator';
   description="Berechnen Sie Ihre jährlichen Einsparungen mit Photovoltaik oder Wärmepumpe. Kostenlos, unverbindlich, in wenigen Schritten."
 >
   <Header />
-  <main class="min-h-[100dvh] pt-16 bg-gradient-to-br from-emerald-50 via-white to-zinc-50">
-    <div class="px-4 py-12 md:py-20">
-      <SavingsCalculator client:load />
-    </div>
+  <main class="pt-14 lg:pt-16">
+    <section class="bg-brand py-16 md:py-24">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+        <div>
+          <h1 class="text-5xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
+            <span class="mark-sun">Einsparrechner</span>
+          </h1>
+          <p class="mt-6 max-w-[34ch] text-xl font-semibold leading-snug text-white md:text-2xl">
+            Rechnen Sie nach und finden Sie heraus, wie viel Geld Sie sparen können.
+          </p>
+        </div>
+
+        <ul class="flex flex-col gap-4" aria-label="Vorteile des Einsparrechners">
+          {benefits.map((benefit) => (
+            <li class="flex items-center gap-4 rounded-xl border-l-[6px] border-sun bg-white px-5 py-4 text-base font-bold text-ink shadow-[5px_5px_0_var(--color-signal)] md:text-lg">
+              <Icon name={benefit.icon} class="h-6 w-6 shrink-0 text-brand" />
+              <span>{benefit.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="rechner" class="scroll-mt-16 bg-mint py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+          <h2 class="text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
+            Was möchten Sie berechnen?
+          </h2>
+          <p class="mt-4 text-base text-zinc-600 md:text-lg">
+            Wählen Sie Photovoltaik oder Wärmepumpe und beantworten Sie vier kurze Fragen.
+            Ihr Ergebnis sehen Sie sofort, ohne Angabe von Kontaktdaten.
+          </p>
+        </div>
+        <SavingsCalculator showHeader={false} client:load />
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>

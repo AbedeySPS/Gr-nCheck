@@ -1,86 +1,78 @@
 ---
 name: GrünCheck
-description: Ruhiges, warm-sachliches Vergleichsportal-System — Grün als Prüfsiegel, Graphit als Struktur, Leinen als Ruhe.
+description: Kräftig, freundlich, handfest — sattes Grün als Fläche, harte versetzte Schatten als Markenzeichen, Orange als Handlungsakzent. Design v12 (2026-10-25).
 colors:
-  solargruen: "oklch(59.6% 0.145 163.225)"
-  solargruen-tief: "oklch(50.8% 0.118 165.612)"
-  solargruen-tiefer: "oklch(43.2% 0.095 166.913)"
-  solargruen-signal: "oklch(69.6% 0.17 162.48)"
-  solargruen-kante: "oklch(95% 0.052 163.051)"
-  solargruen-schleier: "oklch(97.9% 0.021 166.113)"
-  bernstein: "oklch(66.6% 0.179 58.318)"
-  bernstein-kante: "oklch(96.2% 0.059 95.617)"
-  bernstein-schleier: "oklch(98.7% 0.022 95.277)"
-  himmel: "oklch(58.8% 0.158 241.966)"
-  himmel-kante: "oklch(95.1% 0.026 236.824)"
-  himmel-schleier: "oklch(97.7% 0.013 236.62)"
-  graphit-950: "oklch(14.1% 0.005 285.823)"
-  graphit-900: "oklch(21% 0.006 285.885)"
-  graphit-700: "oklch(37% 0.013 285.805)"
-  graphit-500: "oklch(55.2% 0.016 285.938)"
-  graphit-400: "oklch(70.5% 0.015 286.067)"
-  graphit-200: "oklch(92% 0.004 286.32)"
-  graphit-100: "oklch(96.7% 0.001 286.375)"
-  leinen: "oklch(98.5% 0 0)"
+  brand: "#07794a"
+  brand-deep: "#05603a"
+  signal: "#2ebf70"
+  sun: "#fb8a21"
+  sun-deep: "#d9700f"
+  mint: "#ebf8f2"
+  mint-strong: "#d6efe2"
+  ink: "#141414"
+  night: "#0c0b0d"
+  text-body: "oklch(44.2% 0.017 285.786)"
+  text-muted: "oklch(55.2% 0.016 285.938)"
+  footer-text: "oklch(70.5% 0.015 286.067)"
+  edge: "oklch(92% 0.004 286.32)"
+  edge-input: "oklch(87.1% 0.006 286.286)"
   papier: "#ffffff"
-  warnrot: "oklch(63.7% 0.237 25.331)"
-  warnrot-kante: "oklch(80.8% 0.114 19.571)"
+  warnrot: "oklch(57.7% 0.245 27.325)"
 typography:
   display:
-    fontFamily: "'Outfit Variable', Outfit, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 6vw, 4.5rem)"
-    fontWeight: 700
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "clamp(3.75rem, 8vw, 6rem)"
+    fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "'Outfit Variable', Outfit, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 4.5vw, 3.6rem)"
-    fontWeight: 700
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 5vw, 3.6rem)"
+    fontWeight: 800
     lineHeight: 1.08
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "'Outfit Variable', Outfit, system-ui, sans-serif"
-    fontSize: "clamp(1.875rem, 3vw, 2.25rem)"
-    fontWeight: 700
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 3.5vw, 2.75rem)"
+    fontWeight: 800
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   subtitle:
-    fontFamily: "'Outfit Variable', Outfit, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "1.375rem"
     fontWeight: 700
-    lineHeight: 1.4
-    letterSpacing: "normal"
+    lineHeight: 1.3
+    letterSpacing: "-0.015em"
   body:
-    fontFamily: "'Outfit Variable', Outfit, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.625
     letterSpacing: "normal"
   body-small:
-    fontFamily: "'Outfit Variable', Outfit, system-ui, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.625
+    lineHeight: 1.6
     letterSpacing: "normal"
   label:
-    fontFamily: "'Outfit Variable', Outfit, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
     lineHeight: 1
-    letterSpacing: "0.1em"
+    letterSpacing: "0.18em"
   mono:
     fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, monospace"
-    fontSize: "0.875rem"
+    fontSize: "1.25rem"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "0.05em"
 rounded:
   sm: "0.5rem"
   md: "0.75rem"
-  lg: "1rem"
-  xl: "1.75rem"
-  2xl: "2rem"
-  3xl: "2.5rem"
+  lg: "1.25rem"
+  xl: "1.5rem"
+  2xl: "1.75rem"
   full: "9999px"
 spacing:
   xs: "0.5rem"
@@ -93,276 +85,245 @@ spacing:
   container: "80rem"
 components:
   button-primary:
-    backgroundColor: "{colors.solargruen}"
+    backgroundColor: "{colors.brand}"
     textColor: "{colors.papier}"
     typography: "{typography.body-small}"
-    rounded: "{rounded.md}"
-    padding: "0.75rem 1.5rem"
-  button-primary-hover:
-    backgroundColor: "{colors.solargruen-tief}"
-    textColor: "{colors.papier}"
-  button-commit:
-    backgroundColor: "{colors.solargruen-tief}"
-    textColor: "{colors.papier}"
-    typography: "{typography.body-small}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.sm}"
     padding: "0.875rem 1.5rem"
-    width: "100%"
-  button-commit-hover:
-    backgroundColor: "{colors.solargruen-tiefer}"
+  button-primary-hover:
+    backgroundColor: "{colors.brand-deep}"
     textColor: "{colors.papier}"
-  button-on-dark:
-    backgroundColor: "{colors.papier}"
-    textColor: "{colors.solargruen-tief}"
+  button-flat:
+    backgroundColor: "{colors.brand}"
+    textColor: "{colors.papier}"
     typography: "{typography.body-small}"
+    rounded: "{rounded.sm}"
+    padding: "0.875rem 1.5rem"
+  button-sun:
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.papier}"
+    typography: "{typography.subtitle}"
     rounded: "{rounded.md}"
     padding: "1rem 2rem"
-  button-on-dark-hover:
-    backgroundColor: "{colors.solargruen-schleier}"
-    textColor: "{colors.solargruen-tief}"
-  button-quiet:
+  button-on-dark:
     backgroundColor: "{colors.papier}"
-    textColor: "{colors.graphit-700}"
+    textColor: "{colors.brand}"
+    typography: "{typography.body-small}"
+    rounded: "{rounded.sm}"
+    padding: "1rem 2rem"
+  card-offset:
+    backgroundColor: "{colors.papier}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "1.5rem 2rem"
+  card-offset-lg:
+    backgroundColor: "{colors.papier}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.xl}"
+    padding: "1.5rem 1.75rem"
+  option-tile:
+    backgroundColor: "{colors.papier}"
+    textColor: "{colors.ink}"
     typography: "{typography.body-small}"
     rounded: "{rounded.md}"
-    padding: "0.75rem 1.25rem"
-  option-card:
-    backgroundColor: "{colors.papier}"
-    textColor: "{colors.graphit-700}"
-    typography: "{typography.body-small}"
-    rounded: "{rounded.lg}"
-    padding: "1rem 1.25rem"
-  option-card-selected:
-    backgroundColor: "{colors.solargruen-schleier}"
-    textColor: "{colors.graphit-900}"
-    rounded: "{rounded.lg}"
-    padding: "1rem 1.25rem"
+    padding: "0.875rem 1rem"
+  option-tile-selected:
+    backgroundColor: "{colors.mint}"
+    textColor: "{colors.brand}"
+    rounded: "{rounded.md}"
+    padding: "0.875rem 1rem"
   input-field:
-    backgroundColor: "{colors.leinen}"
-    textColor: "{colors.graphit-900}"
-    typography: "{typography.body-small}"
-    rounded: "{rounded.md}"
-    padding: "0.75rem 1rem"
-  input-field-focus:
     backgroundColor: "{colors.papier}"
-    textColor: "{colors.graphit-900}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
     rounded: "{rounded.md}"
-  card-floating:
-    backgroundColor: "{colors.papier}"
-    textColor: "{colors.graphit-900}"
-    rounded: "{rounded.2xl}"
-    padding: "1.5rem"
+    padding: "0.5rem 1.25rem 0.625rem"
+  icon-tile:
+    backgroundColor: "{colors.mint}"
+    textColor: "{colors.brand}"
+    rounded: "{rounded.md}"
+    padding: "0.75rem"
+  tag:
+    backgroundColor: "{colors.sun}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "0.375rem"
+    padding: "0.125rem 0.5rem"
   eyebrow-label:
     backgroundColor: "transparent"
-    textColor: "{colors.solargruen}"
+    textColor: "{colors.brand}"
     typography: "{typography.label}"
     padding: "0"
 ---
 
-# Design System: GrünCheck
+# Design System: GrünCheck (v12)
+
+Stand 2026-11-30. Ersetzt das frühere System „Das Prüfsiegel“ (Outfit, weiche Schatten, Grün nur als Bestätigung). Vorlage: Design-Export „gesamtseite-laptop-v12“ vom 2026-10-25 (PDF, liegt nur lokal, nicht im Repo). Technische Quelle der Wahrheit sind die Tokens und Utilities in [src/styles/global.css](src/styles/global.css).
 
 ## Overview
 
-**Creative North Star: "Das Prüfsiegel"**
+**Creative North Star: "Der Handwerkerstempel"**
 
-GrünCheck sieht aus wie ein geprüftes Dokument, nicht wie ein Verkaufsprospekt. Die Seite arbeitet mit einer fast leeren Fläche — Papierweiß und Leinen im Wechsel, Graphit für alles Geschriebene — und setzt Grün wie einen Stempel: sparsam, an genau den Stellen, an denen etwas bestätigt, ausgewählt, abgeschlossen oder freigegeben wird. Ein Häkchen, ein ausgewählter Zustand, ein Fortschrittsbalken, ein Absenden-Button. Wo nichts bestätigt wird, ist auch kein Grün.
+GrünCheck sieht aus wie ein solider Betrieb aus der Region, nicht wie ein Konzernportal und nicht wie ein Prospekt. Großflächiges, sattes Grün trägt die Seite; weiße Karten liegen darauf und werfen einen **harten, versetzten Schatten in Akzentgrün** — wie ein aufgedrückter Stempel. Orange ist der Funke: Es unterstreicht die wichtigsten Wörter und sitzt als Versatz-Schatten unter jedem Button, der etwas auslöst.
 
-Die Haltung ist ruhig und zugleich warm. Ruhig heißt: keine Rabatt-Badges, keine Countdowns, keine Ausrufezeichen, keine visuelle Dringlichkeit — die Anti-Referenz sind die lauten Lead-Portale, gegen die sich das Produkt bewusst stellt. Warm heißt: großzügige Radien, echte Fotografie von Häusern und Menschen statt Stock-Abstraktion, weiche große Schatten wie diffuses Tageslicht — die zweite Anti-Referenz ist die kalte Konzern-Ästhetik der großen Energieversorger. Das System sitzt bewusst zwischen beidem: strukturell nüchtern, im Ton freundlich.
+Die Haltung ist direkt und freundlich. Direkt heißt: große, fette Headlines, die die Frage des Besuchers beantworten („Kostenlos Angebote von Fachbetrieben aus Ihrer Region erhalten.“), und eine Schnellanfrage schon im Hero. Freundlich heißt: echte Fotos von Häusern und Menschen, runde Ecken, viel Luft. Dringlichkeitsmuster (Countdowns, „nur heute“) gibt es weiterhin nicht.
 
-Die Dichte ist niedrig und bleibt es. Sektionen atmen mit 6rem Innenabstand, Fließtext bricht bei 46–52 Zeichen, Auswahlflächen sind so groß, dass der Daumen sie ohne Zielen trifft. Das ist keine Zierde: die Kernstrecken sind zwei- bis dreizehnstufige Formulare, die auf dem Sofa am Handy ausgefüllt werden, oft von Menschen jenseits der 45. Bedienbarkeit ist hier das ästhetische Argument.
+Die Dichte bleibt niedrig, Touch-Ziele groß: Die Kernstrecken sind mehrstufige Formulare, die am Handy ausgefüllt werden.
 
 **Key Characteristics:**
-- Grün ausschließlich als Bestätigungsfarbe — nie als Dekoration
-- Papierweiß/Leinen im Sektionswechsel, dunkle Bänder nur als Zäsur
-- Kanten tragen die Struktur, Schatten sind schwebenden Ebenen vorbehalten
-- Radien wachsen mit der Fläche: 0.5rem am Nav-Link, 2.5rem an der Formularkarte
-- Eine Schriftfamilie (Outfit) über das gesamte System, Hierarchie nur über Größe und Gewicht
-- Auswahl passiert flächig — ganze Karten, keine 16px-Radiobuttons
+- Grün ist **Fläche** (Hero, Rechner, Direkt-Anfrage, Abschluss) — nicht mehr nur Bestätigung
+- Harter Versatz-Schatten statt weicher Drop-Shadows: Karten in Akzentgrün, Buttons in Orange
+- Orange Unterstreichung (`mark-sun`) für 1–3 Schlüsselwörter pro Seite
+- Eine Schriftfamilie (Inter), Hierarchie über Größe und Gewicht (700/800)
+- Linien-Icons im 24er-Raster auf Mint-Kacheln
+- Auswahl passiert flächig — ganze Kacheln, kein nackter Radiobutton
 
 ## Colors
 
-Eine einzige Handlungsfarbe auf einer neutralen Graphit-Skala, ergänzt um zwei stumme Kategoriefarben, die nie handeln dürfen.
+Zwei Grüns, ein Orange, Mint als helle Fläche, dazu Neutrale.
 
 ### Primary
-- **Solargrün** (`{colors.solargruen}`, Tailwind `emerald-600`): Die Marken- und Bestätigungsfarbe. Marken-Wortmarke („Grün" in GrünCheck), Augenbrauen-Labels, Icon-Akzente, sekundäre Textlinks, `btn-primary`-Fläche.
-- **Solargrün Tief** (`{colors.solargruen-tief}`, `emerald-700`): Die Farbe der Zusage. Jeder Absende-, Weiter- und Haupt-CTA-Button im Formular, Header-CTA, das CTA-Band der Startseite. Dunkler als die Markenfarbe, weil sie auf Weiß Text tragen muss.
-- **Solargrün Tiefer** (`{colors.solargruen-tiefer}`, `emerald-800`): Ausschließlich Hover-Zustand von Solargrün Tief.
-- **Solargrün Signal** (`{colors.solargruen-signal}`, `emerald-500`): Bewegliche und quittierende Elemente — Fortschrittsbalken, Häkchen-Punkte, die Kante einer ausgewählten Option, Vertrauens-Häkchen im Hero.
-- **Solargrün Kante** (`{colors.solargruen-kante}`, `emerald-100`) und **Solargrün Schleier** (`{colors.solargruen-schleier}`, `emerald-50`): Das Paar für getönte Flächen — Schleier füllt, Kante umrandet. Ausgewählte Optionen, Icon-Kacheln, Hinweisfelder, Erfolgs-Panels.
+- **Brand** (`#07794a`, Tailwind `brand`): Die Markenfläche. Hero-, Rechner-, Direkt-Anfrage- und Abschluss-Band, Button-Fläche (`btn-primary`, `btn-flat`), Icons, Nummernkreise, Eyebrow-Labels, Links. Auf Brand steht Text immer weiß.
+- **Brand Deep** (`#05603a`, `brand-deep`): Ausschließlich Hover von Brand.
+- **Signal** (`#2ebf70`, `signal`): Der Versatz-Schatten unter Karten und Bildern, Rahmen der Vorteils-Zeilen, Wortmarke „Check“ und Links auf Dunkel (Footer). Nie als Textfarbe auf Weiß für Fließtext (Kontrast zu schwach).
 
-### Secondary
-Die Kategorie-Signalfarben. Sie identifizieren, sie handeln nicht.
+### Accent
+- **Sun** (`#fb8a21`, `sun`): Unterstreichung (`mark-sun`), Versatz-Schatten unter Buttons, Haupt-Absenden auf grüner Fläche (`btn-sun`), Tags/Badges, Haken auf Grün, ausgewählte Kachel auf Grün, Fokus-Outline (`:focus-visible`).
+- **Sun Deep** (`#d9700f`, `sun-deep`): Der untere Schatten von `btn-sun`.
 
-- **Bernstein** (`{colors.bernstein}`, `amber-600`) mit Kante/Schleier (`amber-100` / `amber-50`): Photovoltaik. Kategorielabel, Icon, Infokarten auf `/photovoltaik`.
-- **Himmel** (`{colors.himmel}`, `sky-600`) mit Kante/Schleier (`sky-100` / `sky-50`): Wärmepumpe. Dieselbe Rolle, plus die zarte Sektionstönung `sky-50/40` im Zickzack der Services.
-
-Energieberatung trägt bewusst kein eigenes Sekundär: sie läuft in Solargrün.
+### Surfaces
+- **Mint** (`#ebf8f2`, `mint`): Helle Sektionsfläche (Lösungen, Anfrage-Seiten, Rechner), Icon-Kacheln, ausgewählte Optionen, Hover in Menüs.
+- **Mint Strong** (`#d6efe2`, `mint-strong`): Fortschrittsspur, Eyebrow-Labels auf Grün.
+- **Papier** (`#fff`): Grundfläche und jede Karte.
+- **Night** (`#0c0b0d`, `night`): Footer.
 
 ### Neutral
-- **Graphit 950** (`{colors.graphit-950}`, `zinc-950`): Footer-Fläche und die kräftigste Überschriftfarbe (Hero-H1), außerdem der Überlagerungsschleier über Foto-Panels (62 % Deckung).
-- **Graphit 900** (`{colors.graphit-900}`, `zinc-900`): Sektionsüberschriften, Wortmarke „Check", das dunkle Kennzahlen-Band.
-- **Graphit 700** (`{colors.graphit-700}`, `zinc-700`): Fließtext in Aufzählungen, Formularlabels, Optionstext im Ruhezustand.
-- **Graphit 500** (`{colors.graphit-500}`, `zinc-500`): Sekundär- und Erklärtext, Navigationslinks im Ruhezustand. Der meistgenutzte Textton der Seite.
-- **Graphit 400** (`{colors.graphit-400}`, `zinc-400`): Platzhalter in Eingabefeldern, Scroll-Hinweis.
-- **Graphit 200** (`{colors.graphit-200}`, `zinc-200`): sichtbare Trennkanten, Verbindungslinien im Ablaufdiagramm.
-- **Graphit 100** (`{colors.graphit-100}`, `zinc-100`): die Standardkante. Kartenränder, Haarlinien, Formularfeldrahmen im Ruhezustand, Fortschrittsspur.
-- **Leinen** (`{colors.leinen}`, `zinc-50`): die zweite Flächenfarbe — gefüllte Eingabefelder, alternierende Sektionen auf den Kategorieseiten, Icon-Kacheln im Ablauf.
-- **Papier** (`{colors.papier}`, `#fff`): die Grundfläche und die Farbe jeder schwebenden Karte.
+- **Ink** (`#141414`, `ink`): Überschriften, Optionstext, Wortmarke „Grün“.
+- **zinc-600 / zinc-700**: Fließtext. **zinc-500**: Sekundärtext, Labels in Feldern. **zinc-400**: Footer-Links, Platzhalter. **zinc-200 / zinc-300**: Kanten von Kacheln, Feldern, FAQ-Trennlinien.
 
 ### Feedback
-- **Warnrot** (`{colors.warnrot}`, `red-500`) für Fehlertext, **Warnrot Kante** (`{colors.warnrot-kante}`, `red-300`) für die Feldkante im Fehlerzustand. Es gibt bewusst keine rote Fläche — der Fehler färbt die Kante und die Zeile darunter, nie den Hintergrund.
+- **Rot** (`red-600`) für Fehlertext unter Feldern, Kante des Feldes im Fehlerzustand. Keine roten Flächen.
 
 ### Named Rules
 
-**Die Ein-Stimmen-Regel.** Grün ist die einzige Farbe, die handeln darf. Jede klickbare Zusage ist grün; Bernstein und Himmel markieren ausschließlich, worüber gerade gesprochen wird. Ein bernsteinfarbener Button existiert in diesem System nicht.
+**Die Zwei-Grün-Regel.** Brand ist Fläche und Handlung, Signal ist Schatten und Kante. Brand wirft nie einen Signal-farbenen Text, Signal trägt nie weißen Text.
 
-**Die Siegel-Regel.** Grün wird gesetzt, nicht verteilt. Es erscheint dort, wo etwas bestätigt wird — Häkchen, ausgewählter Zustand, Fortschritt, Absenden, Erfolg. Auf einer ruhenden Inhaltsseite bleibt der Grünanteil unter etwa 10 % der Fläche.
+**Die Orange-Regel.** Orange markiert, was zählt oder was auslöst — Unterstreichung, Button-Schatten, Haupt-Absenden auf Grün. Keine orangen Flächen außer `btn-sun` und Tags.
 
-**Die Paar-Regel.** Getönte Flächen kommen immer als Paar: Schleier (`-50`) als Füllung, Kante (`-100`) als Rand. Eine getönte Fläche ohne ihre Kante wirkt in diesem System unfertig.
+**Die Wechselband-Regel.** Sektionen wechseln zwischen Brand, Weiß und Mint. Zwei Brand-Bänder hintereinander nur, wenn eine Welle oder ein Bild sie trennt (Lösungen → Direkt anfragen).
 
 ## Typography
 
-**Display / Body Font:** Outfit Variable (Fallback `system-ui`, `-apple-system`, `sans-serif`) — eine einzige geometrische Grotesk für das gesamte System.
-**Mono Font:** JetBrains Mono / Fira Code (Fallback `ui-monospace`) — nur für maschinelle Kennungen, praktisch ausschließlich die Referenznummer `GC-XXXXX`.
-
-**Character:** Outfit ist geometrisch, offen und beinahe kreisrund im `o` und `e` — freundlich, ohne verspielt zu werden, und in großen Graden auffällig ruhig. Die gesamte Persönlichkeit entsteht aus Größensprüngen und Gewicht, nie aus einem zweiten Schriftschnitt. Enge Laufweite (`-0.025em`) ab 1.875rem hält die großen Grade zusammen; darunter bleibt die Laufweite normal.
+**Font:** Inter Variable (`@fontsource-variable/inter`, Fallback `system-ui`). **Mono:** JetBrains Mono / Fira Code — nur für die Referenznummer `GC-XXXXX`.
 
 ### Hierarchy
-- **Display** (700, `clamp(3rem, 6vw, 4.5rem)`, 1.0): Ein einzelnes Wort als Sektionsmarke, aktuell nur „Einsparrechner" auf grünem Grund. Sparsamste Rolle im System.
-- **Headline** (700, `clamp(2.25rem, 4.5vw, 3.6rem)`, 1.08): Die H1 jeder Seite. Bricht bei 16–18 Zeichen (`max-w-[16ch]`), mit `text-balance` gegen Waisenzeilen.
-- **Title** (700, `clamp(1.875rem, 3vw, 2.25rem)`, 1.15): Sektionsüberschriften (H2), auf 20 Zeichen Breite begrenzt.
-- **Subtitle** (700, 1.125rem, 1.4): Kartenüberschriften, Schritt-Titel, Akkordeon-Kopfzeilen (H3).
-- **Body** (400, 1rem, 1.625): Einleitungs- und Erklärabsätze, 46–52 Zeichen breit.
-- **Body Small** (400, 0.875rem, 1.625): Der eigentliche Arbeitstext der Seite — Vorteilslisten, Formularhilfen, FAQ-Antworten, Fußzeile. Bis 60 Zeichen breit.
-- **Label** (600, 0.75rem, Versalien, `0.1em`): Die Augenbraue über jeder Sektion und jedem Formularschritt, in Solargrün. Außerdem Schrittzähler und Mikro-Hinweise (dann in Graphit 500).
-- **Mono** (700, 0.875rem, `0.05em`): Referenznummern. Nirgends sonst.
+- **Display** (800, bis 6rem, 1.0): Ein einzelnes Wort als Sektionsmarke — „Einsparrechner“ (Startseite, `/rechner`).
+- **Headline** (800, bis 3.6rem, 1.08): Die H1. Auf Brand weiß, mit `mark-sun` auf Schlüsselwörtern, `text-balance`.
+- **Title** (800, bis 2.75rem): Sektions-H2, als Frage oder Nutzenaussage formuliert (GEO).
+- **Subtitle** (700, 1.25–1.375rem): Karten-H3, Schritt-Titel, FAQ-Fragen.
+- **Body** (400, 1.125rem): Einleitungen, Vorteilslisten, FAQ-Antworten. ≤ 58ch.
+- **Body Small** (400, 1rem): Kartentext, Footer, Hinweise.
+- **Label** (700, 0.875rem, Versalien, `tracking-[0.18em]`, Brand): Eyebrow über Sektionen („FAQ“).
 
 ### Named Rules
 
-**Die Augenbrauen-Regel.** Keine Sektion und kein Formularschritt beginnt mit einer nackten Überschrift. Darüber steht immer ein Label in Solargrün, Versalien, `tracking-widest` — es sagt, wo man ist, bevor die Überschrift sagt, worum es geht.
+**Die Unterstreichungs-Regel.** `mark-sun` (Balken 0.15em auf der Grundlinie, Unterlängen laufen darüber) nur in Headline/Display, höchstens drei Wörter pro Seite.
 
-**Die Zeilenlängen-Regel.** Jeder Textblock bekommt eine `ch`-Grenze, keine `px`-Grenze: 46–52ch für Fließtext, ≤60ch für Sekundärtext, 16–20ch für Überschriften. Ein Absatz ohne `max-w-[…ch]` ist ein Fehler, kein Stil.
-
-**Die Ein-Familien-Regel.** Es gibt keinen zweiten Schriftschnitt für Akzente. Wer Betonung braucht, nimmt Gewicht (600/700), Größe oder Solargrün — nicht eine andere Schrift.
+**Die Ein-Familien-Regel.** Betonung über Gewicht, Größe, Brand oder `mark-sun` — nie über eine zweite Schrift.
 
 ## Layout
 
-Ein einziger zentrierter Container von 80rem (`max-w-7xl`) mit 1.5rem Außenabstand trägt die gesamte Seite, vom Header bis zum Footer. Es gibt kein zweites Rastersystem.
+Ein Container `max-w-7xl` mit `px-6` (1.5rem) trägt die Seite; der Ablauf-Block („In 3 Schritten“) sitzt schmaler in `max-w-5xl`. Sektionen: `py-20 md:py-24` (Startseiten-Höhepunkte bis `py-28`).
 
-Der vertikale Rhythmus ist streng: Sektionen der Startseite atmen mit 6rem oben und unten (`py-24`), Kategorieseiten mit 5rem (`py-20`). Innerhalb einer Sektion gilt eine feste Treppe — 0.75rem zwischen verwandten Zeilen, 1rem–1.5rem zwischen Karten, 2.5rem–4rem zwischen Kopf und Inhalt.
+Typische Raster: Hero `1.25fr / 1fr` (Text + Schnellanfrage links, Hochformat-Bild rechts), Rechner `0.68fr / 1fr`, FAQ `0.75fr / 1.25fr` (klebender Kopf links), Abschluss `1.3fr / 1fr`. Drei gleich breite Karten sind erlaubt, wo Gleichrang die Aussage ist (Schritte, Lösungen, Kategorie-Auswahl).
 
-Die Seite arbeitet fast durchgehend zweispaltig und asymmetrisch, nie in drei gleichen Kacheln nebeneinander. Wiederkehrende Aufteilungen: `48fr / 52fr` im Hero (Bild links, Entscheidung rechts), `40fr / 60fr` in der FAQ (klebender Kopf links, Akkordeon rechts), `0.95fr / 1.05fr` im Rechner. Die Service-Sektionen laufen im Zickzack: gerade Indizes Inhalt links, ungerade drehen die Reihenfolge per `order-2`. Nur der Ablauf („In 3 Schritten") und das Kennzahlenband stehen dreispaltig bzw. vierspaltig — dort ist Gleichrangigkeit die Aussage.
+**Responsives Verhalten.** Mobile-First, Umbruch auf mehrspaltig meist bei `lg`. Das Hero-Bild entfällt unter `lg`, damit die Schnellanfrage im ersten Bildschirm bleibt. Header wechselt unter `lg` auf das Panel-Menü.
 
-**Responsives Verhalten.** Mobile-First mit Tailwind-Standardhaltepunkten (sm 40rem, md 48rem, lg 64rem, xl 80rem). Der Umbruch von einspaltig auf zweispaltig passiert fast immer bei `lg`, nicht bei `md` — die Inhaltsspalten brauchen Breite. Die Navigation wechselt bei `lg` von Vollmenü auf ein Panel-Menü. Der Hero ist auf jedem Gerät `min-h-[100dvh]` mit 4rem Kopfabstand für den fixierten Header. Formularkarten bleiben bei `max-w-2xl` zentriert und wachsen nie in die volle Breite.
+**Übergänge.** Zwischen Mint-Lösungen und Brand-Direktanfrage läuft eine SVG-Welle; Karten ragen in die Welle hinein. Der Ablauf-Block startet auf einem grün getönten Foto-Band, die Karten überlappen den Übergang zu Weiß.
 
-**Bewegung.** Einblendungen laufen über `.reveal` (0.6s, `cubic-bezier(0.16, 1, 0.3, 1)`, 18px Versatz) mit gestaffelten Verzögerungen in 0.12s-Schritten. Zustandswechsel sind schnell (150ms), Akkordeons mittel (300ms `grid-template-rows`), Fortschritt langsam (500ms). Nichts bewegt sich ohne Auslöser.
+**Bewegung** (Spezifikation Handy-Funktionen): alles unter 300 ms, Kurve `ease-snappy` = `cubic-bezier(0.23, 1, 0.32, 1)`, nie ease-in. `.reveal` blendet einmalig ein (12px, 350ms, gestaffelt 80ms), nicht im Hero, nicht bei Formularen. Buttons: Antippen `scale(0.97)` in 120ms; Hover nur auf Geräten mit Maus (hebt 2px, Schatten wächst). Hero-Unterstreichungen zeichnen sich beim Laden nacheinander (`mark-draw`, 400ms, 100ms versetzt). Alles hinter `prefers-reduced-motion`.
 
-### Named Rules
-
-**Die Wechselband-Regel.** Sektionen wechseln zwischen Papier und Leinen (bzw. `sky-50/40` in den Services). Dunkle Bänder — Graphit 900 für Kennzahlen, Solargrün für das CTA, Graphit 950 für den Footer — sind Zäsuren und stehen nie zwei hintereinander.
-
-**Die Anti-Drilling-Regel.** Drei gleich große Karten nebeneinander sind die Ausnahme, nicht das Layoutmittel. Wo Inhalte ungleich wichtig sind, zeigt das Raster das auch (`48fr/52fr`, `40fr/60fr`).
-
-**Die Reduced-Motion-Regel.** Jede Einblendung liegt hinter `@media (prefers-reduced-motion: reduce)` und endet dort im Endzustand. Eine Animation, die diesen Schutz nicht hat, gehört nicht ins System.
+**Wisch-Karussell (Handy).** „In 3 Schritten“ und Einsparrechner-Karten: CSS-Scroll-Snap, Karten ca. 80–84 % breit, nächste Karte ragt heraus; darunter Punkte (aktiv = weißer Balken) und „Wischen für mehr ➜“, das nach dem ersten Wischen verschwindet. Kein Autoplay, Pfeiltasten wechseln die Karte. Ab `md` normales Raster. Logik: `src/scripts/carousel.ts`, Steuerung: `CarouselControls.astro`.
 
 ## Elevation & Depth
 
-Ein Hybrid mit klarer Rollenteilung: **Kanten tragen, Schatten schweben.** Die Struktur der Seite entsteht fast vollständig aus 1px- und 2px-Kanten in Graphit 100/200 und aus Flächenwechseln zwischen Papier und Leinen. Karten im Fluss der Seite — Servicekarten, Vorteilskacheln, Ablaufkacheln — haben grundsätzlich keinen Schatten.
-
-Schatten sind Elementen vorbehalten, die tatsächlich über der Seite liegen: dem Suchwidget im Hero, der Formularkarte, dem Mobilmenü, dem Cookie-Banner, den freigestellten Fotopanels. Diese Schatten sind weit und sehr weich (bis 80px Unschärfe bei niedriger Deckung) — kein harter Schlagschatten, sondern diffuses Tageslicht.
+**Harte Schatten, keine Unschärfe.** Tiefe entsteht ausschließlich durch versetzte Vollton-Schatten — das wichtigste Markenmerkmal von v12.
 
 ### Shadow Vocabulary
-- **Schwebende Karte** (`box-shadow: 0 24px 80px -16px rgba(0,0,0,0.1)`): Formularkarte, Rechnerkarte — die zentralen Arbeitsflächen.
-- **Schwebendes Widget** (`0 24px 60px -16px rgba(0,0,0,0.1)`): das Anbieter-Suchwidget im Hero.
-- **Menü** (`0 20px 40px -10px rgba(0,0,0,0.12)`): das mobile Navigationspanel.
-- **Banner** (`0 24px 80px -16px rgba(0,0,0,0.18)`): der Cookie-Banner, minimal kräftiger, weil er alles überlagert.
-- **Bildpanel** (`0 24px 80px -28px rgba(0,0,0,0.45)`): Fotoflächen mit Rundung — dunkler und enger, damit das Bild vom Grund abhebt.
-- **Button auf Dunkel** (`0 8px 24px rgba(0,0,0,0.15)`): der weiße CTA auf grünem Band; der einzige Button mit Schatten.
-- **Auswahl-Halo** (`0 0 0 4px rgba(16,185,129,0.08)`): kein Schatten im eigentlichen Sinn, sondern ein grüner Hauch um die ausgewählte Rechner-Option.
-- **Akzent-Kachel** (`0 8px 24px -4px rgba(16,185,129,0.35)`): das hervorgehobene Ergebnisfeld im Einsparrechner — der einzige eingefärbte Schatten des Systems.
+- **Karte** (`card-offset`): `8px 8px 0 signal` — Schritte, Rechner-Karten, Lösungen, Inhaltskarten.
+- **Große Karte** (`card-offset-lg`): `8px 8px 0 signal`, ab `md` `14px 14px 0 signal` — Hero-Schnellanfrage, Formularkarte, Abschluss-Karte.
+- **Bild**: `14px 14px 0 signal` (Hero, Vorteile), `10px` (Rechner-Familie).
+- **Button** (`btn-primary`, `btn-on-dark`): `5px 5px 0 sun`. Hover `6px`, Active `2px` mit Versatz.
+- **Orange-Button** (`btn-sun`): `0 5px 0 sun-deep` — nur nach unten.
+- **Liste auf Grün**: `5px 5px 0 signal` plus 6px oranger linker Rand (Rechner-Vorteile).
+- **Kachel auf Grün** (Direkt-Anfrage): `6px 6px 0 sun`.
 
 ### Named Rules
 
-**Die Schwebe-Regel.** Ein Schatten behauptet, dass ein Element über der Seite liegt. Liegt es nicht darüber, bekommt es eine Kante. Schatten als bloße Hervorhebung gibt es nicht.
+**Die Stempel-Regel.** Ein Schatten ist immer hart (Blur 0), immer nach rechts unten versetzt, immer Signal (Karten/Bilder) oder Sun (Buttons). Weiche Drop-Shadows, Glows und Gradients-als-Tiefe gehören nicht mehr ins System.
 
-**Die Weichheits-Regel.** Schatten sind immer weit und weich (Unschärfe ≥ 20px, Deckung ≤ 0.18 auf Hell) und immer mit negativem Spread. Ein harter, enger Schatten wirkt in diesem System sofort fremd.
+**Die Platz-Regel.** Der Versatz braucht Raum: Container mit `card-offset-lg` brauchen mindestens 1rem Abstand zum rechten Rand.
 
 ## Shapes
 
-Die Formsprache ist durchgehend rund, und der Radius wächst mit der Fläche — das ist die verlässlichste Konstante des Systems. Kleine Interaktionsflächen bleiben knapp gerundet (0.5rem am Navigationslink), Buttons und Eingabefelder mittel (0.75rem), Auswahlkarten und Icon-Kacheln deutlich (1rem), Bildflächen und schwebende Container großzügig (1.75rem–2rem), die zentrale Formularkarte am stärksten (2.5rem). Vollrund (`9999px`) ist reserviert für Statusobjekte: Fortschrittsspur, Häkchen-Punkte, Zähler-Pillen.
+Radien: Buttons 0.5rem, Felder/Kacheln/Icon-Kacheln 0.75rem, Karten 1.25rem, große Karten und Bilder 1.5rem, Hero-Bild 1.75rem. Vollrund für Nummernkreise, Radio-Punkte, FAQ-Schalter.
 
-Kanten sind Teil der Form, nicht nur der Farbe: interaktive Flächen tragen 2px (`border-2`), rein strukturelle Trennungen 1px. Der Unterschied ist bewusst spürbar — 2px signalisiert „hier passiert etwas", 1px „hier endet etwas".
+Kanten: Optionskacheln und Felder 1.5px (`border-[1.5px]`), Vorteils-Zeilen 2px Signal, Kachel auf Grün 3px (ausgewählt Sun).
 
-Icons sind durchgehend Strich-Icons auf einem 24er-Raster mit runden Enden und Ecken; die Strichstärke liegt je nach Rolle zwischen 1.75 (dekorativ) und 3.5 (Vorteils-Häkchen in großen Kacheln). Das Bestätigungshäkchen `M20 6 9 17l-5-5` ist das am häufigsten wiederholte Formmotiv der Seite und faktisch das zweite Markenzeichen neben dem Logo.
-
-### Named Rules
-
-**Die Radien-Treppe.** Der Radius folgt der Fläche: 0.5 → 0.75 → 1 → 1.75 → 2 → 2.5rem. Eine kleine Fläche mit großem Radius (oder umgekehrt) bricht die Treppe und wirkt wie ein Fremdkörper.
-
-**Die Zwei-Pixel-Regel.** Was man anfassen kann, hat 2px Kante. Was nur trennt, hat 1px.
+Icons: eigene Linien-Icons in [src/lib/icons.ts](src/lib/icons.ts) (24er-Raster, 2px Strich, runde Enden): `solar`, `heatpump`, `consulting`, `check`, `arrow`, `lock`, `clock`, `chart`, `leaf`, `plus`, `menu`, `close`, `mail`. Eingebunden über [Icon.astro](src/components/astro/Icon.astro) bzw. [Icon.tsx](src/components/react/Icon.tsx). Das Logo ist das `leaf`-Icon plus Wortmarke „Grün“ (Ink) „Check“ (Brand) — [Logo.astro](src/components/astro/Logo.astro).
 
 ## Components
 
 ### Buttons
-- **Shape:** mittel gerundet (0.75rem), inline-flex mit 0.5rem Abstand zum Icon; Pfeil-Icon rechts bei vorwärtsführenden Aktionen.
-- **Primary** (`btn-primary`, Utility in [global.css](src/styles/global.css)): Solargrün-Fläche, weißer Text, 0.875rem/600, Innenabstand `0.75rem 1.5rem`. Der Standard-CTA im Seiteninhalt.
-- **Commit** (Formular- und Widget-Aktion): Solargrün Tief, volle Breite, 0.875rem Innenabstand vertikal, 0.875rem/600. Jede Aktion, die etwas absendet oder einen Schritt abschließt. Deaktiviert: 40 % Deckung, `cursor-not-allowed`, kein Skalieren.
-- **On Dark** (`btn-on-dark`): weiße Fläche, Solargrün-Tief-Text, größerer Innenabstand (`1rem 2rem`), 700, plus Schatten „Button auf Dunkel". Ausschließlich auf dem grünen CTA-Band.
-- **Quiet / Tertiär:** transparente Fläche, Graphit-500-Text, Hover zu Graphit 700 auf Leinen. Für Ablehnen, Zurück, Abbrechen.
-- **Hover / Active:** Farbe geht eine Stufe tiefer (600→700, 700→800), Fläche sinkt auf `scale(0.98)`, beides in 150ms. Das Einsinken ist systemweit und gilt auch für Karten (`0.99`).
+- **Primary** (`btn-primary`): Brand, weiß, 1rem/600, Pfeil rechts, orangener Versatz-Schatten. Standard-CTA überall.
+- **Flat** (`btn-flat`): Brand ohne Schatten — sekundäre Buttons in Karten („Mehr zur Photovoltaik“).
+- **Sun** (`btn-sun`): Orange, weiß, 1.25rem/700 — das Absenden auf grüner Fläche („Anfrage stellen“).
+- **On Dark** (`btn-on-dark`): Weiß mit Brand-Text und orangem Versatz — Haupt-CTA im grünen Hero der Kategorieseiten.
+- **Outline**: `border-brand text-brand` — Ablehnen im Cookie-Banner (gleich hoch und gleich gewichtet wie Akzeptieren), „Neu berechnen“.
 
-### Cards / Containers
-- **Corner Style:** 2rem für schwebende Container und Servicekarten, 2.5rem für die Formularkarte, 1rem für Kacheln im Inneren.
-- **Background:** Papier für schwebende Karten; Schleier-Töne (`-50`) für thematische Karten, immer mit ihrer Kante.
-- **Shadow Strategy:** siehe Elevation — nur schwebende Container tragen Schatten, Inhaltskarten nie.
-- **Border:** 1px Graphit 100 im Ruhezustand; interaktive Karten 2px und wechseln bei Hover auf `emerald-200` mit Schleier-Füllung.
-- **Internal Padding:** 1.25rem–1.5rem in kompakten Karten, 2rem–2.5rem in Sektionskarten.
+### Schnellanfrage (Signature)
+[QuickRequest.tsx](src/components/react/QuickRequest.tsx), drei Varianten: `hero` (nummerierte Schritte „1 Was suchen Sie?“ / „2 Wo steht Ihr Haus?“, Kacheln mit Icon oben), `band` (Kacheln quer mit Radio-Punkt auf Grün, Feld „Wo?“ + `btn-sun`), `card` (Themen-Auswahlliste + PLZ + `btn-sun`). Sendet keine Daten; leitet ins Formular und legt die PLZ in `sessionStorage` (`gruencheck_plz`, siehe [plz-prefill.ts](src/lib/plz-prefill.ts)) — nie in URL oder dataLayer.
+
+### Cards
+- `card-offset` / `card-offset-lg` (siehe Elevation). Inhalt: optionale Icon-Kachel (Mint/Brand), optionaler Tag (Sun-Pille), H3, Text, Button.
+- Lösungs-Karte: Bild oben mit weißem Chip (Icon + Kategorie) links oben und weißer Headline über dunklem Verlauf unten; darunter „Ihre Vorteile“ (Brand), Checkliste, `btn-flat`.
+
+### Option Tiles
+- **Ruhe:** Weiß, 1.5px `zinc-200`, Text Ink. **Hover:** Kante Brand (60 %). **Ausgewählt:** Kante Brand, Fläche Mint, Text Brand.
+- Auf Grün: weiße Kachel mit orangem Versatz, ausgewählt mit 3px Sun-Kante und gefülltem Radio-Punkt.
+- Anfrageformulare: gelieferte SVG-Icons v2 links neben dem Label. Zuordnung: `src/lib/form-option-icons.ts`. (Offen: Die SVGs unter `public/icons/` tragen noch die alten Farben `#007a55`/`#d0fae5`/`#e17100`.)
 
 ### Inputs / Fields
-- **Style:** gefüllt statt umrandet-leer — Leinen-Fläche, 2px Graphit-100-Kante, 0.75rem Radius, `0.75rem 1rem` Innenabstand, Platzhalter in Graphit 400. Label darüber in 0.875rem/500 Graphit 700.
-- **Focus:** die Fläche wird weiß, die Kante wechselt auf `emerald-400` — das Feld „öffnet" sich. Kein Ring, kein Glow.
-- **Error:** Kante auf Warnrot Kante, darunter eine 0.75rem-Zeile in Warnrot mit Warn-Icon. Die Feldfläche bleibt neutral.
-- **Numerische Felder** setzen `inputMode="numeric"` und begrenzen die Länge (PLZ: 5) — auf dem Handy erscheint direkt der Ziffernblock.
+- **Feld mit Label im Rahmen** (`field-box`): kleines Label oben („Wo?“), Eingabe darunter, 1.5px Kante, Fokus Brand + Ring `brand/15`.
+- **Standardfeld:** `rounded-xl`, 1.5px `zinc-300`, `text-base` (kein iOS-Zoom), Fokus Brand + Ring.
+- PLZ: `inputMode="numeric"`, `maxLength=5`, nur Ziffern.
 
-### Option Cards (Signature)
-Die zentrale Auswahlmechanik in Rechner und Formularen — statt Radiobuttons wird die ganze Fläche zur Schaltfläche.
-- **Ruhezustand:** Papier, 2px Graphit 100, Text Graphit 700, linksbündig, 1rem Radius, mindestens 1rem/1.25rem Innenabstand.
-- **Hover:** Kante `emerald-200`, Fläche Schleier bei 30–40 % Deckung.
-- **Ausgewählt:** Kante Solargrün Signal, Fläche Solargrün Schleier, Text Graphit 900, plus ein 20px-Häkchenkreis in Solargrün Signal rechts. Im Rechner zusätzlich der Auswahl-Halo.
-- Optionen tragen häufig ein zweites, kleineres Sublabel (Graphit 500, im ausgewählten Zustand Solargrün) — die Einordnung („≈ mittleres Haus") steht direkt am Wert.
-- Anfrageformulare: gelieferte SVG-Icons v2 links neben dem Label (32 px mobil, 48 px ab `sm`). Icons sind dekorativ; Optionen ohne passendes Motiv bleiben ohne Icon. Zuordnung: `src/lib/form-option-icons.ts`, Quellen: [docs/solar-icons.md](docs/solar-icons.md), [docs/heat-pump-icons.md](docs/heat-pump-icons.md).
+### Progress
+Formularkopf: Zurück-Link (links), Kategorie als Mint-Pille, „Schritt X von Y“ (rechts); Spur Mint Strong mit Brand-Füllung. Schritt-Kennung: Brand-Kreis mit weißer Zahl + Thema.
 
 ### Navigation
-- **Header:** fixiert, 4rem hoch, Papier bei 95 % mit `backdrop-blur-md` und einer Haarlinie in Graphit 100/80. Wortmarke links (Logo 36px + „Grün" in Solargrün, „Check" in Graphit 900), Links mittig in 0.875rem/500 Graphit 500, CTA rechts in Solargrün Tief.
-- **Link-Zustände:** Ruhe Graphit 500 → Hover Graphit 900 auf Leinen-Fläche mit 0.5rem Radius, 150ms.
-- **Mobil:** ab unter `lg` ein Hamburger-Button; das Panel öffnet als schwebende Karte (16rem breit, 1rem Radius, Menü-Schatten) unterhalb des Headers, mit dem Haupt-CTA als abgetrennter letzter Eintrag.
-- **Footer:** Graphit 950, vierspaltig (`2fr 1fr 1fr 1fr`), Links in Graphit 400 mit Hover auf `emerald-400` — der einzige Ort, an dem ein helleres Grün auf Dunkel eingesetzt wird.
-
-### Progress (Signature)
-Der Schrittzähler der Anfragestrecken: eine Zeile aus Zurück-Link (links), Kategorielabel in Solargrün-Versalien (mittig) und „Schritt X von Y" in `tabular-nums` (rechts), darüber eine 6px-Spur in Graphit 100 mit vollrunder Solargrün-Signal-Füllung, die in 500ms nachzieht. Der Rechner nutzt dieselbe Logik als Punkt-Kette mit `ring-4 ring-emerald-100` am aktiven Schritt.
+- **Header:** fixiert, weiß, 3.5rem (Handy) / 4rem (ab `lg`), dünner Schatten ab dem ersten Scroll. Logo links, drei Links (Photovoltaik, Wärmepumpen, Energieberatung) in `zinc-600`, aktiv Brand/600. CTA „Jetzt prüfen“ auf allen Breiten (Handy kompakt, ohne Versatz-Schatten); auf der Startseite scrollt er weich zum Hero-Formular bzw. zu „Direkt anfragen“, wenn man schon darunter ist (`data-cta-scroll`).
+- **Mobil:** Hamburger (44px). Menü gleitet von rechts ein (250ms), Hintergrund abgedunkelt, Seite dahinter scrollt nicht. Einträge: drei Leistungen, Trennlinie, So funktioniert's / FAQ / Kontakt, unten CTA volle Breite. Schließen per Kreuz, Tippen daneben, Wischen nach rechts oder Escape.
+- **Footer:** Night, ab `lg` vierspaltig (`1.4fr 1fr 1fr 1fr`), auf dem Handy Leistungen und Unternehmen nebeneinander: Marke + Kurztext + E-Mail (Signal), Leistungen, Unternehmen, Rechtliches (inkl. Cookie-Einstellungen). Links `zinc-400`, Hover Signal.
 
 ### FAQ Accordion
-Zeilen getrennt durch Graphit-100-Haarlinien, Frage in 0.875rem/600 Graphit 800, rechts ein 28px-Kreis mit Plus-Icon. Geöffnet: der Kreis füllt sich mit Solargrün und dreht 45° zum Kreuz; die Antwort fährt über `grid-template-rows: 0fr → 1fr` in 300ms auf, der Text folgt mit 100ms Verzögerung in der Deckung.
+Frage 1.125–1.25rem/600 Ink, rechts ein 44px-Kreis mit Plus; geöffnet Signal-Fläche, 45° zum Kreuz gedreht. Antwort 1.125rem `zinc-600`, Öffnen über `grid-template-rows` (200ms). Links daneben: Label „FAQ“, große H2, „Frage stellen →“.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** jede Aktion in Solargrün Tief (`emerald-700`) setzen und den Hover eine Stufe tiefer (`emerald-800`) — das ist die einzige Buttonfarbe für Zusagen im gesamten System.
-- **Do** Auswahl flächig bauen: ganze Karte klickbar, 2px Kante, Häkchenkreis im ausgewählten Zustand. Radiobuttons und Checkboxen im Systemlook gibt es nur dort, wo Mehrfachauswahl fachlich zwingend ist.
-- **Do** getönte Flächen immer als Paar setzen (`-50` Füllung + `-100` Kante).
-- **Do** jedem Textblock eine `ch`-Grenze geben (46–52ch Fließtext, ≤60ch Sekundärtext).
-- **Do** jede Sektion mit einem Solargrün-Versallabel eröffnen, dann die Überschrift.
-- **Do** neue Sektionen in den Wechsel Papier/Leinen einfügen und dunkle Bänder als Zäsur einzeln stehen lassen.
-- **Do** Touch-Ziele großzügig halten (≥ 44px Höhe, in Formularen faktisch 56px) — die Strecken werden am Handy ausgefüllt.
-- **Do** Bewegung hinter `prefers-reduced-motion` absichern und im Endzustand enden lassen.
+- **Do** Karten und Bilder mit hartem Signal-Versatz setzen, Buttons mit Sun-Versatz.
+- **Do** große Flächen zwischen Brand, Weiß und Mint wechseln lassen.
+- **Do** Schlüsselwörter der H1 mit `mark-sun` unterstreichen — sparsam.
+- **Do** Icons aus `src/lib/icons.ts` verwenden und neue dort ergänzen, statt Bilddateien einzubinden.
+- **Do** Touch-Ziele ≥ 44px halten; Formularfelder `text-base` oder größer.
+- **Do** Ablehnen und Akzeptieren im Cookie-Banner gleich gewichten.
 
 ### Don't:
-- **Don't** Bernstein oder Himmel auf Buttons, Links oder Fortschritt einsetzen. Kategoriefarben identifizieren, sie handeln nie.
-- **Don't** Karten im Seitenfluss Schatten geben. Schatten heißt „schwebt über der Seite" — alles andere bekommt eine Kante.
-- **Don't** harte, enge Schatten verwenden (Unschärfe < 20px, Deckung > 0.18 auf Hell).
-- **Don't** eine zweite Schriftfamilie einführen. Betonung entsteht über Gewicht, Größe oder Solargrün.
-- **Don't** drei gleich große Karten nebeneinander als Standardlayout nehmen; asymmetrische Zweispalter sind die Norm.
-- **Don't** Fokusindikatoren entfernen. `focus:outline-none` ist nur zulässig, wenn ein sichtbarer Ersatz danebensteht — bei Eingabefeldern der Wechsel auf weiße Fläche mit `emerald-400`-Kante.
-- **Don't** Dringlichkeitsmuster bauen: Countdowns, „nur noch heute"-Badges, blinkende Hinweise, rote Alarmflächen. Sie widersprechen dem North Star direkt.
-- **Don't** Komponenten entwerfen, die Belege voraussetzen, die es nicht gibt — Sternebewertungs-Widgets, Testimonial-Karussells, Partnerlogo-Wände, Zähler mit „Vergleiche heute". Ohne echte Daten erzeugen sie erfundene Beweise (siehe [PRODUCT.md](PRODUCT.md), „Evidence on Hand").
-- **Don't** neue Farben außerhalb dieser Palette einführen. Der Astro-Starter brachte ein `ContactForm.tsx` mit `blue-500` und `gray-300` mit; es war nie eingebunden und wurde am 2026-08-18 entfernt — Starter-Reste sind kein Präzedenzfall.
+- **Don't** weiche Drop-Shadows, Glows, Blur-Schatten oder Verlaufsflächen als Tiefe einsetzen.
+- **Don't** Signal als Fließtextfarbe auf Weiß oder Orange-Text auf Brand verwenden (Kontrast).
+- **Don't** die alten Kategoriefarben (Bernstein, Himmel) oder rohe `emerald-*`-Klassen wieder einführen — immer die Tokens.
+- **Don't** eine zweite Schriftfamilie einführen.
+- **Don't** Dringlichkeitsmuster bauen (Countdowns, „nur heute“, blinkende Hinweise).
+- **Don't** Belege erfinden (Sternebewertungen, Testimonials, Partnerlogos, Zähler) — siehe [PRODUCT.md](PRODUCT.md).
+- **Don't** konkrete Zusagen zum Lead-Nachgang formulieren, solange dieser nicht entschieden ist (PRODUCT.md, „Operating Context“).

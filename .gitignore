@@ -35,3 +35,6 @@ Lighthouse_score/
 
 # Design-Review (impeccable): einmalige Screenshots/Vorschauen, nicht versionieren.
 .impeccable/review/
+
+# Projekt-Dokumente (Integrationsnotizen, Audits, Design-Vorlagen) nur lokal — nicht ins Repo.
+docs/
