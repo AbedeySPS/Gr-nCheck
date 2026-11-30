@@ -27,23 +27,52 @@ export default function MobileNav({ navItems, secondaryItems = [] }: Props) {
   const touchStartX = useRef<number | null>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      // Fokusfalle: Tab und Shift+Tab bleiben im offenen Menü
+      if (e.key !== 'Tab') return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+      const first = focusables[0];
+      const last = focusables.at(-1);
+      if (!first || !last) return;
+      const current = document.activeElement;
+      const outside = !panel.contains(current);
+      if (e.shiftKey && (current === first || outside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (current === last || outside)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    // Wechsel auf Desktop-Breite (Drehen, Fenster vergrößern): Menü ist dann
+    // per lg:hidden unsichtbar — schließen, damit die Scroll-Sperre fällt.
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const onBreakpoint = () => {
+      if (desktop.matches) setOpen(false);
     };
     const root = document.documentElement;
     const previous = root.style.overflow;
     root.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', onBreakpoint);
     closeRef.current?.focus();
     return () => {
       root.style.overflow = previous;
       window.removeEventListener('keydown', onKey);
-      toggleRef.current?.focus({ preventScroll: true });
+      desktop.removeEventListener('change', onBreakpoint);
+      if (!desktop.matches) toggleRef.current?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -63,6 +92,7 @@ export default function MobileNav({ navItems, secondaryItems = [] }: Props) {
         }`}
       />
       <div
+        ref={panelRef}
         id="mobile-nav-panel"
         role="dialog"
         aria-modal="true"
