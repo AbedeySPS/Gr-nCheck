@@ -175,7 +175,9 @@ export function buildPayload(
       questions: lead.aroundhome_answers.questions,
       tracking: {
         subid: lead.id,
-        origin_url: SITE.url + PRODUCTS[category].route,
+        // Aroundhome zeigt die URL den Kundenberatern als Herkunftsportal und
+        // möchte die lesbare Domain statt Punycode (Mail vom 30.11.2026).
+        origin_url: SITE.displayUrl,
         cross_selling: false,
         door_to_door: false,
       },

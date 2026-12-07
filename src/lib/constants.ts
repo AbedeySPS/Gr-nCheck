@@ -5,6 +5,8 @@ export const SITE = {
   industry: 'Vergleichsportal für Solaranlagen, Wärmepumpen und Energieberatung',
   city: 'Deutschland',
   url: 'https://www.xn--grncheck-75a.de',
+  /** Lesbare Unicode-Domain für Partner (z. B. Aroundhome-Ursprungs-URL). */
+  displayUrl: 'https://grüncheck.de',
   email: 'info@grüncheck.de',
 } as const;
 
