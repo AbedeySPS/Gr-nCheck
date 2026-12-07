@@ -13,6 +13,7 @@ import {
 import { FORM_QUESTIONS, FIXED_ANSWERS } from "./questions";
 import type { AnfrageDaten } from "../anfrage-validation";
 import { normalizePhone } from "../phone";
+import { buildNote, type LeadAttribution } from "./note";
 
 export { normalizePhone };
 
@@ -48,6 +49,8 @@ export interface InquiryPayload {
       cross_selling: false;
       door_to_door: false;
     };
+    /** Notizfeld: Quelle und telefonische Vorqualifizierung (siehe note.ts). */
+    note: string;
     language_code: "de";
   };
 }
@@ -108,7 +111,7 @@ export function integrationColumns(
     aroundhome_status: input.consent ? "pending" : null,
   };
 }
-export interface StoredLead {
+export interface StoredLead extends LeadAttribution {
   id: string;
   created_at: string;
   status: string;
@@ -175,10 +178,13 @@ export function buildPayload(
       questions: lead.aroundhome_answers.questions,
       tracking: {
         subid: lead.id,
-        origin_url: SITE.url + PRODUCTS[category].route,
+        // Aroundhome zeigt die URL den Kundenberatern als Herkunftsportal und
+        // möchte die lesbare Domain statt Punycode (Mail vom 30.11.2026).
+        origin_url: SITE.displayUrl,
         cross_selling: false,
         door_to_door: false,
       },
+      note: buildNote(lead),
       language_code: "de",
     },
   };
@@ -203,7 +209,10 @@ export function validatePayload(payload: InquiryPayload): void {
     !/^\+[1-9]\d{6,14}$/.test(c.phone) ||
     (c.country_code !== "DE" && c.country_code !== "de") ||
     i.language_code !== "de" ||
-    !UUID.test(i.tracking.subid)
+    !UUID.test(i.tracking.subid) ||
+    typeof i.note !== "string" ||
+    !i.note.startsWith("Quelle: ") ||
+    i.note.length > 1000
   )
     throw new Error("Invalid contact/tracking");
   if (
