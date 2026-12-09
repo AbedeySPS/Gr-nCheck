@@ -68,6 +68,13 @@ it("without Aroundhome consent no partner dispatch occurs", async () => {
   expect(mocks.dispatch).not.toHaveBeenCalled();
   expect(mocks.save.mock.calls[0][1].aroundhome_status).toBeNull();
 });
+it("keeps phone prequalification under operator control", async () => {
+  const body = { ...form("photovoltaik"), telefon_vorqualifiziert_am: "2026-11-30" };
+  expect((await post("photovoltaik", body)).status).toBe(200);
+  const [, row, attribution] = mocks.save.mock.calls[0];
+  expect(row).not.toHaveProperty("telefon_vorqualifiziert_am");
+  expect(attribution).not.toHaveProperty("telefon_vorqualifiziert_am");
+});
 it("stores readable form values in the existing columns and the mapping separately", async () => {
   const body = form("photovoltaik");
   body.roofType = "walmdach";

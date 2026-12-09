@@ -133,6 +133,7 @@ export interface StoredLead extends LeadAttribution {
   telefon: string;
   strasse: string;
   ort: string;
+  telefon_vorqualifiziert_am?: string | null;
 }
 export function eligible(lead: StoredLead, now = Date.now()): boolean {
   const created = Date.parse(lead.created_at),
@@ -184,7 +185,14 @@ export function buildPayload(
         cross_selling: false,
         door_to_door: false,
       },
-      note: buildNote(lead),
+      // Supabase liefert DATE ohne Uhrzeit. Mit UTC-Mitternacht bleibt der
+      // Kalendertag auch bei der Formatierung in Europe/Berlin erhalten.
+      note: buildNote(
+        lead,
+        lead.telefon_vorqualifiziert_am
+          ? new Date(`${lead.telefon_vorqualifiziert_am}T00:00:00Z`)
+          : null,
+      ),
       language_code: "de",
     },
   };
@@ -209,6 +217,7 @@ export function validatePayload(payload: InquiryPayload): void {
     !/^\+[1-9]\d{6,14}$/.test(c.phone) ||
     (c.country_code !== "DE" && c.country_code !== "de") ||
     i.language_code !== "de" ||
+    i.tracking.origin_url !== SITE.displayUrl ||
     !UUID.test(i.tracking.subid) ||
     typeof i.note !== "string" ||
     !i.note.startsWith("Quelle: ") ||

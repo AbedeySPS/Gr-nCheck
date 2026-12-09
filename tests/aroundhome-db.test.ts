@@ -18,6 +18,7 @@ beforeAll(async () => {
     '20260728093955_anfragen.sql',
     '20260818172851_attribution.sql',
     '20261125204454_aroundhome.sql',
+    '20261202000000_telefon_vorqualifiziert_am.sql',
   ])
     await db.exec(
       await readFile(new URL('../supabase/migrations/' + file, import.meta.url), 'utf8'),
@@ -93,6 +94,10 @@ async function row() {
   return (await db.query<Record<string, unknown>>('select * from solar_anfragen where id=$1', [ID]))
     .rows[0];
 }
+it.each(Object.keys(PRODUCTS) as Category[])('%s supplies the recorded call date to dispatch', async (category) => {
+  const id = await insert(category, { telefon_vorqualifiziert_am: '2026-11-30' });
+  expect(await claim(PRODUCTS[category].table, id)).toMatchObject({ telefon_vorqualifiziert_am: '2026-11-30' });
+});
 it('migration preserves business status and legacy rows have no implicit consent', async () => {
   await insert('photovoltaik', {
     aroundhome_consent: false,

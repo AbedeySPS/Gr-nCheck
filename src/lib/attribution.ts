@@ -98,6 +98,10 @@ export function captureAttribution(): void {
       const value = params.get(key);
       if (value) fresh[key] = value.slice(0, 500);
     }
+    if (!fresh.utm_source) {
+      if (params.get('fbclid')) fresh.utm_source = 'meta';
+      else if (params.get('ttclid')) fresh.utm_source = 'tiktok';
+    }
 
     const hasCampaign = Object.keys(fresh).length > 0;
     const stored = sessionStorage.getItem(STORAGE_KEY);

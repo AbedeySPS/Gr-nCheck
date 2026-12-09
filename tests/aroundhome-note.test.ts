@@ -13,12 +13,12 @@ describe('Aroundhome note source', () => {
     [{ utm_source: 'gdn', utm_medium: 'display' }, 'Display'],
     [{ gclid: 'abc' }, 'Google Ads'],
     [{ utm_source: 'google', utm_medium: 'cpc' }, 'Google Ads'],
-    [{ utm_source: 'newsletter' }, 'newsletter'],
+    [{ utm_source: 'newsletter' }, 'Newsletter'],
     [{ referrer: 'https://www.google.de/' }, 'SEO'],
     [{ referrer: 'https://l.facebook.com/l.php' }, 'Meta'],
     [{ referrer: 'https://www.tiktok.com/@x' }, 'TikTok'],
-    [{ referrer: 'https://example.org/blog' }, 'Referral'],
-    [{ referrer: 'not a url', utm_source: '  ' }, 'Direct'],
+    [{ referrer: 'https://example.org/blog' }, 'Verweis'],
+    [{ referrer: 'not a url', utm_source: '  ' }, 'Unbekannt'],
   ])('%j → %s', (attribution, expected) => {
     expect(leadSource(attribution)).toBe(expected);
   });
@@ -34,7 +34,7 @@ describe('Aroundhome note text', () => {
     const call = new Date('2026-12-06T23:30:00Z');
     expect(germanDate(call)).toBe('07.12.2026');
     expect(buildNote({ utm_source: 'tiktok' }, call)).toBe(
-      'Quelle: TikTok\nTelefonische Vorqualifizierung: ja\nDatum des Calls: 07.12.2026',
+      'Quelle: TikTok\nTelefonische Vorqualifizierung: ja\nDatum des Anrufs: 07.12.2026',
     );
   });
 

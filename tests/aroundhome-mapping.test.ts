@@ -101,9 +101,26 @@ describe('Mapping', () => {
     expect(payload.inquiry.tracking.origin_url).toBe('https://grüncheck.de');
     // Aroundhome-Berater sollen keine Punycode-Domain sehen.
     expect(JSON.stringify(payload)).not.toContain('xn--');
+    expect(payload.inquiry.note).toBe('Quelle: Direct\nTelefonische Vorqualifizierung: nein');
     expect(payload.inquiry).not.toHaveProperty('projekt_id');
     expect(payload.inquiry).not.toHaveProperty('texts');
     expect(payload.inquiry.contact).not.toHaveProperty('gender');
+  });
+
+  it.each([
+    [{ utm_source: ' Instagram ' }, 'Meta'],
+    [{ utm_source: 'tt' }, 'TikTok'],
+    [{ utm_source: 'google', utm_medium: 'display' }, 'Display'],
+    [{ wbraid: 'private-click-id' }, 'Google Ads'],
+    [{ referrer: 'https://l.facebook.com/path?private=1' }, 'Meta'],
+    [{ referrer: 'https://grüncheck.de/anfrage' }, 'Direct'],
+    [{ referrer: 'https://facebook.com.example.org/private' }, 'Verweis'],
+    [{ utm_source: 'private@example.org' }, 'Sonstige Kampagne'],
+  ] as const)('sends a channel label for %o', (attribution, label) => {
+    const lead = { ...stored('photovoltaik'), ...attribution, telefon_vorqualifiziert_am: '2026-11-30' };
+    expect(buildPayload('photovoltaik', lead, 123).inquiry.note).toBe(
+      `Quelle: ${label}\nTelefonische Vorqualifizierung: ja\nDatum des Anrufs: 30.11.2026`,
+    );
   });
 
   it('omits empty street and city instead of sending blanks', () => {
