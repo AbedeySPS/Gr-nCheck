@@ -14,17 +14,12 @@ Built as client work for GrünCheck, a small operator from Nuremberg. Designed, 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U[Homeowner<br/>browser] -->|React form| F[Astro page<br/>React island]
-    F -->|POST JSON| A[Astro API route<br/>validation]
-    A -->|insert, idempotent| DB[(Supabase<br/>Postgres + RLS)]
-    A -.->|optional conversion| GA[GA4 Measurement<br/>Protocol]
-    C[Vercel Cron<br/>daily 03:00 UTC] -->|Bearer secret| D[Dispatch route]
-    D -->|claim lead| DB
-    D -->|POST inquiry| AH[Aroundhome<br/>API v2]
-    D -->|store result| DB
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs-assets/architecture-dark.svg" />
+  <img src="docs-assets/architecture-light.svg" alt="Architecture: the homeowner fills in React forms, which post to Astro API routes on Vercel. The routes store the lead in Supabase, report new leads to Google Analytics 4 and hand them to the lead dispatcher. A daily Vercel Cron job also triggers the dispatcher, which claims leads in Supabase and sends them to the Aroundhome API when delivery is enabled." width="900" />
+</picture>
+
+Diagram created with [Archify](https://github.com/tt-a1i/archify) from the source code at commit `4de8ac5`.
 
 ## Engineering highlights
 
