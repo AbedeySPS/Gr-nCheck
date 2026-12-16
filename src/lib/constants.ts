@@ -6,7 +6,7 @@ export const SITE = {
   city: 'Deutschland',
   url: 'https://www.xn--grncheck-75a.de',
   /** Lesbare Unicode-Domain für Partner (z. B. Aroundhome-Ursprungs-URL). */
-  displayUrl: 'https://grüncheck.de',
+  displayUrl: 'https://www.grüncheck.de',
   email: 'info@grüncheck.de',
 } as const;
 
