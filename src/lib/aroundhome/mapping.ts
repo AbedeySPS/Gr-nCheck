@@ -180,7 +180,7 @@ export function buildPayload(
         subid: lead.id,
         // Aroundhome zeigt die URL den Kundenberatern als Herkunftsportal und
         // möchte die lesbare Domain statt Punycode (Mail vom 30.11.2026).
-        origin_url: SITE.displayUrl,
+        origin_url: SITE.aroundhomeOriginUrl,
         cross_selling: false,
         door_to_door: false,
       },
