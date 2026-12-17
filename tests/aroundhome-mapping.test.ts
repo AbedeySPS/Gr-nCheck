@@ -98,7 +98,7 @@ describe('Mapping', () => {
       city: 'Nürnberg',
       country_code: 'DE',
     });
-    expect(payload.inquiry.tracking.origin_url).toBe('https://www.grüncheck.de');
+    expect(payload.inquiry.tracking.origin_url).toBe('https://www.gruencheck.de');
     // Aroundhome-Berater sollen keine Punycode-Domain sehen.
     expect(JSON.stringify(payload)).not.toContain('xn--');
     expect(payload.inquiry).not.toHaveProperty('projekt_id');

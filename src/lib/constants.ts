@@ -5,8 +5,14 @@ export const SITE = {
   industry: 'Vergleichsportal für Solaranlagen, Wärmepumpen und Energieberatung',
   city: 'Deutschland',
   url: 'https://www.xn--grncheck-75a.de',
-  /** Lesbare Unicode-Domain für Partner (z. B. Aroundhome-Ursprungs-URL). */
+  /** Lesbare Unicode-Domain für Partner. */
   displayUrl: 'https://www.grüncheck.de',
+  /**
+   * Kennung für die Aroundhome-Ursprungs-URL. ASCII-Schreibweise ohne Umlaut,
+   * weil Aroundhome Umlaute in origin_url nicht übernimmt (Mail 17.12.2026).
+   * Dient nur als Herkunftskennung pro Lead, die Domain gehört GrünCheck nicht.
+   */
+  aroundhomeOriginUrl: 'https://www.gruencheck.de',
   email: 'info@grüncheck.de',
 } as const;
 
