@@ -1,0 +1,38 @@
+# Dependabot: öffnet PRs für Sicherheits-Updates (sobald ein Alert auftaucht)
+# und einmal pro Woche gebündelte Versions-Updates.
+# Patch-/Minor-PRs werden von .github/workflows/dependabot-automerge.yml
+# nach grüner Prüfung automatisch gemergt; Major-Updates bleiben zur Durchsicht offen.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 10
+    labels: [dependencies, security]
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: Europe/Berlin
+    labels: [dependencies]
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions:
+        patterns: ["*"]

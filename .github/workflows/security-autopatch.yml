@@ -1,0 +1,131 @@
+# Täglicher Sicherheits-Job: liest die bekannten Schwachstellen (npm audit nutzt
+# dieselbe GitHub-Advisory-Datenbank wie die Dependabot-Alerts), patcht sie mit
+# `npm audit fix` (nie --force, also keine Major-Sprünge), prüft Typen, Tests und
+# Build und öffnet dann einen PR, der direkt gemergt wird.
+# Was sich ohne Major-Update nicht beheben lässt, landet als Issue zur Durchsicht.
+#
+# Auto-Merge abschalten: Repo-Variable AUTOPATCH_AUTOMERGE=false setzen
+# (Settings → Secrets and variables → Actions → Variables). Dann bleibt der PR offen.
+name: Security Autopatch
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # täglich 03:00 UTC (04:00/05:00 Uhr deutscher Zeit)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: security-autopatch
+  cancel-in-progress: false
+
+jobs:
+  autopatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: automation/security-autopatch
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-fund
+
+      - name: Schwachstellen lesen
+        id: before
+        run: |
+          npm audit --json > audit-before.json || true
+          count=$(node -e 'const a=require("./audit-before.json");console.log(Object.keys(a.vulnerabilities||{}).length)')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "Betroffene Pakete vor dem Patch: $count"
+
+      - name: Patchen (npm audit fix, ohne --force)
+        if: steps.before.outputs.count != '0'
+        run: npm audit fix --no-fund || true
+
+      - name: Ergebnis auswerten
+        id: after
+        run: |
+          npm audit --json > audit-after.json || true
+          node <<'JS' > remaining.md
+          const a = require("./audit-after.json");
+          const rows = Object.entries(a.vulnerabilities || {}).map(([name, v]) => {
+            const via = v.via.filter(x => typeof x === "object").map(x => `[${x.title}](${x.url})`);
+            const fix = v.fixAvailable === false ? "kein Fix" :
+              v.fixAvailable === true ? "Fix verfügbar" :
+              `nur über ${v.fixAvailable.name}@${v.fixAvailable.version}${v.fixAvailable.isSemVerMajor ? " (Major)" : ""}`;
+            return `| \`${name}\` | ${v.severity} | ${v.range} | ${fix} | ${via.join("<br>") || "über " + v.via.join(", ")} |`;
+          });
+          if (rows.length) {
+            console.log("| Paket | Schwere | Betroffen | Fix | Advisory |\n|---|---|---|---|---|");
+            console.log(rows.join("\n"));
+          }
+          JS
+          remaining=$(node -e 'const a=require("./audit-after.json");console.log(Object.keys(a.vulnerabilities||{}).length)')
+          echo "remaining=$remaining" >> "$GITHUB_OUTPUT"
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f audit-before.json audit-after.json
+
+      - name: Prüfen (Typen, Tests, Build)
+        if: steps.after.outputs.changed == 'true'
+        run: |
+          npm run check
+          npm test
+          npm run build
+
+      - name: PR öffnen
+        id: pr
+        if: steps.after.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: ${{ env.BRANCH }}
+          delete-branch: true
+          add-paths: |
+            package.json
+            package-lock.json
+          commit-message: "fix(deps): Sicherheitslücken automatisch gepatcht (npm audit fix)"
+          title: "fix(deps): Sicherheitslücken automatisch gepatcht"
+          labels: security, dependencies
+          body: |
+            Automatisch erstellt vom Workflow **Security Autopatch**.
+
+            - Betroffene Pakete vorher: ${{ steps.before.outputs.count }}
+            - Danach: ${{ steps.after.outputs.remaining }}
+            - `npm run check`, `npm test` und `npm run build` sind in diesem Lauf grün durchgelaufen.
+
+            Nur `npm audit fix` ohne `--force`, also keine Major-Updates.
+
+      - name: Mergen
+        if: steps.pr.outputs.pull-request-number != '' && vars.AUTOPATCH_AUTOMERGE != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge "${{ steps.pr.outputs.pull-request-number }}" --squash --delete-branch --repo "$GITHUB_REPOSITORY"
+
+      - name: Issue für Reste, die nicht automatisch gehen
+        if: steps.after.outputs.remaining != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Sicherheitslücken, die nicht automatisch gepatcht werden konnten"
+          {
+            echo "Der Workflow **Security Autopatch** konnte diese Schwachstellen nicht ohne Major-Update oder Override beheben."
+            echo "Lauf: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            cat remaining.md
+          } > issue.md
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --body-file issue.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue.md --label security || \
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file issue.md
+          fi
