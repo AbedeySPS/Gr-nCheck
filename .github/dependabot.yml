@@ -12,6 +12,11 @@ updates:
       time: "05:00"
       timezone: Europe/Berlin
     open-pull-requests-limit: 10
+    ignore:
+      # TypeScript 7 (nativer Compiler) bricht `npm ci`: @astrojs/check verlangt
+      # typescript ^5 || ^6. Wieder freigeben, sobald @astrojs/check TS 7 unterstützt.
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
     labels: [dependencies, security]
     commit-message:
       prefix: "chore(deps)"
