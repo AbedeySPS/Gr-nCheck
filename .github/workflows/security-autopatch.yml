@@ -29,8 +29,8 @@ jobs:
     env:
       BRANCH: automation/security-autopatch
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -85,7 +85,7 @@ jobs:
       - name: PR öffnen
         id: pr
         if: steps.after.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: ${{ env.BRANCH }}
           delete-branch: true
