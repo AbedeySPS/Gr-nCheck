@@ -122,7 +122,7 @@ Seiten — siehe lokale `TODO.md`.
   Reste, die nur per Major-Update gingen, landen als Issue. Dependabot-PRs
   (Patch/Minor) mergt `dependabot-automerge.yml` nach grüner Prüfung.
   Abschalten des Auto-Merge: Repo-Variable `AUTOPATCH_AUTOMERGE=false`.
-- `overrides` in `package.json`: `tar` (über @vercel/nft → node-pre-gyp) und
-  `css-what` (über astro → svgo → css-select) sind auf gepatchte Versionen
+- `overrides` in `package.json`: `tar` (über @vercel/nft → node-pre-gyp),
+  `css-what` und `domutils` (beide über astro → svgo → css-select) sind auf gepatchte Versionen
   gezwungen, weil die Elternpakete noch alte Bereiche verlangen. Entfernen,
   sobald die Eltern nachziehen.
