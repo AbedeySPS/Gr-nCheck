@@ -4,6 +4,7 @@ import solarImage from '../../assets/startseite-solar-service-bg.webp';
 import heatPumpImage from '../../assets/startseite-waermepumpe-service-bg.webp';
 import consultingImage from '../../assets/startseite-energieberatung-service-bg.webp';
 import Icon from './Icon.astro';
+import AiLabel from './AiLabel.astro';
 import QuickRequest from '../react/QuickRequest';
 import type { IconName } from '../../lib/icons';
 
@@ -100,9 +101,10 @@ const solutions: Solution[] = [
               </span>
               {s.label}
             </span>
-            <h3 class="absolute inset-x-5 bottom-4 text-2xl font-extrabold leading-tight tracking-tight text-white text-balance">
+            <h3 class="absolute inset-x-5 bottom-11 text-2xl font-extrabold leading-tight tracking-tight text-white text-balance">
               {s.headline}
             </h3>
+            <AiLabel />
           </div>
 
           <div class="flex flex-1 flex-col p-6">

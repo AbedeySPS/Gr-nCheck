@@ -160,14 +160,17 @@ export const FAQ_ITEMS = [
 // ── How it works steps ──
 export const STEPS = [
   {
+    icon: 'form',
     title: 'Anfrage ausfüllen',
     description: 'Wählen Sie zwischen Solaranlage, Wärmepumpe und Energieberatung. Dann folgen Fragen zu Haus, Vorhaben und Ihrer Person.',
   },
   {
+    icon: 'send',
     title: 'Anfrage wird vermittelt',
     description: 'Ihre Anfrage geht an mehrere passende Fachbetriebe aus Ihrer Region.',
   },
   {
+    icon: 'craftsman',
     title: 'Betriebe melden sich',
     description: 'Schon am nächsten Tag kann sich ein Fachbetrieb bei Ihnen melden. Sie vergleichen die Angebote und entscheiden allein.',
   },

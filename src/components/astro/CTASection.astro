@@ -4,6 +4,7 @@ import solarImage from '../../assets/startseite-solar-service-bg.webp';
 import heatPumpImage from '../../assets/startseite-waermepumpe-service-bg.webp';
 import consultingImage from '../../assets/startseite-energieberatung-service-bg.webp';
 import Icon from './Icon.astro';
+import AiLabel from './AiLabel.astro';
 import QuickRequest from '../react/QuickRequest';
 
 const strip = [
@@ -41,15 +42,18 @@ const strip = [
     <div class="card-offset-lg hidden overflow-hidden reveal reveal-delay-1 lg:block">
       <div class="grid h-36 grid-cols-3 gap-1 bg-white" aria-hidden="true">
         {strip.map(img => (
-          <Picture
-            src={img.src}
-            formats={['avif', 'webp']}
-            widths={[240, 400]}
-            sizes="160px"
-            alt=""
-            class:list={['h-full w-full object-cover', img.position]}
-            loading="lazy"
-          />
+          <div class="relative h-36 overflow-hidden">
+            <Picture
+              src={img.src}
+              formats={['avif', 'webp']}
+              widths={[240, 400]}
+              sizes="160px"
+              alt=""
+              class:list={['h-full w-full object-cover', img.position]}
+              loading="lazy"
+            />
+            <AiLabel class="bottom-2! right-2!" />
+          </div>
         ))}
       </div>
       <div class="p-6 sm:p-8">

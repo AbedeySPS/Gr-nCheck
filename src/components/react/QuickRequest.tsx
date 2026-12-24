@@ -138,7 +138,7 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
   // ── Hero ──────────────────────────────────────────────────────────────────
   if (variant === 'hero') {
     return (
-      <form action="/anfrage" method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 sm:p-6 lg:p-7" aria-label="Schnellanfrage">
+      <form action="/anfrage" method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 shadow-[8px_8px_0_var(--color-sun)]! sm:p-6 md:shadow-[14px_14px_0_var(--color-sun)]! lg:p-7" aria-label="Schnellanfrage">
         <fieldset>
           <legend className="mb-3 flex items-center gap-2.5 text-base font-semibold text-ink">
             <StepBadge n={1} /> Was suchen Sie?
@@ -186,7 +186,7 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
               />
               {plzCheck}
             </div>
-            <button type="submit" className="btn-primary h-14 px-4! text-base sm:text-lg">
+            <button type="submit" className="btn-primary h-14 px-4! text-base shadow-[5px_5px_0_var(--color-signal)]! hover:shadow-[6px_6px_0_var(--color-signal)]! sm:text-lg">
               {SUBMIT_LABEL.hero}
               <Icon name="arrow" className="h-5 w-5" strokeWidth={2.5} />
             </button>

@@ -4,6 +4,7 @@ export const prerender = true;
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
+import AiLabel from '../components/astro/AiLabel.astro';
 import Footer from '../components/astro/Footer.astro';
 import FAQ from '../components/react/FAQ';
 import Icon from '../components/astro/Icon.astro';
@@ -136,6 +137,7 @@ const leistungen = [
           </div>
 
           <div class="reveal reveal-delay-1 pr-2 pb-2 md:pr-3.5 md:pb-3.5">
+            <div class="relative">
             <Image
               src={energieberatungBringt}
               alt="Energieberater bespricht Ergebnisse mit einem Ehepaar"
@@ -144,6 +146,8 @@ const leistungen = [
               quality={80}
               class="aspect-[4/3] min-h-[320px] w-full rounded-[1.5rem] object-cover shadow-[8px_8px_0_var(--color-signal)] md:shadow-[14px_14px_0_var(--color-signal)]"
             />
+            <AiLabel />
+            </div>
           </div>
         </div>
       </div>

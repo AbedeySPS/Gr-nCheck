@@ -3,30 +3,32 @@ import { Picture } from 'astro:assets';
 import roofImage from '../../assets/PV-Bereich.jpg';
 import advantagesImage from '../../assets/energieberatung-bringt.png';
 import Icon from './Icon.astro';
+import AiLabel from './AiLabel.astro';
 import CarouselControls from './CarouselControls.astro';
 import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
 ---
 
 <section id="wie-es-funktioniert" class="relative bg-gradient-to-b from-white to-mint/60" aria-labelledby="schritte-titel">
 
-  <!-- Kopf + Schritte. Das Foto-Band reicht auf dem Handy bis unter die
+  <!-- Kopf + Schritte. Handy: oben freier Platz, damit der Monteur im Foto zu sehen ist. Das Foto-Band reicht auf dem Handy bis unter die
        Karussell-Punkte, ab md nur hinter Überschrift und obere Kartenhälfte. -->
   <div class="relative">
     <div class="absolute inset-0 overflow-hidden md:bottom-auto md:h-[22rem]" aria-hidden="true">
       <Picture
         src={roofImage}
         formats={['avif', 'webp']}
-        widths={[768, 1280, 1920]}
-        sizes="100vw"
+        widths={[960, 1280, 1920, 2560, 3840]}
+        sizes="(min-width: 768px) 100vw, 250vw"
+        quality={80}
         alt=""
-        class="h-full w-full object-cover object-[center_35%] blur-[2px]"
+        class="absolute inset-x-0 bottom-0 h-[114%] w-full max-w-none object-cover object-[8%_center] md:static md:h-full md:object-[center_35%]"
         loading="lazy"
       />
       <div class="absolute inset-0 bg-brand/75 mix-blend-multiply"></div>
       <div class="absolute inset-0 bg-brand/35"></div>
     </div>
 
-    <div class="relative mx-auto max-w-5xl px-6 pb-8 pt-14 md:pb-0 md:pt-24">
+    <div class="relative mx-auto max-w-5xl px-6 pb-8 pt-48 md:pb-0 md:pt-24">
       <div class="reveal">
         <h2 id="schritte-titel" class="text-3xl font-extrabold tracking-tight text-white md:text-[2.5rem] md:leading-tight">
           In 3 Schritten zum passenden Fachbetrieb
@@ -41,12 +43,16 @@ import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
         <ol
           data-carousel-track
           aria-label="Die drei Schritte"
-          class="no-scrollbar relative -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 focus-visible:outline-signal md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+          class="no-scrollbar relative -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 pt-7 focus-visible:outline-signal md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-3"
         >
           {STEPS.map((step, i) => (
-            <li class="card-offset shrink-0 basis-[84%] snap-start p-5 md:basis-auto md:p-7">
-              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-lg font-bold text-white md:h-11 md:w-11" aria-hidden="true">
-                {i + 1}
+            <li class="card-offset relative shadow-[8px_8px_0_var(--color-brand)]! shrink-0 basis-[84%] snap-start p-5 pt-10 text-center md:basis-auto md:p-7 md:pt-12">
+              <!-- Ragt halb über die Kartenkante; weißer Ring trennt vom grünen Foto -->
+              <span class="absolute left-1/2 top-0 inline-flex h-10 -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full bg-brand px-4 text-base font-bold text-white ring-4 ring-white md:h-11 md:px-5 md:text-lg">
+                Schritt {i + 1}
+              </span>
+              <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-mint text-brand md:h-16 md:w-16">
+                <Icon name={step.icon} class="h-8 w-8 md:h-9 md:w-9" strokeWidth={1.75} />
               </span>
               <h3 class="mt-4 text-xl font-bold tracking-tight text-ink md:mt-5">{step.title}</h3>
               <p class="mt-2 text-base leading-relaxed text-zinc-600">{step.description}</p>
@@ -67,7 +73,7 @@ import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
         <ul class="mt-5 space-y-3.5">
           {HOME_ADVANTAGES.map(item => (
             <li class="flex items-center gap-4 rounded-2xl border-2 border-signal bg-white px-4 py-3">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-white" aria-hidden="true">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sun text-white" aria-hidden="true">
                 <Icon name="check" class="h-5 w-5" strokeWidth={3} />
               </span>
               <span>
@@ -77,22 +83,23 @@ import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
             </li>
           ))}
         </ul>
-        <a href="/anfrage" data-cta-quelle="startseite-vorteile" data-cta-scroll class="btn-primary mt-9 w-full sm:w-auto">
+        <a href="/anfrage" data-cta-quelle="startseite-vorteile" data-cta-scroll class="btn-primary mt-9 w-full shadow-[5px_5px_0_var(--color-signal)]! hover:shadow-[6px_6px_0_var(--color-signal)]! sm:w-auto">
           Kostenlos Angebote anfordern
           <Icon name="arrow" class="h-5 w-5" strokeWidth={2.5} />
         </a>
       </div>
 
-      <div class="reveal reveal-delay-1">
+      <div class="relative reveal reveal-delay-1">
         <Picture
           src={advantagesImage}
           formats={['avif', 'webp']}
           widths={[480, 768, 1024]}
           sizes="(min-width: 1024px) 460px, 100vw"
           alt="Energieberater bespricht mit einem Ehepaar am Küchentisch die Sanierung ihres Hauses"
-          class="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[14px_14px_0_var(--color-signal)]"
+          class="aspect-[4/3] w-full rounded-[1.5rem] object-cover shadow-[14px_14px_0_var(--color-sun)]"
           loading="lazy"
         />
+        <AiLabel />
       </div>
     </div>
 

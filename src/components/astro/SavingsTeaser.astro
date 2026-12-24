@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
-import familyImage from '../../assets/einsparrechner-familie.webp';
+import familyImage from '../../assets/einsparrechner-familie-scharf.webp';
 import Icon from './Icon.astro';
+import AiLabel from './AiLabel.astro';
 import CarouselControls from './CarouselControls.astro';
 import type { IconName } from '../../lib/icons';
 
@@ -74,15 +75,19 @@ const teasers: Teaser[] = [
         ))}
       </ul>
 
-      <Picture
-        src={familyImage}
-        formats={['avif', 'webp']}
-        widths={[480, 640, 860]}
-        sizes="(min-width: 1024px) 430px, 100vw"
-        alt="Familie rechnet am Küchentisch mit Taschenrechner und Laptop ihre Energiekosten durch"
-        class="mt-10 aspect-[5/4] w-full rounded-[1.5rem] object-cover shadow-[10px_10px_0_var(--color-signal)]"
-        loading="lazy"
-      />
+      <div class="relative mt-10">
+        <Picture
+          src={familyImage}
+          formats={['avif', 'webp']}
+          widths={[640, 860, 1100, 1400, 2048]}
+          sizes="(min-width: 1024px) 700px, 100vw"
+          quality={82}
+          alt="Familie rechnet am Küchentisch mit Taschenrechner und Laptop ihre Energiekosten durch"
+          class="aspect-[5/4] w-full rounded-[1.5rem] object-cover shadow-[10px_10px_0_var(--color-signal)]"
+          loading="lazy"
+        />
+        <AiLabel />
+      </div>
     </div>
 
     <!-- Rechner-Karten: Handy = Wisch-Karussell (unter dem Foto), ab md untereinander -->
