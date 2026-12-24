@@ -212,6 +212,7 @@ const leistungen = [
       <div class="mx-auto max-w-7xl">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div class="reveal order-2 pr-2 pb-2 md:pr-3.5 md:pb-3.5 lg:order-1">
+            <div class="relative">
             <Image
               src={energieberatungKosten}
               alt="Thermografie-Kamera zur Prüfung der Gebäudehülle"
@@ -220,6 +221,8 @@ const leistungen = [
               quality={80}
               class="aspect-[4/3] min-h-[320px] w-full rounded-[1.5rem] object-cover shadow-[8px_8px_0_var(--color-signal)] md:shadow-[14px_14px_0_var(--color-signal)]"
             />
+            <AiLabel />
+            </div>
           </div>
 
           <div class="reveal reveal-delay-1 order-1 lg:order-2">
