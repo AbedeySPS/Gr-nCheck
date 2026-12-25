@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import foto from '../../assets/vertrauen-waermepumpe.jpg';
+import Icon from './Icon.astro';
+import AiLabel from './AiLabel.astro';
+
+const PUNKTE = [
+  { icon: 'search' as const, titel: 'Keine lange Suche', text: 'Wir vermitteln Ihre Anfrage an Fachbetriebe aus Ihrer Region.' },
+  { icon: 'shield' as const, titel: 'Ihre Daten, Ihre Wahl', text: 'An Partner geht Ihre Anfrage nur, wenn Sie zustimmen.' },
+  { icon: 'waves' as const, titel: 'Keine Angebotsflut', text: 'Ihre Anfrage geht nicht wahllos raus, sondern nur an passende Betriebe.' },
+  { icon: 'yesno' as const, titel: 'Ohne Verpflichtung', text: 'Ein Nein ist völlig in Ordnung.' },
+];
+---
+
+<section class="bg-white px-6 py-14 md:py-24" aria-labelledby="vertrauen-titel">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <div>
+      <h2 id="vertrauen-titel" class="text-3xl font-extrabold leading-[1.15] tracking-tight text-ink md:text-[2.5rem] lg:text-[2.75rem] xl:text-[3.25rem]">
+        Sie müssen nicht <br class="hidden lg:block" />mehr suchen.
+        <span class="block text-brand">Wir übernehmen das.</span>
+      </h2>
+      <ul class="mt-4">
+        {PUNKTE.map((p) => (
+          <li class="mt-6 flex items-start gap-4">
+            <Icon name={p.icon} class="h-12 w-12 shrink-0 text-brand" strokeWidth={2.3} />
+            <div>
+              <h3 class="text-xl font-bold text-ink">{p.titel}</h3>
+              <p class="mt-1 text-lg leading-relaxed text-zinc-600">{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="relative mr-2.5 overflow-hidden rounded-3xl shadow-[10px_10px_0_var(--color-sun)]">
+      <Picture
+        src={foto}
+        formats={['avif', 'webp']}
+        widths={[480, 768, 1086]}
+        sizes="(min-width: 1024px) 546px, 100vw"
+        alt="Vater und Tochter sehen zu, wie ein Handwerker eine Wärmepumpe am Haus anschließt"
+        class="block h-auto w-full"
+        loading="lazy"
+      />
+      <AiLabel />
+    </div>
+  </div>
+</section>

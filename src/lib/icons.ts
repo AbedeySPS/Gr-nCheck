@@ -12,6 +12,15 @@ export const ICONS = {
   /** Haus mit Haken (Energieberatung) */
   consulting:
     '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="m9 14.5 2.2 2.2L15.5 12"/>',
+  search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/><path stroke-width="1.6" d="M6.9 11.3a3.7 3.7 0 0 0 2.8 2.8"/>',
+  shield:
+    '<path d="M12 2.8 20 6v5.5c0 4.8-3.2 8-8 9.7-4.8-1.7-8-4.9-8-9.7V6z"/><path d="m8.5 11.8 2.5 2.5 4.6-4.8"/>',
+  /** große und kleine Welle (keine Angebotsflut) */
+  waves:
+    '<path d="M1.500 14.500c3-.3 3.8-2 5.200-4.500C8.300 7 10 5 12.800 5c2.400 0 3.900 1.500 3.900 3.500-1.400-.9-3.600-.4-3.600 1.800 0 1.700 1.300 2.700 2.900 2.700 1.600 0 2.300-1 3.400-1.900 1.100-.9 2.600-.9 3.3.4-1.100-.3-2.200.2-2.200 1.300 0 .9.8 1.600 2 1.600M1.500 19.500q2.600-2 5.250 0t5.250 0 5.250 0 5.250 0"/>',
+  /** Haken im Kreis / Kreuz im Kreis (Ja oder Nein), 45°-Strich, spiegelgleich */
+  yesno:
+    '<circle stroke-width="1.6" cx="6.7" cy="6.7" r="3.9"/><circle stroke-width="1.6" cx="17.3" cy="17.3" r="3.9"/><path d="M19 5 5 19"/><path stroke-width="1.3" d="m5 6.8 1.2 1.2 2.3-2.4M15.9 15.9l2.8 2.8M18.7 15.9l-2.8 2.8"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>',
