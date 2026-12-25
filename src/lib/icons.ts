@@ -3,9 +3,9 @@
 // (dangerouslySetInnerHTML) dieselben Formen nutzen. Inhalt ist statisch.
 
 export const ICONS = {
-  /** Solarmodul mit Sonne */
+  /** Drei Solarmodule hintereinander mit Stromspeicher */
   solar:
-    '<circle cx="7.5" cy="5" r="1.8"/><path d="M7.5 1.2v.6M3.7 5h.6M10.7 5h.6M4.8 2.3l.4.4M10.2 2.3l-.4.4"/><path d="M6 10.5h14l-2 9H4z"/><path d="M5 15h14M10.7 10.5l-1.4 9M15.3 10.5l-1.4 9"/>',
+    '<path stroke-width="1.4" d="M8 0.8L15.2 2.8L15.2 10.55M14.5 16.61L13.4 16.3M8 3.44L8 0.8M4.8 4L12 6L12 20L10.2 19.5M4.8 6.64L4.8 4M1.6 7.2L8.8 9.2L8.8 23.2L1.6 21.2L1.6 7.2"/><path stroke-width=".85" d="M11.6 1.8L11.6 4.44M13.4 6.97L15.2 7.47M13.4 11.63L14.5 11.94M8.4 5L8.4 7.64M10.2 10.17L12 10.67M10.2 14.83L12 15.33M5.2 8.2L5.2 22.2M1.6 11.87L8.8 13.87M1.6 16.53L8.8 18.53"/><rect stroke-width="1.4" x="15.5" y="11.5" width="7" height="11.5" rx="1.2"/><path stroke-width="1.4" d="M18 10.2h2"/><path fill="#fa8a23" stroke="#fa8a23" stroke-width=".5" d="M19.6 13.85L17.3 17.85H19L18.4 20.65L20.7 16.65H19Z"/>',
   /** Wärmepumpe (Außengerät mit Ventilator) */
   heatpump:
     '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9.5" cy="12" r="4"/><path d="M9.5 12V8.5M9.5 12l3 1.7M9.5 12l-3 1.7"/><path d="M16.5 9H19M16.5 12H19M16.5 15H19"/><path d="M6 19v1.5M18 19v1.5"/>',
