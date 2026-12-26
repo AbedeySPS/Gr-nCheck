@@ -268,7 +268,7 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
           </button>
         </div>
         {errorNode}
-        <p className="mt-5 text-sm text-white/85">
+        <p className="mt-5 text-sm text-white">
           Hier wird noch nichts gesendet. Erst im nächsten Schritt geben Sie Ihre Daten ein und entscheiden selbst über die Weitergabe an Partner. Details in der{' '}
           <a href="/datenschutz" className="underline underline-offset-2 hover:text-white">Datenschutzerklärung</a>.
         </p>
