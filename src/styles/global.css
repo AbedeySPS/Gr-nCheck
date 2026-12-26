@@ -130,7 +130,7 @@ h1, h2, h3 {
 @utility card-offset {
   background-color: #fff;
   border-radius: 1.25rem;
-  box-shadow: 8px 8px 0 var(--color-signal);
+  box-shadow: 8px 8px 0 var(--card-shadow, var(--color-signal));
 }
 
 @utility card-offset-lg {
@@ -158,14 +158,14 @@ h1, h2, h3 {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.25rem;
-  box-shadow: 5px 5px 0 var(--color-sun);
+  box-shadow: 5px 5px 0 var(--btn-shadow, var(--color-sun));
   transition: background-color 150ms var(--ease-snappy), transform 120ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy);
 
   @media (hover: hover) {
     &:hover {
       background-color: var(--color-brand-deep);
       transform: translateY(-2px);
-      box-shadow: 6px 6px 0 var(--color-sun);
+      box-shadow: 6px 6px 0 var(--btn-shadow, var(--color-sun));
     }
   }
   &:active {

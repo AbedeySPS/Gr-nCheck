@@ -121,7 +121,7 @@ export default function CookieBanner() {
       role="dialog"
       aria-label="Cookie-Einstellungen"
     >
-      <div className="card-offset mx-auto max-h-[calc(100dvh-2rem)] max-w-2xl overflow-y-auto border border-zinc-200">
+      <div className="card-offset [--card-shadow:var(--color-sun)] mx-auto max-h-[calc(100dvh-2rem)] max-w-2xl overflow-y-auto border border-zinc-200">
 
         {!showCustom ? (
           /* ── Default Banner ─────────────────────────────── */
@@ -147,14 +147,14 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="btn-primary flex-1"
+                className="btn-primary flex-1 [--btn-shadow:var(--color-signal)]"
               >
                 Alle akzeptieren
               </button>
               <button
                 type="button"
                 onClick={handleRejectAll}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand shadow-[5px_5px_0_var(--color-sun)] transition-colors hover:bg-mint active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_var(--color-sun)]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand shadow-[5px_5px_0_var(--color-signal)] transition-colors hover:bg-mint active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_var(--color-signal)]"
               >
                 Nur notwendige
               </button>
@@ -226,14 +226,14 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={handleSaveCustom}
-                className="btn-primary flex-1"
+                className="btn-primary flex-1 [--btn-shadow:var(--color-signal)]"
               >
                 Einstellungen speichern
               </button>
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand shadow-[5px_5px_0_var(--color-sun)] transition-colors hover:bg-mint active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_var(--color-sun)]"
+                className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand shadow-[5px_5px_0_var(--color-signal)] transition-colors hover:bg-mint active:translate-x-[3px] active:translate-y-[3px] active:shadow-[2px_2px_0_var(--color-signal)]"
               >
                 Alle akzeptieren
               </button>
