@@ -225,7 +225,7 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
                   className={`flex cursor-pointer items-center gap-4 rounded-2xl border-[3px] bg-white px-4 py-4 transition-[border-color,box-shadow] duration-150 ease-snappy md:py-5 ${
                     checked
                       ? 'border-sun shadow-[6px_6px_0_var(--color-sun)]'
-                      : 'border-white shadow-[6px_6px_0_var(--color-brand-deep)] hover:border-sun/50'
+                      : 'border-white shadow-[6px_6px_0_var(--color-sun)] hover:border-sun/50'
                   } has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-white`}
                 >
                   <input
@@ -253,7 +253,7 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
         </fieldset>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-[1fr_auto] md:gap-6">
-          <label htmlFor={`${uid}-plz`} className={`field-box relative pr-12 ${plzError ? 'border-red-500!' : ''}`}>
+          <label htmlFor={`${uid}-plz`} className={`field-box relative pr-12 shadow-[6px_6px_0_var(--color-sun)]! ${plzError ? 'border-red-500!' : ''}`}>
             <span className="block text-xs font-medium text-zinc-500">Wo?</span>
             <input
               {...plzInputProps}
@@ -262,7 +262,7 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
             />
             {plzCheck}
           </label>
-          <button type="submit" className="btn-sun md:min-w-[17rem]">
+          <button type="submit" className="btn-band md:min-w-[17rem]">
             {SUBMIT_LABEL.band}
             <Icon name="arrow" className="h-6 w-6" strokeWidth={2.5} />
           </button>

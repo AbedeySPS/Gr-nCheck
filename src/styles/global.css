@@ -294,3 +294,30 @@ h1, h2, h3 {
   width: 1.5rem;
   opacity: 1;
 }
+
+/* Button im grünen Band "Direkt anfragen": Weiß auf Grün (Kontrast 5,5 : 1). */
+@utility btn-band {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 1rem 2rem;
+  border: 2px solid #fff;
+  border-radius: 0.75rem;
+  background-color: var(--color-brand);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  box-shadow: 6px 6px 0 var(--color-signal);
+  transition: background-color 150ms var(--ease-snappy), transform 120ms var(--ease-snappy);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-brand-deep);
+    }
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+}
