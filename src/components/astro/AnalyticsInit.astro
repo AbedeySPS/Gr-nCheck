@@ -19,7 +19,7 @@
   function bootAnalytics() {
     import('../../lib/analytics').then(({ pushDataLayer, DL_EVENTS, updateConsentMode, getConsentPrefs }) => {
       // Beim Seitenload: gespeicherten Consent an GTM/Google Ads melden.
-      // Der Default (alles "denied") steht im BaseLayout vor dem GTM-Snippet.
+      // Der Default (alles "denied") steht im BaseLayout.
       // Für Erstbesucher meldet der Cookie-Banner selbst und synchron —
       // dieser Aufruf deckt wiederkehrende Besucher ab.
       updateConsentMode(getConsentPrefs());
