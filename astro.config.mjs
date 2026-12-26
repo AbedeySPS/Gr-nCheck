@@ -12,7 +12,7 @@ export default defineConfig({
     maxDuration: 60,
     // Feinere Bildbreiten fürs Handy und AVIF als kleineres Format.
     imagesConfig: {
-      sizes: [384, 480, 640, 750, 828, 960, 1080, 1200, 1380, 1920, 2048, 2560, 3840],
+      sizes: [240, 384, 400, 480, 640, 750, 768, 800, 828, 860, 960, 1024, 1080, 1086, 1100, 1200, 1380, 1400, 1920, 2048, 2560, 3840],
       domains: [],
       formats: ['image/avif', 'image/webp'],
     },
