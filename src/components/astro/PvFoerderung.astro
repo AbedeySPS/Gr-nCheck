@@ -3,7 +3,13 @@
 import Icon from './Icon.astro';
 
 interface Punkt {
+  /** Fester Text vor der Zahl */
+  vor?: string;
   wert: string;
+  /** Startwert der Animation, siehe src/scripts/pv-animationen.ts */
+  von: number;
+  dauer?: number;
+  blaettern?: boolean;
   titel: string;
   text: string;
 }
@@ -11,21 +17,29 @@ interface Punkt {
 const punkte: Punkt[] = [
   {
     wert: '0 %',
+    von: 19, // normaler Mehrwertsteuersatz
     titel: 'Mehrwertsteuer beim Kauf',
     text: 'Gilt für Module, Wechselrichter, Speicher und Montage, bei Anlagen bis 30 kWp am Wohnhaus.',
   },
   {
     wert: '0 €',
+    // Größenordnung statt Fantasiewert: 440 € Vergütung aus der Beispielrechnung, bei 35 % Steuersatz rund 150 €
+    von: 150,
     titel: 'Einkommensteuer auf Ihren Solarstrom',
     text: 'Bis 30 kWp am Einfamilienhaus bleiben die Einnahmen aus der Anlage steuerfrei.',
   },
   {
     wert: '7 Cent',
+    von: 1,
     titel: 'Vergütung je Kilowattstunde',
     text: 'So sieht es das Gesetz für neue Anlagen bis 20 kWp mit Start 2027 oder 2028 vor, 20 Jahre lang.',
   },
   {
-    wert: 'KfW 270',
+    vor: 'KfW',
+    wert: '270',
+    von: 265,
+    dauer: 1500,
+    blaettern: true,
     titel: 'Kredit für Anlage und Speicher',
     text: 'Bis zu 100 % der Kosten lassen sich finanzieren. Der Antrag läuft über Ihre Bank.',
   },
@@ -52,7 +66,9 @@ const quellen = [
     <ul class="mr-2 grid gap-6 sm:grid-cols-2 md:mr-3 md:gap-8">
       {punkte.map((p) => (
         <li class="rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px_8px_0_var(--color-signal)] md:p-6 md:shadow-[12px_12px_0_var(--color-signal)]">
-          <p class="text-[1.75rem] font-extrabold leading-tight tracking-tight text-brand">{p.wert}</p>
+          <p class="text-[1.75rem] font-extrabold leading-tight tracking-tight tabular-nums text-brand">
+            {p.vor && `${p.vor} `}<span class="inline-block whitespace-nowrap" data-lauf data-von={p.von} data-dauer={p.dauer} data-blaettern={p.blaettern}>{p.wert}</span>
+          </p>
           <h3 class="mt-1 text-base font-bold text-ink">{p.titel}</h3>
           <p class="mt-2 text-sm leading-relaxed text-zinc-700">{p.text}</p>
         </li>

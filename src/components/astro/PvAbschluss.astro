@@ -5,15 +5,17 @@ import QuickRequest from '../react/QuickRequest';
 interface Props {
   /** Herkunft für die Auswertung, siehe QuickRequest */
   quelle: string;
+  /** Oranger Strich fährt im Lesetempo unter der Überschrift entlang (src/scripts/pv-animationen.ts) */
+  zug?: boolean;
 }
 
-const { quelle } = Astro.props;
+const { quelle, zug = false } = Astro.props;
 ---
 
 <section class="overflow-hidden bg-brand px-6 py-16 md:py-20" aria-labelledby="abschluss-titel">
   <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_36rem] lg:gap-16">
     <div>
-      <h2 id="abschluss-titel" class="text-3xl font-extrabold leading-[1.12] tracking-tight text-white text-balance sm:text-4xl">
+      <h2 id="abschluss-titel" data-zug={zug ? 'neu' : undefined} class="relative isolate text-3xl font-extrabold leading-[1.12] tracking-tight text-white text-balance sm:text-4xl">
         <slot />
       </h2>
       <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-white sm:text-lg">

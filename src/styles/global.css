@@ -126,6 +126,54 @@ h1, h2, h3 {
   }
 }
 
+/* ── Einmalige Animationen der Photovoltaik-Unterseiten (src/scripts/pv-animationen.ts) ──
+   Der echte Wert bleibt im HTML und hält den Platz, der Zwischenwert liegt als ::after darüber. */
+[data-lauf] {
+  position: relative;
+}
+
+@media screen {
+  [data-jetzt] {
+    -webkit-text-fill-color: transparent;
+  }
+
+  [data-jetzt]::after {
+    content: attr(data-jetzt);
+    position: absolute;
+    inset: 0;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+[data-balken] rect {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* Strich, der wie ein Zug unter der Überschrift entlangfährt: Gleis = eine Textzeile */
+[data-zug='wartet'] .mark-sun {
+  background-size: 0 0.15em;
+}
+
+/* Schon vor dem Skript ausblenden, sonst blitzt der fertige Strich beim Laden kurz auf */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-zug='neu'] .mark-sun {
+    background-size: 0 0.15em;
+  }
+}
+
+.zug-gleis {
+  position: absolute;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.zug-gleis > span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-sun);
+}
+
 /* ── Karten mit versetztem Akzentgrün-Schatten ── */
 @utility card-offset {
   background-color: #fff;
