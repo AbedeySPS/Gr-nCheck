@@ -19,12 +19,13 @@ import { PLZ_PREFILL_KEY } from '../../lib/plz-prefill';
  *
  * Varianten (Design v12):
  * - `hero`: weiße Karte, nummerierte Schritte, Kacheln mit Icon oben
+ * - `solar`: wie `hero`, aber fest auf Photovoltaik (Kosten-Landingpage)
  * - `band`: auf Grün, Kacheln quer mit Radio-Punkt, oranger Absende-Button
  * - `card`: kompakte Karte mit Themen-Auswahlliste
  */
 
 
-type Variant = 'hero' | 'band' | 'card';
+type Variant = 'hero' | 'solar' | 'band' | 'card';
 
 interface Props {
   variant?: Variant;
@@ -50,6 +51,7 @@ const PLZ_ERROR = 'Bitte 5-stellige PLZ eingeben.';
 
 const SUBMIT_LABEL: Record<Variant, string> = {
   hero: 'Kostenlos Angebote anfordern',
+  solar: 'Kosten für mein Dach erfahren',
   band: 'Anfrage stellen',
   card: 'Anfrage stellen',
 };
@@ -136,46 +138,49 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
   );
 
   // ── Hero ──────────────────────────────────────────────────────────────────
-  if (variant === 'hero') {
+  if (variant === 'hero' || variant === 'solar') {
+    const solar = variant === 'solar';
     return (
-      <form action="/anfrage" method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 shadow-[8px_8px_0_var(--color-sun)]! sm:p-6 md:shadow-[14px_14px_0_var(--color-sun)]! lg:p-7" aria-label="Schnellanfrage">
-        <fieldset>
-          <legend className="mb-3 flex items-center gap-2.5 text-base font-semibold text-ink">
-            <StepBadge n={1} /> Was suchen Sie?
-          </legend>
-          <div className="grid grid-cols-3 gap-2 sm:gap-3">
-            {OPTIONS.map((o) => {
-              const checked = kategorie === o.id;
-              return (
-                <label
-                  key={o.id}
-                  className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-[1.5px] px-1 py-3.5 text-center transition-colors duration-150 ease-snappy sm:px-3 sm:py-4 ${
-                    checked ? 'border-brand bg-mint text-brand' : 'border-zinc-200 bg-white text-ink hover:border-brand/60'
-                  } has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-sun`}
-                >
-                  <input
-                    type="radio"
-                    name={`${uid}-kategorie`}
-                    value={o.id}
-                    checked={checked}
-                    onChange={() => setKategorie(o.id)}
-                    className="sr-only"
-                  />
-                  <Icon name={CATEGORY_ICONS[o.id]} className="h-7 w-7 shrink-0 text-brand" />
-                  <span className="max-w-full text-sm font-bold leading-tight sm:text-[1.05rem]">
-                    {o.heroLabel}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+      <form action={solar ? ANFRAGE_HREFS.photovoltaik : '/anfrage'} method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 shadow-[8px_8px_0_var(--color-sun)]! sm:p-6 md:shadow-[14px_14px_0_var(--color-sun)]! lg:p-7" aria-label="Schnellanfrage">
+        {!solar && (
+          <fieldset>
+            <legend className="mb-3 flex items-center gap-2.5 text-base font-semibold text-ink">
+              <StepBadge n={1} /> Was suchen Sie?
+            </legend>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              {OPTIONS.map((o) => {
+                const checked = kategorie === o.id;
+                return (
+                  <label
+                    key={o.id}
+                    className={`flex min-w-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-[1.5px] px-1 py-3.5 text-center transition-colors duration-150 ease-snappy sm:px-3 sm:py-4 ${
+                      checked ? 'border-brand bg-mint text-brand' : 'border-zinc-200 bg-white text-ink hover:border-brand/60'
+                    } has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-sun`}
+                  >
+                    <input
+                      type="radio"
+                      name={`${uid}-kategorie`}
+                      value={o.id}
+                      checked={checked}
+                      onChange={() => setKategorie(o.id)}
+                      className="sr-only"
+                    />
+                    <Icon name={CATEGORY_ICONS[o.id]} className="h-7 w-7 shrink-0 text-brand" />
+                    <span className="max-w-full text-sm font-bold leading-tight sm:text-[1.05rem]">
+                      {o.heroLabel}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
 
-        <div className="mt-6">
+        <div className={solar ? undefined : 'mt-6'}>
           <label htmlFor={`${uid}-plz`} className="mb-3 flex items-center gap-2.5 text-base font-semibold text-ink">
-            <StepBadge n={2} /> Wo steht Ihr Haus?
+            {!solar && <StepBadge n={2} />} Wo steht Ihr Haus?
           </label>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_2fr] sm:gap-4">
+          <div className={`grid grid-cols-1 gap-3 sm:gap-4 ${solar ? 'sm:grid-cols-[9.5rem_1fr]' : 'sm:grid-cols-[1fr_2fr]'}`}>
             <div className="relative">
               <input
                 {...plzInputProps}
@@ -187,8 +192,8 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
               {plzCheck}
             </div>
             <button type="submit" className="btn-primary h-14 px-4! text-base shadow-[5px_5px_0_var(--color-signal)]! hover:shadow-[6px_6px_0_var(--color-signal)]! sm:text-lg">
-              {SUBMIT_LABEL.hero}
-              <Icon name="arrow" className="h-5 w-5" strokeWidth={2.5} />
+              {SUBMIT_LABEL[variant]}
+              <Icon name="arrow" className={solar ? 'hidden h-5 w-5 sm:block' : 'h-5 w-5'} strokeWidth={2.5} />
             </button>
           </div>
           {errorNode}

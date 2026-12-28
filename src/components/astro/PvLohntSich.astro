@@ -1,0 +1,213 @@
+---
+/**
+ * „Lohnt sich das?“ — Beispielrechnung für /photovoltaik/kosten.
+ * Alle Annahmen stehen hier, die Beträge werden daraus berechnet.
+ */
+import { Image } from 'astro:assets';
+import AiLabel from './AiLabel.astro';
+import dachBild from '../../assets/solaranlage-dach-einfamilienhaus.webp';
+
+interface Fall {
+  label: string;
+  info: string;
+  eigenverbrauchKwh: number;
+}
+
+const PREIS = 17160;
+const ERTRAG_KWH = 9250;
+const STROMPREIS = 0.373;
+const STROMPREIS_NIEDRIG = 0.3;
+const PREISSTEIGERUNG = 0.03;
+const VERGUETUNG = 0.07;
+const BETRIEBSKOSTEN = 300;
+
+const haushalt: Fall = {
+  label: 'Nur Haushalt',
+  info: '4.000 kWh im Jahr',
+  eigenverbrauchKwh: 2960,
+};
+
+const faelle: Fall[] = [
+  haushalt,
+  {
+    // 9.000 kWh Gesamtverbrauch, davon 40 % vom eigenen Dach
+    label: 'Mit Wärmepumpe',
+    info: 'plus 5.000 kWh im Jahr',
+    eigenverbrauchKwh: 9000 * 0.4,
+  },
+  {
+    // Das Auto lädt zur Hälfte mit Solarstrom
+    label: 'Mit E\u2011Auto',
+    info: 'plus 2.000 kWh, 10.000\u00a0km',
+    eigenverbrauchKwh: haushalt.eigenverbrauchKwh + 2000 * 0.5,
+  },
+];
+
+const euro = (n: number) =>
+  `${(Math.round(n / 10) * 10).toLocaleString('de-DE', { useGrouping: 'always' })} €`;
+const einspeisung = (f: Fall) => ERTRAG_KWH - f.eigenverbrauchKwh;
+const vorteil = (f: Fall) =>
+  f.eigenverbrauchKwh * STROMPREIS + einspeisung(f) * VERGUETUNG - BETRIEBSKOSTEN;
+
+/** Jahre bis zur Amortisation. Steigung gilt für Strompreis und laufende Kosten, ab dem zweiten Jahr. */
+const jahre = (f: Fall, steigung = 0, startpreis = STROMPREIS): number => {
+  let offen = PREIS;
+  for (let jahr = 0; jahr < 40; jahr++) {
+    const faktor = (1 + steigung) ** jahr;
+    const plus =
+      f.eigenverbrauchKwh * startpreis * faktor +
+      einspeisung(f) * VERGUETUNG -
+      BETRIEBSKOSTEN * faktor;
+    if (plus >= offen) return Math.round(jahr + offen / plus);
+    offen -= plus;
+  }
+  throw new Error('Amortisation liegt über 40 Jahren, Annahmen prüfen');
+};
+
+/** Durchschnittlicher Haushaltsstrompreis in Cent je kWh */
+const strompreise = [
+  { jahr: 2000, cent: 13.9 },
+  { jahr: 2015, cent: 29.6 },
+  { jahr: 2023, cent: 47.0 },
+  { jahr: 2026, cent: 37.3 },
+];
+const hoechstpreis = Math.max(...strompreise.map((p) => p.cent));
+const cent = (n: number) => n.toLocaleString('de-DE', { minimumFractionDigits: 1 });
+
+const zeilen = [
+  { label: 'Weniger Strom gekauft', info: '2.960 kWh zu 37,3 Cent', wert: euro(haushalt.eigenverbrauchKwh * STROMPREIS) },
+  { label: 'Vergütung für Ihren Überschuss', info: '6.290 kWh zu 7 Cent', wert: `+ ${euro(einspeisung(haushalt) * VERGUETUNG)}` },
+  { label: 'Laufende Kosten', info: 'Wartung, Versicherung, Zähler', wert: `− ${euro(BETRIEBSKOSTEN)}` },
+];
+---
+
+<section class="bg-white px-6 py-16 md:py-20">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-ink">
+      Lohnt sich eine Solaranlage für mich?
+    </h2>
+    <p class="mb-8 max-w-[58ch] text-base leading-relaxed text-zinc-700">
+      Oft ja, wenn Sie viel Solarstrom selbst nutzen. Jede Kilowattstunde vom eigenen Dach
+      müssen Sie nicht kaufen. In unserem Beispiel hat sich die Anlage nach etwa
+      {jahre(haushalt, PREISSTEIGERUNG)} bis {jahre(haushalt)} Jahren bezahlt gemacht.
+    </p>
+
+    <div class="mr-2 rounded-[1.25rem] border border-zinc-200 bg-white p-6 shadow-[8px_8px_0_var(--color-signal)] md:mr-3 md:p-8 md:shadow-[12px_12px_0_var(--color-signal)]">
+      <h3 class="text-base font-bold text-ink">Beispiel: Einfamilienhaus mit 4.000&nbsp;kWh Verbrauch im Jahr</h3>
+      <p class="mt-1 text-sm text-zinc-600">
+        Anlage mit 10 kWp und 6-kWh-Speicher für {euro(PREIS)}
+      </p>
+
+      <div class="mt-6 grid gap-8 md:grid-cols-[3fr_2fr] md:gap-10">
+        <dl>
+          {zeilen.map((z) => (
+            <div class="flex items-baseline justify-between gap-4 border-b border-zinc-200 py-3 first:pt-0">
+              <dt class="text-base text-ink">
+                {z.label}
+                <span class="block text-sm text-zinc-600">{z.info}</span>
+              </dt>
+              <dd class="shrink-0 text-base font-semibold tabular-nums text-ink">{z.wert}</dd>
+            </div>
+          ))}
+          <div class="flex items-baseline justify-between gap-4 pt-4">
+            <dt class="text-base font-bold text-ink">Vorteil im ersten Jahr</dt>
+            <dd class="shrink-0 text-xl font-extrabold tabular-nums text-brand">rund {euro(vorteil(haushalt))}</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-col justify-center rounded-xl bg-mint p-5 md:p-6">
+          <p class="text-base font-bold text-ink">Bezahlt gemacht nach</p>
+          <p class="mt-2 text-3xl font-extrabold tracking-tight text-brand">etwa {jahre(haushalt, PREISSTEIGERUNG)} Jahren</p>
+          <p class="text-sm leading-relaxed text-zinc-700">wenn Strom jedes Jahr 3&nbsp;% teurer wird</p>
+          <p class="mt-4 text-3xl font-extrabold tracking-tight text-brand">etwa {jahre(haushalt)} Jahren</p>
+          <p class="text-sm leading-relaxed text-zinc-700">wenn der Strompreis gleich bleibt</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-x-12 gap-y-6 md:grid-cols-2">
+      <div>
+        <h3 class="mb-2 text-lg font-bold text-ink">Strom kostet heute mehr als 2,5-mal so viel wie im Jahr 2000</h3>
+        <p class="text-base leading-relaxed text-zinc-700">
+          Das waren im Schnitt rund 3,9&nbsp;% mehr pro Jahr, seit 2015 rund 2,1&nbsp;%. Zwischendurch sank der
+          Preis auch. Für unsere Rechnung nehmen wir <strong class="font-semibold text-ink">3&nbsp;% im Jahr</strong> an.
+        </p>
+      </div>
+      <div>
+        <p class="mb-3 text-sm font-semibold text-ink">Strompreis für Haushalte, Cent je kWh</p>
+        <ul class="space-y-2.5">
+          {strompreise.map((p) => (
+            <li class="grid grid-cols-[2.75rem_minmax(0,1fr)_3rem] items-center gap-2 text-sm tabular-nums">
+              <span class="text-zinc-700">{p.jahr}</span>
+              <svg class="h-4 w-full" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+                <rect width={(p.cent / hoechstpreis) * 100} height="16" class="fill-brand" />
+              </svg>
+              <span class="text-right font-semibold text-ink">{cent(p.cent)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 grid gap-y-7 md:grid-cols-[280px_minmax(0,1fr)] md:gap-x-12">
+      <div class="relative mr-2 self-start">
+        <Image
+          src={dachBild}
+          alt="Einfamilienhaus mit schwarzer Solaranlage auf dem Dach"
+          loading="lazy"
+          format="webp"
+          quality={75}
+          widths={[384, 640, 750, 1080]}
+          sizes="(min-width: 768px) 360px, calc(100vw - 56px)"
+          class="aspect-[4/3] w-full rounded-[1.25rem] object-cover object-[45%_30%] shadow-[8px_8px_0_var(--color-sun)] md:aspect-square"
+        />
+        <AiLabel />
+      </div>
+      <div>
+        <h3 class="mb-2 text-lg font-bold text-ink">Mit Wärmepumpe oder E-Auto oft schneller bezahlt</h3>
+        <p class="text-base leading-relaxed text-zinc-700">
+          Sie nutzen mehr Solarstrom selbst, statt ihn für 7 Cent abzugeben. Gleiche Anlage, gleiche Preise:
+        </p>
+        <table class="mt-4 w-full text-left">
+          <thead>
+            <tr class="border-b border-zinc-300 align-bottom text-sm text-zinc-600">
+              <th scope="col" class="pb-2 font-normal">Bezahlt nach etwa</th>
+              <th scope="col" class="w-24 pb-2 text-right font-normal">Preis bleibt gleich</th>
+              <th scope="col" class="w-24 pb-2 text-right font-normal">Preis steigt 3&nbsp;%</th>
+            </tr>
+          </thead>
+          <tbody>
+            {faelle.map((f) => (
+              <tr class="border-b border-zinc-200 align-baseline last:border-0">
+                <th scope="row" class="py-3 pr-2 text-base font-normal text-ink">
+                  {f.label}
+                  <span class="block text-sm text-zinc-600">{f.info}</span>
+                </th>
+                <td class="py-3 text-right text-base tabular-nums text-ink">{jahre(f)} Jahre</td>
+                <td class="py-3 text-right text-base font-bold tabular-nums text-brand">{jahre(f, PREISSTEIGERUNG)} Jahre</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="mt-8 text-xs leading-relaxed text-zinc-600">
+      Vereinfachte Beispielrechnung, keine Zusage. Nicht enthalten: Kauf von Wärmepumpe, E-Auto und Wallbox,
+      Kreditzinsen, größere Reparaturen, ein neuer Wechselrichter oder Speicher, nachlassende Leistung.
+      Zahlen Sie nur 30 Cent für Ihren Strom, sind es bei gleichem Preis etwa {jahre(haushalt, 0, STROMPREIS_NIEDRIG)} Jahre.
+      Die 3 % sind eine Annahme, keine Prognose, und gelten auch für die laufenden Kosten. Mit Wärmepumpe kommen 40 % des Stroms vom Dach, das E-Auto lädt zur
+      Hälfte mit Solarstrom. Die 7 Cent sind für Anlagen mit Start 2027 vorgesehen, die Zustimmung der EU steht
+      noch aus. Stand 28.12.2026. Quellen:{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten">Wüstenrot</a> (Beispielanlage),{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/">BDEW</a> (Strompreis 2026),{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://www.kwh-preis.de/strompreis-dossier-teil-1-die-strompreisentwicklung-bei-privathaushalten">kwh-preis.de</a> (Strompreis 2000 bis 2023),{' '}
+      Verbraucherzentrale (<a class="underline" target="_blank" rel="noopener" href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401">Vergütung</a>,{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://verbraucherzentrale-energieberatung.de/erneuerbare-energien/waermepumpen/solarstrom-fuer-waermepumpen/">Wärmepumpe</a>),{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://solar.htw-berlin.de/wp-content/uploads/HTW-Solares-Laden-von-Elektrofahrzeugen.pdf">HTW Berlin</a> (E-Auto)
+    </p>
+
+    <p class="mt-8 mb-4 text-base font-semibold text-ink">Wie die Rechnung bei Ihnen aussieht, hängt von Dach und Verbrauch ab.</p>
+    <a href="/anfrage-photovoltaik" class="btn-primary">Angebot für mein Dach anfragen</a>
+  </div>
+</section>
