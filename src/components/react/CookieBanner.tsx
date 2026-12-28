@@ -88,13 +88,16 @@ export default function CookieBanner() {
 
   function saveConsent(newState: ConsentState, prefs: CookiePreferences) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: newState, prefs }));
-    // Synchron mit dem Klick an Google melden — nicht erst über den
-    // CustomEvent-Umweg. Sonst verstreicht das wait_for_update-Fenster
-    // (500 ms, gesetzt im BaseLayout) bevor die Zustimmung ankommt.
+    // Meldet die Entscheidung und lädt GTM, falls zugestimmt wurde.
     updateConsentMode({ analytics: prefs.analytics, marketing: prefs.marketing });
     setState(newState);
     setVisible(false);
     window.dispatchEvent(new CustomEvent('gruencheck:consent-updated'));
+    // Vollständiger Widerruf: Ein bereits geladenes GTM lässt sich nicht
+    // entladen. Erst nach dem Neuladen geht nichts mehr an Google.
+    if (!prefs.analytics && !prefs.marketing && window.gruencheckGtmLoaded) {
+      window.location.reload();
+    }
   }
 
   function handleAcceptAll() {

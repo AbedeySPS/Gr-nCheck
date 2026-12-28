@@ -6,9 +6,10 @@
 // sie lädt selbst KEIN gtag.js. Ein zweites Google-Tag neben GTM würde zu
 // doppelten Sitzungen und doppelt gezählten Events führen.
 //
-// Consent wird nicht hier gefiltert, sondern pro Tag in GTM
-// (consentSettings → analytics_storage / ad_storage). dataLayer-Pushes sind
-// reine JS-Objekte ohne Speicherzugriff und dürfen immer laufen.
+// GTM lädt erst nach Einwilligung in Analyse- oder Marketing-Cookies
+// (gruencheckLoadGtm im BaseLayout). dataLayer-Pushes sind reine JS-Objekte
+// ohne Speicherzugriff und dürfen immer laufen: Ohne Einwilligung bleiben sie
+// im Browser, nach der Einwilligung verarbeitet GTM die Warteschlange.
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CONSENT_KEY = 'gruencheck_cookie_consent';
@@ -104,11 +105,12 @@ export interface ConsentPrefs {
 
 /**
  * Meldet die Consent-Entscheidung an GTM/Google Ads.
- * Der Default (alles "denied") wird im BaseLayout vor dem GTM-Snippet gesetzt;
- * die Signal-Zuordnung hier muss mit dem dortigen Replay identisch bleiben.
+ * Der Default (alles "denied") wird im BaseLayout gesetzt; die
+ * Signal-Zuordnung hier muss mit dem dortigen Replay identisch bleiben.
  *
- * Wird synchron im Klick-Handler des Cookie-Banners aufgerufen, damit die
- * Zustimmung innerhalb des wait_for_update-Fensters (500 ms) ankommt.
+ * Lädt danach GTM, sobald mindestens eine Kategorie akzeptiert ist. Die
+ * Reihenfolge ist wichtig: Beim Start von GTM muss die Zustimmung schon
+ * im dataLayer stehen.
  */
 export function updateConsentMode(prefs: ConsentPrefs): void {
   if (typeof window === 'undefined') return;
@@ -120,6 +122,7 @@ export function updateConsentMode(prefs: ConsentPrefs): void {
     ad_personalization: prefs.marketing ? 'granted' : 'denied',
     personalization_storage: prefs.marketing ? 'granted' : 'denied',
   });
+  if (prefs.analytics || prefs.marketing) window.gruencheckLoadGtm?.();
 }
 
 /**

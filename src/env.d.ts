@@ -40,7 +40,11 @@ interface Window {
    * ausgelöst über [data-consent-open] in AnalyticsInit.astro.
    */
   gruencheckOpenConsent?: () => void;
-  /** Consent-Mode-Stub aus dem BaseLayout, gesetzt vor dem GTM-Snippet. */
+  /** Lädt GTM einmalig. Erst nach Einwilligung aufrufen. Definiert im BaseLayout. */
+  gruencheckLoadGtm?: () => void;
+  /** true, sobald GTM auf dieser Seite geladen wurde. */
+  gruencheckGtmLoaded?: boolean;
+  /** Consent-Mode-Stub aus dem BaseLayout. */
   gtag?: (...args: unknown[]) => void;
   dataLayer?: unknown[];
 }
