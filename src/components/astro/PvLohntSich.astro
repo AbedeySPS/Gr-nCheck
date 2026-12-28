@@ -111,7 +111,7 @@ const zeilen = [
           ))}
           <div class="flex items-baseline justify-between gap-4 pt-4">
             <dt class="text-base font-bold text-ink">Vorteil im ersten Jahr</dt>
-            <dd class="shrink-0 text-xl font-extrabold tabular-nums text-brand">rund {euro(vorteil(haushalt))}</dd>
+            <dd class="shrink-0 text-xl font-extrabold tabular-nums text-brand" data-aufspringen>rund {euro(vorteil(haushalt))}</dd>
           </div>
         </dl>
 
@@ -135,7 +135,7 @@ const zeilen = [
       </div>
       <div>
         <p class="mb-3 text-sm font-semibold text-ink">Strompreis für Haushalte, Cent je kWh</p>
-        <ul class="space-y-2.5">
+        <ul class="space-y-2.5" data-balken>
           {strompreise.map((p) => (
             <li class="grid grid-cols-[2.75rem_minmax(0,1fr)_3rem] items-center gap-2 text-sm tabular-nums">
               <span class="text-zinc-700">{p.jahr}</span>

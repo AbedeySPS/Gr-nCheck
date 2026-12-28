@@ -35,10 +35,14 @@ const breadcrumbSchema = {
     <PvLohntSich />
     <PvWeitereKosten />
     <PvFoerderung />
-    <PvAbschluss quelle="photovoltaik-kosten-abschluss">
+    <PvAbschluss quelle="photovoltaik-kosten-abschluss" zug>
       Die üblichen Preise kennen Sie jetzt. Fehlt noch der für <span class="mark-sun">Ihr Dach</span>.
     </PvAbschluss>
   </main>
 
   <Footer />
 </BaseLayout>
+
+<script>
+  import '../../scripts/pv-animationen';
+</script>

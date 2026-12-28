@@ -7,6 +7,8 @@ import kostenBild from '../../assets/solaranlage-kosten-angebot-vergleichen.webp
 interface Preis {
   titel: string;
   spanne: string;
+  /** Startwerte der Animation, siehe src/scripts/pv-animationen.ts */
+  von: string;
   text: string;
 }
 
@@ -19,11 +21,13 @@ const preise: Preis[] = [
   {
     titel: 'Ohne Speicher',
     spanne: '6.500 – 14.000 €',
+    von: '5000|11000',
     text: 'Der günstigere Einstieg. Überschüssiger Strom geht ins Netz.',
   },
   {
     titel: 'Mit Speicher',
     spanne: '10.000 – 20.000 €',
+    von: '8000|16000',
     text: 'Sie nutzen mehr von Ihrem Solarstrom selbst, auch am Abend.',
   },
 ];
@@ -43,7 +47,7 @@ const preise: Preis[] = [
       {preise.map((p) => (
         <div class="rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px_8px_0_var(--color-signal)] md:shadow-[12px_12px_0_var(--color-signal)]">
           <h3 class="text-base font-bold text-ink">{p.titel}</h3>
-          <p class="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-tight text-brand md:text-3xl">{p.spanne}</p>
+          <p class="mt-1 text-[1.75rem] font-extrabold leading-tight tracking-tight tabular-nums text-brand md:text-3xl" data-lauf data-von={p.von} data-schritt="100" data-dauer="2200">{p.spanne}</p>
           <p class="mt-2 text-sm leading-relaxed text-zinc-600">{p.text}</p>
         </div>
       ))}
