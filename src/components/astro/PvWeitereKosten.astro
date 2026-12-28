@@ -1,5 +1,10 @@
 ---
-/** Nebenkosten und Unterhalt für /photovoltaik. Beträge nur zusammen mit Quelle und Stand ändern. */
+/** Was im Komplettpreis steckt, was dazukommen kann, Unterhalt. Beträge nur zusammen mit Quelle ändern. */
+import { Image } from 'astro:assets';
+import AiLabel from './AiLabel.astro';
+import Icon from './Icon.astro';
+import technikBild from '../../assets/zaehlerschrank-wechselrichter-stromspeicher.webp';
+
 interface Posten {
   label: string;
   info: string;
@@ -11,11 +16,12 @@ interface Gruppe {
   posten: Posten[];
 }
 
+const enthalten = ['Beratung und Planung', 'Module und Wechselrichter', 'Montage auf dem Dach', 'Inbetriebnahme'];
+
 const gruppen: Gruppe[] = [
   {
-    titel: 'Einmalig, nur wenn nötig',
+    titel: 'Auf Wunsch oder später',
     posten: [
-      { label: 'Zählerschrank erneuern', info: 'bei älterer Elektrik', wert: '2.000 – 3.500 €' },
       { label: 'Wallbox mit Einbau', info: 'wenn Sie ein E-Auto laden', wert: '1.200 – 3.500 €' },
       { label: 'Neuer Wechselrichter', info: 'nach etwa 15 Jahren', wert: '1.300 – 3.100 €' },
     ],
@@ -24,19 +30,16 @@ const gruppen: Gruppe[] = [
     titel: 'Jedes Jahr',
     posten: [
       { label: 'Wartung', info: 'je nach Vertrag', wert: '50 – 300 €' },
-      { label: 'Versicherung', info: 'eigener Vertrag für die Anlage', wert: '70 – 100 €' },
-      { label: 'Smart Meter', info: 'der digitale Stromzähler', wert: 'max. 50 €' },
+      { label: 'Versicherung und Zähler', info: 'eigener Vertrag, Smart Meter', wert: 'ca. 150 €' },
     ],
   },
 ];
 
 const quellen = [
+  { name: 'Wüstenrot', fuer: 'Komplettpreis, jährliche Kosten', href: 'https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten' },
   { name: 'Verbraucherzentrale Bremen', fuer: 'Zählerschrank', href: 'https://www.verbraucherzentrale-bremen.de/sites/default/files/2025-11/vzbremen_photovoltaik_2025_final_druck.pdf' },
   { name: 'ADAC', fuer: 'Wallbox', href: 'https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/wallbox-kosten/' },
   { name: 'Aroundhome', fuer: 'Wechselrichter', href: 'https://www.aroundhome.de/solaranlage/lebensdauer/' },
-  { name: 'Wüstenrot', fuer: 'Wartung, jährliche Summe', href: 'https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten' },
-  { name: 'co2online', fuer: 'Versicherung', href: 'https://www.co2online.de/modernisieren-und-bauen/photovoltaik/kosten-und-finanzierung/' },
-  { name: 'Bundesnetzagentur', fuer: 'Smart Meter', href: 'https://www.bundesnetzagentur.de/DE/Vportal/Energie/Metering/_faq/Kosten_table.html' },
 ];
 ---
 
@@ -46,17 +49,51 @@ const quellen = [
       Welche Kosten kommen noch dazu?
     </h2>
     <p class="mb-8 max-w-[58ch] text-base leading-relaxed text-zinc-700">
-      Für den Betrieb sollten Sie meist 200 bis 400&nbsp;€ im Jahr einplanen. Einmalige Kosten
-      hängen davon ab, wie Ihr Haus ausgestattet ist.
+      Das meiste steckt in der Regel schon im Komplettpreis. Für den Betrieb sollten Sie
+      meist 200 bis 400&nbsp;€ im Jahr einplanen.
     </p>
 
-    <div class="mr-2 grid gap-7 md:mr-3 md:grid-cols-2 md:gap-8">
+    <div class="mr-2 grid gap-8 md:mr-3 md:grid-cols-[minmax(0,1fr)_280px] md:gap-10">
+      <div class="rounded-[1.25rem] bg-white p-5 shadow-[8px_8px_0_var(--color-signal)] md:p-6 md:shadow-[12px_12px_0_var(--color-signal)]">
+        <h3 class="mb-4 text-xl font-extrabold text-brand">Meist schon im Preis enthalten</h3>
+        <ul class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {enthalten.map((e) => (
+            <li class="flex items-start gap-2.5 text-base font-semibold text-ink">
+              <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-signal" strokeWidth={3} />
+              {e}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-5 rounded-xl bg-mint p-4">
+          <h4 class="text-base font-bold text-ink">Neuer Zählerschrank nötig?</h4>
+          <p class="mt-1 text-sm leading-relaxed text-zinc-700">
+            Das betrifft vor allem Häuser mit älterer Elektrik und macht etwa 2.000 bis 3.500&nbsp;€ aus.
+            Lassen Sie ihn, genau wie das Gerüst, gleich fest ins Angebot aufnehmen. Dann ist alles in einem Preis.
+          </p>
+        </div>
+      </div>
+      <div class="relative self-start">
+        <Image
+          src={technikBild}
+          alt="Zählerschrank, Wechselrichter und Stromspeicher einer Solaranlage im Hauswirtschaftsraum"
+          loading="lazy"
+          format="webp"
+          quality={75}
+          widths={[384, 640, 750, 1080]}
+          sizes="(min-width: 768px) 280px, calc(100vw - 56px)"
+          class="aspect-[6/5] w-full rounded-[1.25rem] object-cover object-[50%_55%] shadow-[8px_8px_0_var(--color-sun)] md:aspect-square"
+        />
+        <AiLabel />
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
       {gruppen.map((g) => (
-        <div class="rounded-[1.25rem] bg-white p-5 shadow-[8px_8px_0_var(--color-signal)] md:p-6 md:shadow-[12px_12px_0_var(--color-signal)]">
-          <h3 class="mb-2 text-lg font-bold text-ink">{g.titel}</h3>
+        <div>
+          <h3 class="mb-1 text-lg font-bold text-ink">{g.titel}</h3>
           <dl>
             {g.posten.map((p) => (
-              <div class="flex items-baseline justify-between gap-3 border-b border-zinc-200 py-3 last:border-0 last:pb-0">
+              <div class="flex items-baseline justify-between gap-3 border-b border-brand/20 py-3 last:border-0 last:pb-0">
                 <dt class="text-base text-ink">
                   {p.label}
                   <span class="block text-sm text-zinc-600">{p.info}</span>
@@ -69,11 +106,7 @@ const quellen = [
       ))}
     </div>
 
-    <p class="mt-9 max-w-[68ch] text-base leading-relaxed text-zinc-700">
-      <strong class="font-semibold text-ink">Tipp fürs Angebot:</strong> Fragen Sie nach, ob Gerüst,
-      Elektroarbeiten und Anmeldung im Preis enthalten sind. So vergleichen Sie Angebote fair.
-    </p>
-    <p class="mt-4 text-xs leading-relaxed text-zinc-600">
+    <p class="mt-8 text-xs leading-relaxed text-zinc-600">
       Grobe Richtwerte, abgerufen am 28.12.2026. Quellen:{' '}
       {quellen.map((q, i) => (
         <><a class="underline" target="_blank" rel="noopener" href={q.href}>{q.name}</a>{` (${q.fuer})${i < quellen.length - 1 ? ', ' : ''}`}</>

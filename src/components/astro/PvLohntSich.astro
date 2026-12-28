@@ -3,36 +3,56 @@
  * „Lohnt sich das?“ — Beispielrechnung für /photovoltaik.
  * Alle Annahmen stehen hier, die Beträge werden daraus berechnet.
  */
-interface Annahmen {
-  preis: number;
+import { Image } from 'astro:assets';
+import AiLabel from './AiLabel.astro';
+import dachBild from '../../assets/solaranlage-dach-einfamilienhaus.webp';
+
+interface Fall {
+  label: string;
+  info: string;
   eigenverbrauchKwh: number;
-  einspeisungKwh: number;
-  strompreis: number;
-  strompreisNiedrig: number;
-  verguetung: number;
-  betriebskosten: number;
 }
 
-const a: Annahmen = {
-  preis: 17160,
+const PREIS = 17160;
+const ERTRAG_KWH = 9250;
+const STROMPREIS = 0.373;
+const STROMPREIS_NIEDRIG = 0.3;
+const VERGUETUNG = 0.07;
+const BETRIEBSKOSTEN = 300;
+
+const haushalt: Fall = {
+  label: 'Nur Haushalt',
+  info: '4.000 kWh im Jahr',
   eigenverbrauchKwh: 2960,
-  einspeisungKwh: 6290,
-  strompreis: 0.373,
-  strompreisNiedrig: 0.3,
-  verguetung: 0.07,
-  betriebskosten: 300,
 };
+
+const faelle: Fall[] = [
+  haushalt,
+  {
+    // 9.000 kWh Gesamtverbrauch, davon 40 % vom eigenen Dach
+    label: 'Haushalt und Wärmepumpe',
+    info: 'plus 5.000 kWh im Jahr',
+    eigenverbrauchKwh: 9000 * 0.4,
+  },
+  {
+    // Das Auto lädt zur Hälfte mit Solarstrom
+    label: 'Haushalt und E-Auto',
+    info: 'plus 2.000 kWh, etwa 10.000\u00a0km',
+    eigenverbrauchKwh: haushalt.eigenverbrauchKwh + 2000 * 0.5,
+  },
+];
 
 const euro = (n: number) =>
   `${(Math.round(n / 10) * 10).toLocaleString('de-DE', { useGrouping: 'always' })} €`;
-const vorteil = (preisJeKwh: number) =>
-  a.eigenverbrauchKwh * preisJeKwh + a.einspeisungKwh * a.verguetung - a.betriebskosten;
-const jahre = (preisJeKwh: number) => Math.round(a.preis / vorteil(preisJeKwh));
+const einspeisung = (f: Fall) => ERTRAG_KWH - f.eigenverbrauchKwh;
+const vorteil = (f: Fall, preisJeKwh = STROMPREIS) =>
+  f.eigenverbrauchKwh * preisJeKwh + einspeisung(f) * VERGUETUNG - BETRIEBSKOSTEN;
+const jahre = (f: Fall, preisJeKwh = STROMPREIS) => Math.round(PREIS / vorteil(f, preisJeKwh));
 
 const zeilen = [
-  { label: 'Weniger Strom gekauft', info: '2.960 kWh zu 37,3 Cent', wert: euro(a.eigenverbrauchKwh * a.strompreis) },
-  { label: 'Vergütung für Ihren Überschuss', info: '6.290 kWh zu 7 Cent', wert: `+ ${euro(a.einspeisungKwh * a.verguetung)}` },
-  { label: 'Laufende Kosten', info: 'Wartung, Versicherung, Zähler', wert: `− ${euro(a.betriebskosten)}` },
+  { label: 'Weniger Strom gekauft', info: '2.960 kWh zu 37,3 Cent', wert: euro(haushalt.eigenverbrauchKwh * STROMPREIS) },
+  { label: 'Vergütung für Ihren Überschuss', info: '6.290 kWh zu 7 Cent', wert: `+ ${euro(einspeisung(haushalt) * VERGUETUNG)}` },
+  { label: 'Laufende Kosten', info: 'Wartung, Versicherung, Zähler', wert: `− ${euro(BETRIEBSKOSTEN)}` },
 ];
 ---
 
@@ -49,7 +69,7 @@ const zeilen = [
     <div class="mr-2 rounded-[1.25rem] border border-zinc-200 bg-white p-6 shadow-[8px_8px_0_var(--color-signal)] md:mr-3 md:p-8 md:shadow-[12px_12px_0_var(--color-signal)]">
       <h3 class="text-base font-bold text-ink">Beispiel: Einfamilienhaus mit 4.000&nbsp;kWh Verbrauch im Jahr</h3>
       <p class="mt-1 text-sm text-zinc-600">
-        Anlage mit 10 kWp und 6-kWh-Speicher für {euro(a.preis)}
+        Anlage mit 10 kWp und 6-kWh-Speicher für {euro(PREIS)}
       </p>
 
       <div class="mt-6 grid gap-8 md:grid-cols-[3fr_2fr] md:gap-10">
@@ -65,29 +85,66 @@ const zeilen = [
           ))}
           <div class="flex items-baseline justify-between gap-4 pt-4">
             <dt class="text-base font-bold text-ink">Vorteil im Jahr</dt>
-            <dd class="shrink-0 text-xl font-extrabold tabular-nums text-brand">rund {euro(vorteil(a.strompreis))}</dd>
+            <dd class="shrink-0 text-xl font-extrabold tabular-nums text-brand">rund {euro(vorteil(haushalt))}</dd>
           </div>
         </dl>
 
         <div class="flex flex-col justify-center rounded-xl bg-mint p-5 md:p-6">
           <p class="text-base font-bold text-ink">Bezahlt gemacht nach</p>
-          <p class="mt-1 text-3xl font-extrabold tracking-tight text-brand">etwa {jahre(a.strompreis)} Jahren</p>
+          <p class="mt-1 text-3xl font-extrabold tracking-tight text-brand">etwa {jahre(haushalt)} Jahren</p>
           <p class="mt-3 text-sm leading-relaxed text-zinc-700">
-            Zahlen Sie nur 30 Cent für Ihren Strom, sind es etwa {jahre(a.strompreisNiedrig)} Jahre.
+            Zahlen Sie nur 30 Cent für Ihren Strom, sind es etwa {jahre(haushalt, STROMPREIS_NIEDRIG)} Jahre.
           </p>
         </div>
       </div>
     </div>
 
-    <p class="mt-7 text-xs leading-relaxed text-zinc-600">
-      Vereinfachte Beispielrechnung, keine Zusage. Nicht enthalten: Kreditzinsen, größere Reparaturen,
-      ein neuer Wechselrichter oder Speicher, nachlassende Leistung und künftige Strompreise. Die 7 Cent sind für
-      Anlagen mit Start 2027 vorgesehen, die Zustimmung der EU steht noch aus. Stand 28.12.2026. Quellen:{' '}
-      <a class="underline" target="_blank" rel="noopener" href="https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten">Wüstenrot</a> (Anlage, Preis, Mengen, laufende Kosten),{' '}
-      <a class="underline" target="_blank" rel="noopener" href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/">BDEW</a> (Strompreis),{' '}
-      <a class="underline" target="_blank" rel="noopener" href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401">Verbraucherzentrale</a> (Vergütung).
-      Eigenen Verbrauch durchspielen:{' '}
-      <a class="underline" target="_blank" rel="noopener" href="https://solar.htw-berlin.de/rechner/unabhaengigkeitsrechner/">Unabhängigkeitsrechner der HTW Berlin</a>.
+    <div class="mt-12 grid gap-y-7 md:grid-cols-[280px_minmax(0,1fr)] md:gap-x-12">
+      <div class="relative mr-2 self-start">
+        <Image
+          src={dachBild}
+          alt="Einfamilienhaus mit schwarzer Solaranlage auf dem Dach"
+          loading="lazy"
+          format="webp"
+          quality={75}
+          widths={[384, 640, 750, 1080]}
+          sizes="(min-width: 768px) 360px, calc(100vw - 56px)"
+          class="aspect-[4/3] w-full rounded-[1.25rem] object-cover object-[45%_30%] shadow-[8px_8px_0_var(--color-sun)] md:aspect-square"
+        />
+        <AiLabel />
+      </div>
+      <div>
+        <h3 class="mb-2 text-lg font-bold text-ink">Mit Wärmepumpe oder E-Auto oft schneller bezahlt</h3>
+        <p class="text-base leading-relaxed text-zinc-700">
+          Sie nutzen mehr Solarstrom selbst, statt ihn für 7 Cent abzugeben. Gleiche Anlage, gleiche Preise:
+        </p>
+        <dl class="mt-3">
+          {faelle.map((f) => (
+            <div class="flex items-baseline justify-between gap-4 border-b border-zinc-200 py-3 last:border-0 last:pb-0">
+              <dt class="text-base text-ink">
+                {f.label}
+                <span class="block text-sm text-zinc-600">{f.info}</span>
+              </dt>
+              <dd class="shrink-0 text-right text-base font-bold tabular-nums text-brand">
+                etwa {jahre(f)} Jahre
+                <span class="block text-sm font-normal text-zinc-600">{euro(vorteil(f))} im Jahr</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+
+    <p class="mt-8 text-xs leading-relaxed text-zinc-600">
+      Vereinfachte Beispielrechnung, keine Zusage. Nicht enthalten: Kauf von Wärmepumpe, E-Auto und Wallbox,
+      Kreditzinsen, größere Reparaturen, ein neuer Wechselrichter oder Speicher, nachlassende Leistung und
+      künftige Strompreise. Angenommen: Mit Wärmepumpe kommen 40 % des Stroms vom Dach, das E-Auto lädt zur
+      Hälfte mit Solarstrom. Die 7 Cent sind für Anlagen mit Start 2027 vorgesehen, die Zustimmung der EU steht
+      noch aus. Stand 28.12.2026. Quellen:{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten">Wüstenrot</a> (Beispielanlage, Strompreis),{' '}
+      Verbraucherzentrale (<a class="underline" target="_blank" rel="noopener" href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401">Vergütung</a>,{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://verbraucherzentrale-energieberatung.de/erneuerbare-energien/waermepumpen/solarstrom-fuer-waermepumpen/">Wärmepumpe</a>),{' '}
+      <a class="underline" target="_blank" rel="noopener" href="https://solar.htw-berlin.de/wp-content/uploads/HTW-Solares-Laden-von-Elektrofahrzeugen.pdf">HTW Berlin</a> (E-Auto)
     </p>
 
     <p class="mt-8 mb-4 text-base font-semibold text-ink">Wie die Rechnung bei Ihnen aussieht, hängt von Dach und Verbrauch ab.</p>
