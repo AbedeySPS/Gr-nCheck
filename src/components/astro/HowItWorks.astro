@@ -5,7 +5,16 @@ import advantagesImage from '../../assets/energieberatung-bringt.png';
 import Icon from './Icon.astro';
 import AiLabel from './AiLabel.astro';
 import CarouselControls from './CarouselControls.astro';
+import type { ComponentProps } from 'astro/types';
 import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
+
+interface Props {
+  steps?: readonly { icon: ComponentProps<typeof Icon>['name']; title: string; description: string }[];
+  /** Block „Ihre Vorteile“ mit Bild unter den Schritten */
+  showAdvantages?: boolean;
+}
+
+const { steps = STEPS, showAdvantages = true } = Astro.props;
 ---
 
 <section id="wie-es-funktioniert" class="relative bg-gradient-to-b from-white to-mint/60" aria-labelledby="schritte-titel">
@@ -28,7 +37,7 @@ import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
       <div class="absolute inset-0 bg-brand/35"></div>
     </div>
 
-    <div class="relative mx-auto max-w-5xl px-6 pb-8 pt-22 md:pb-0 md:pt-24">
+    <div class:list={['relative mx-auto max-w-5xl px-6 pb-8 pt-22 md:pt-24', showAdvantages ? 'md:pb-0' : 'md:pb-20']}>
       <div class="reveal">
         <h2 id="schritte-titel" class="text-3xl font-extrabold tracking-tight text-white md:text-[2.5rem] md:leading-tight">
           In 3 Schritten zum passenden Fachbetrieb
@@ -45,7 +54,7 @@ import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
           aria-label="Die drei Schritte"
           class="no-scrollbar relative -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-3 pt-7 focus-visible:outline-signal md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 md:pt-3"
         >
-          {STEPS.map((step, i) => (
+          {steps.map((step, i) => (
             <li class="card-offset relative shadow-[8px_8px_0_var(--color-brand)]! shrink-0 basis-[84%] snap-start p-5 pt-10 text-center md:basis-auto md:p-7 md:pt-12">
               <!-- Ragt halb über die Kartenkante; weißer Ring trennt vom grünen Foto -->
               <span class="absolute left-1/2 top-0 inline-flex h-10 -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full bg-brand px-4 text-base font-bold text-white ring-4 ring-white md:h-11 md:px-5 md:text-lg">
@@ -59,12 +68,12 @@ import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
             </li>
           ))}
         </ol>
-        <CarouselControls count={STEPS.length} tone="light" />
+        <CarouselControls count={steps.length} tone="light" />
       </div>
     </div>
   </div>
 
-  <div class="relative mx-auto max-w-5xl px-6 pb-20 pt-12 md:pb-24 md:pt-20">
+  {showAdvantages && <div class="relative mx-auto max-w-5xl px-6 pb-20 pt-12 md:pb-24 md:pt-20">
 
     <!-- Vorteile -->
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
@@ -104,5 +113,5 @@ import { STEPS, HOME_ADVANTAGES } from '../../lib/constants';
       </div>
     </div>
 
-  </div>
+  </div>}
 </section>

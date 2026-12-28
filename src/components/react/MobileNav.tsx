@@ -1,14 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Icon from './Icon';
-
-interface NavItem {
-  label: string;
-  href: string;
-}
+import type { NavItem } from '../../lib/constants';
 
 interface Props {
-  navItems: NavItem[];
+  navItems: readonly NavItem[];
   /** Weitere Einträge unter einer Trennlinie (So funktioniert's, FAQ, Kontakt) */
   secondaryItems?: NavItem[];
 }
@@ -124,9 +120,16 @@ export default function MobileNav({ navItems, secondaryItems = [] }: Props) {
 
         <nav className="flex flex-1 flex-col overflow-y-auto px-3 pb-6" aria-label="Mobile Navigation">
           {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={close} className={linkClass}>
-              {item.label}
-            </a>
+            <div key={item.href}>
+              <a href={item.href} onClick={close} className={linkClass}>
+                {item.label}
+              </a>
+              {item.children?.map((child) => (
+                <a key={child.href} href={child.href} onClick={close} className={`${linkClass} ml-4 text-base! font-medium! text-zinc-700`}>
+                  {child.label}
+                </a>
+              ))}
+            </div>
           ))}
           {secondaryItems.length > 0 && <hr className="mx-4 my-3 border-zinc-200" />}
           {secondaryItems.map((item) => (

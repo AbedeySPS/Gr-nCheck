@@ -17,11 +17,22 @@ export const SITE = {
 } as const;
 
 // ── Navigation ──
-export const NAV_ITEMS = [
-  { label: 'Photovoltaik', href: '/photovoltaik' },
+export interface NavItem {
+  label: string;
+  href: string;
+  /** Unterpunkte: am Laptop als Aufklappmenü, am Handy eingerückt */
+  children?: readonly { label: string; href: string }[];
+}
+
+export const NAV_ITEMS: readonly NavItem[] = [
+  {
+    label: 'Photovoltaik',
+    href: '/photovoltaik',
+    children: [{ label: 'Kosten & Preise', href: '/photovoltaik/kosten' }],
+  },
   { label: 'Wärmepumpen', href: '/waermepumpe' },
   { label: 'Energieberatung', href: '/energieberatung' },
-] as const;
+];
 
 // ── Anfrage-Routen ──
 // Eine Kategorie = eine Absende-URL. `uebersicht` ist reine Kategorie-Auswahl

@@ -1,0 +1,51 @@
+---
+export const prerender = true;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/astro/Header.astro';
+import Footer from '../../components/astro/Footer.astro';
+import HowItWorks from '../../components/astro/HowItWorks.astro';
+import PvHero from '../../components/astro/PvHero.astro';
+import PvKosten from '../../components/astro/PvKosten.astro';
+import PvLohntSich from '../../components/astro/PvLohntSich.astro';
+import PvWeitereKosten from '../../components/astro/PvWeitereKosten.astro';
+import PvFoerderung from '../../components/astro/PvFoerderung.astro';
+import PvAbschluss from '../../components/astro/PvAbschluss.astro';
+import { SITE, STEPS } from '../../lib/constants';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Photovoltaik', item: `${SITE.url}/photovoltaik` },
+    { '@type': 'ListItem', position: 2, name: 'Kosten & Preise', item: `${SITE.url}/photovoltaik/kosten` },
+  ],
+};
+
+// Ablauf wie auf der Startseite, nur Schritt 1 ohne die Themenauswahl
+const steps = STEPS.map((step, i) =>
+  i === 0
+    ? { ...step, description: 'Sie starten mit Ihrer Postleitzahl. Dann folgen Fragen zu Haus, Vorhaben und Ihrer Person.' }
+    : step,
+);
+---
+
+<BaseLayout
+  title="Solaranlage Kosten & Preise im Überblick"
+  description="Was kostet eine Solaranlage? Richtpreise mit und ohne Speicher, Beispielrechnung, laufende Kosten und Förderung. Angebot kostenlos und unverbindlich anfragen."
+  extraJsonLd={[breadcrumbSchema]}
+>
+  <Header />
+
+  <main>
+    <PvHero />
+    <PvKosten />
+    <PvLohntSich />
+    <PvWeitereKosten />
+    <PvFoerderung />
+    <HowItWorks steps={steps} showAdvantages={false} />
+    <PvAbschluss />
+  </main>
+
+  <Footer />
+</BaseLayout>
