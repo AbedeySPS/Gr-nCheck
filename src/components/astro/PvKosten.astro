@@ -13,6 +13,9 @@ interface Preis {
 const ADAC = 'https://www.adac.de/rund-ums-haus/energie/versorgung/solaranlage-mit-speicher/';
 const WUESTENROT = 'https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten';
 
+const VERBRAUCHERZENTRALE = 'https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/lohnen-sich-batteriespeicher-fuer-photovoltaikanlagen-24589';
+const FINANZAMT = 'https://www.lfst.bayern.de/fileadmin/RESSOURCEN/INFORMATIONEN/Steuerinfos/Weitere_Themen/Photovoltaikanlagen/Hilfe_zu_Photovoltaikanlagen_Juni_2025.pdf';
+
 const preise: Preis[] = [
   {
     titel: 'Ohne Speicher',
@@ -47,7 +50,7 @@ const preise: Preis[] = [
       ))}
     </div>
     <p class="mt-7 text-xs leading-relaxed text-zinc-600">
-      Nettopreise, Stand Juni 2026. Quelle:{' '}<a class="underline" href={ADAC}>ADAC</a>
+      Nettopreise, Stand Juni 2026. Quelle:{' '}<a class="underline" target="_blank" rel="noopener" href={ADAC}>ADAC</a>
     </p>
 
     <div class="mt-10 grid md:grid-cols-[minmax(0,1fr)_280px] md:grid-rows-[auto_1fr] md:gap-x-12">
@@ -82,7 +85,7 @@ const preise: Preis[] = [
           </p>
         </div>
         <p class="mt-3 text-xs leading-relaxed text-zinc-600">
-          Stand Dezember 2026. Quellen:{' '}<a class="underline" href={ADAC}>ADAC</a>{' '}(Größe, Preis pro kWp, Mehrwertsteuer),{' '}<a class="underline" href={WUESTENROT}>Wüstenrot</a>{' '}(Speicher, laufende Kosten)
+          Stand Dezember 2026. Quellen:{' '}<a class="underline" target="_blank" rel="noopener" href={ADAC}>ADAC</a>{' '}(Größe, Preis pro kWp),{' '}<a class="underline" target="_blank" rel="noopener" href={VERBRAUCHERZENTRALE}>Verbraucherzentrale</a>{' '}(Speicher),{' '}<a class="underline" target="_blank" rel="noopener" href={WUESTENROT}>Wüstenrot</a>{' '}(laufende Kosten),{' '}<a class="underline" target="_blank" rel="noopener" href={FINANZAMT}>Bayerisches Landesamt für Steuern</a>{' '}(Mehrwertsteuer)
         </p>
       </div>
     </div>
@@ -94,7 +97,7 @@ const preise: Preis[] = [
         Kilowattstunde vor, 20 Jahre lang (Inbetriebnahme bis Juli 2027). Die Genehmigung der EU steht noch aus.
       </p>
       <p class="mt-2 text-xs text-zinc-600">
-        Stand 28.12.2026. Quelle:{' '}<a class="underline" href="https://www.finanztip.de/photovoltaik/einspeiseverguetung/">Finanztip</a>
+        Stand 28.12.2026. Quelle:{' '}<a class="underline" target="_blank" rel="noopener" href="https://www.finanztip.de/photovoltaik/einspeiseverguetung/">Finanztip</a>
       </p>
     </div>
 

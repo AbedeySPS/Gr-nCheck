@@ -24,8 +24,8 @@ const gruppen: Gruppe[] = [
     titel: 'Jedes Jahr',
     posten: [
       { label: 'Wartung', info: 'je nach Vertrag', wert: '50 – 300 €' },
-      { label: 'Versicherung', info: 'eigener Vertrag für die Anlage', wert: 'ca. 100 €' },
-      { label: 'Smart Meter', info: 'der digitale Stromzähler', wert: '40 – 50 €' },
+      { label: 'Versicherung', info: 'eigener Vertrag für die Anlage', wert: '70 – 100 €' },
+      { label: 'Smart Meter', info: 'der digitale Stromzähler', wert: 'max. 50 €' },
     ],
   },
 ];
@@ -34,7 +34,9 @@ const quellen = [
   { name: 'Verbraucherzentrale Bremen', fuer: 'Zählerschrank', href: 'https://www.verbraucherzentrale-bremen.de/sites/default/files/2025-11/vzbremen_photovoltaik_2025_final_druck.pdf' },
   { name: 'ADAC', fuer: 'Wallbox', href: 'https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/wallbox-kosten/' },
   { name: 'Aroundhome', fuer: 'Wechselrichter', href: 'https://www.aroundhome.de/solaranlage/lebensdauer/' },
-  { name: 'Wüstenrot', fuer: 'jährliche Kosten', href: 'https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten' },
+  { name: 'Wüstenrot', fuer: 'Wartung, jährliche Summe', href: 'https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten' },
+  { name: 'co2online', fuer: 'Versicherung', href: 'https://www.co2online.de/modernisieren-und-bauen/photovoltaik/kosten-und-finanzierung/' },
+  { name: 'Bundesnetzagentur', fuer: 'Smart Meter', href: 'https://www.bundesnetzagentur.de/DE/Vportal/Energie/Metering/_faq/Kosten_table.html' },
 ];
 ---
 
@@ -74,7 +76,7 @@ const quellen = [
     <p class="mt-4 text-xs leading-relaxed text-zinc-600">
       Grobe Richtwerte, abgerufen am 28.12.2026. Quellen:{' '}
       {quellen.map((q, i) => (
-        <><a class="underline" href={q.href}>{q.name}</a>{` (${q.fuer})${i < quellen.length - 1 ? ', ' : ''}`}</>
+        <><a class="underline" target="_blank" rel="noopener" href={q.href}>{q.name}</a>{` (${q.fuer})${i < quellen.length - 1 ? ', ' : ''}`}</>
       ))}
     </p>
   </div>
