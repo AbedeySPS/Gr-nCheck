@@ -197,14 +197,6 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
             </button>
           </div>
           {errorNode}
-          {solar && (
-            <p className="mt-4 text-[0.95rem] text-zinc-700">
-              Erst mal lesen?{' '}
-              <a href="#kosten" className="font-semibold text-brand underline underline-offset-2 hover:text-brand-deep">
-                Richtpreise finden Sie weiter unten.
-              </a>
-            </p>
-          )}
         </div>
 
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-[0.95rem] text-zinc-700" aria-label="Vorteile">
