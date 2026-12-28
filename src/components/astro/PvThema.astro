@@ -1,0 +1,49 @@
+---
+/**
+ * Ein Themenblock auf /photovoltaik/allgemeines: Frage, Text, Bild, Details, Quellen.
+ * Slots: `text` neben dem Bild, Standard-Slot darunter über die ganze Breite.
+ */
+import BildPlatzhalter from './BildPlatzhalter.astro';
+
+interface Quelle {
+  name: string;
+  fuer: string;
+  href: string;
+}
+
+interface Props {
+  id: string;
+  titel: string;
+  /** Motiv für das Bild, solange nur der Platzhalter steht */
+  motiv: string;
+  mint?: boolean;
+  quellen: Quelle[];
+}
+
+const { id, titel, motiv, mint = false, quellen } = Astro.props;
+---
+
+<section id={id} class:list={['scroll-mt-14 px-6 py-16 md:py-20 lg:scroll-mt-16', mint ? 'bg-mint' : 'bg-white']}>
+  <div class="mx-auto max-w-4xl">
+    <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12">
+      <div>
+        <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-ink">{titel}</h2>
+        <div class="space-y-4 text-base leading-relaxed text-zinc-700">
+          <slot name="text" />
+        </div>
+      </div>
+      <div class="mr-2 self-start">
+        <BildPlatzhalter motiv={motiv} />
+      </div>
+    </div>
+
+    {Astro.slots.has('default') && <div class="mt-10"><slot /></div>}
+
+    <p class="mt-8 text-xs leading-relaxed text-zinc-600">
+      Abgerufen am 28.12.2026. {quellen.length > 1 ? 'Quellen' : 'Quelle'}:{' '}
+      {quellen.map((q, i) => (
+        <><a class="underline" target="_blank" rel="noopener" href={q.href}>{q.name}</a>{` (${q.fuer})${i < quellen.length - 1 ? ', ' : ''}`}</>
+      ))}
+    </p>
+  </div>
+</section>
