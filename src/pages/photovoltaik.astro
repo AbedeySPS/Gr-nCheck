@@ -1,17 +1,15 @@
 ---
 export const prerender = true;
 
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import FAQ from '../components/react/FAQ';
 import Icon from '../components/astro/Icon.astro';
+import PvHero from '../components/astro/PvHero.astro';
 import PvKosten from '../components/astro/PvKosten.astro';
 import PvLohntSich from '../components/astro/PvLohntSich.astro';
 import PvWeitereKosten from '../components/astro/PvWeitereKosten.astro';
-import pvBereich from '../assets/PV-Bereich.jpg';
-import pvKosten from '../assets/jakub-zerdzicki-heiYgqp0Tsk-unsplash.jpg';
 
 const faqItems = [
   {
@@ -55,86 +53,10 @@ const faqItems = [
 
   <main>
 
-    <!-- Hero -->
-    <section class="bg-brand px-6 pt-32 pb-20 md:pt-40 md:pb-28">
-      <div class="mx-auto max-w-7xl">
-        <div class="max-w-4xl">
-          <h1 class="mb-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white md:text-6xl">
-            <span class="mark-sun">Photovoltaik</span> in Deutschland<br class="hidden sm:block" />
-            die passende Solaranlage<br class="hidden sm:block" />
-            für Ihr Dach finden
-          </h1>
-
-          <p class="mb-10 max-w-[52ch] text-lg leading-relaxed text-white/85 md:text-xl">
-            GrünCheck vergleicht Photovoltaik-Anbieter in ganz Deutschland.
-            Erhalten Sie mehrere Angebote, vergleichen Sie kostenlos — und entscheiden Sie frei.
-          </p>
-
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href="/anfrage-photovoltaik" class="btn-on-dark">
-              Kostenlos anfragen
-              <Icon name="arrow" class="h-4 w-4" strokeWidth={2.5} />
-            </a>
-            <a
-              href="/rechner"
-              class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/40 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
-            >
-              Einsparrechner
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <PvHero />
     <PvKosten />
     <PvLohntSich />
     <PvWeitereKosten />
-
-    <!-- Intro -->
-    <section class="bg-white px-6 py-20 md:py-24">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
-          <div class="reveal">
-            <h2 class="mb-8 text-3xl font-bold tracking-tight text-ink md:text-4xl">
-              Lohnt sich Photovoltaik in Deutschland?
-            </h2>
-            <div class="max-w-[65ch] space-y-4 text-base leading-relaxed text-zinc-600 md:text-lg">
-              <p>
-                Photovoltaik lohnt sich in vielen Regionen Deutschlands — je nach Standort,
-                Dachausrichtung und Verschattung können die Erträge unterschiedlich ausfallen.
-                Eine Solaranlage erzeugt aus Sonnenlicht direkt nutzbaren Strom: zunächst
-                für den Eigenverbrauch im Haushalt, überschüssige Energie wird ins öffentliche
-                Stromnetz eingespeist und nach dem Erneuerbare-Energien-Gesetz (EEG) vergütet.
-              </p>
-              <p>
-                Ob sich eine Photovoltaikanlage für Ihr Gebäude lohnt, hängt von mehreren
-                Faktoren ab: Dachausrichtung, Dachneigung, mögliche Verschattung durch Bäume
-                oder Nachbargebäude sowie Ihr persönlicher Jahresstromverbrauch. Diese Faktoren
-                kann nur eine Vor-Ort-Bewertung zuverlässig klären.
-              </p>
-              <p>
-                GrünCheck verbindet Sie mit Solarbetrieben aus Ihrer Region.
-                Sie erhalten mehrere Angebote, können diese direkt vergleichen und entscheiden
-                unverbindlich — ohne selbst stundenlang recherchieren zu müssen.
-              </p>
-            </div>
-          </div>
-
-          <div class="reveal reveal-delay-1 pr-2 pb-2 md:pr-3.5 md:pb-3.5">
-            <Image
-              src={pvBereich}
-              alt="Monteur installiert Photovoltaik-Module auf einem Hausdach"
-              loading="lazy"
-              format="webp"
-              quality={75}
-              widths={[480, 768, 1080, 1380, 1920]}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              class="aspect-[4/3] min-h-[320px] w-full rounded-[1.5rem] object-cover object-[30%_35%] shadow-[8px_8px_0_var(--color-signal)] md:shadow-[14px_14px_0_var(--color-signal)]"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Vorteile -->
     <section class="bg-mint px-6 py-20 md:py-24">
@@ -182,56 +104,6 @@ const faqItems = [
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kosten -->
-    <section class="bg-white px-6 py-20 md:py-24">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <div class="reveal order-2 pr-2 pb-2 md:pr-3.5 md:pb-3.5 lg:order-1">
-            <Image
-              src={pvKosten}
-              alt="Photovoltaik-Module auf einem Hausdach"
-              loading="lazy"
-              format="webp"
-              quality={75}
-              widths={[480, 768, 1080, 1380, 1920]}
-              sizes="(min-width: 1024px) 620px, 100vw"
-              class="aspect-[4/3] min-h-[320px] w-full rounded-[1.5rem] object-cover shadow-[8px_8px_0_var(--color-signal)] md:shadow-[14px_14px_0_var(--color-signal)]"
-            />
-          </div>
-
-          <div class="reveal reveal-delay-1 order-1 lg:order-2">
-            <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">Wirtschaftlichkeit</p>
-            <h2 class="mb-8 text-3xl font-bold tracking-tight text-ink md:text-4xl">
-              Was kostet eine Photovoltaikanlage?
-            </h2>
-            <div class="max-w-[65ch] space-y-4 text-base leading-relaxed text-zinc-600 md:text-lg">
-              <p>
-                Die Kosten einer Solaranlage hängen von der installierten Leistung (kWp), der
-                Dachbeschaffenheit, der Qualität der Module und dem Wechselrichter sowie davon ab,
-                ob ein Batteriespeicher integriert werden soll. Für Einfamilienhäuser werden
-                typischerweise Anlagen zwischen fünf und fünfzehn Kilowatt-Peak installiert —
-                die sinnvolle Größe richtet sich nach Ihrem Jahresstromverbrauch und der
-                verfügbaren Dachfläche.
-              </p>
-              <p>
-                Pauschale Preisangaben ohne Standortanalyse sind wenig aussagekräftig, weil jedes
-                Dach unterschiedliche Anforderungen an Material und Montage stellt. Der verlässlichste
-                Weg: mehrere Angebote von qualifizierten Solarbetrieben einholen und direkt
-                vergleichen. Genau dabei hilft GrünCheck — kostenlos und unverbindlich.
-              </p>
-            </div>
-            <a
-              href="/rechner"
-              class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-brand transition-colors hover:text-brand-deep"
-            >
-              Einsparrechner starten
-              <Icon name="arrow" class="h-4 w-4" strokeWidth={2.5} />
-            </a>
-          </div>
         </div>
       </div>
     </section>

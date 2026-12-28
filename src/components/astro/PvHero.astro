@@ -1,0 +1,47 @@
+---
+/** Hero der Kosten-Landingpage /photovoltaik. */
+import { Picture } from 'astro:assets';
+import heroImage from '../../assets/hero-solaranlage-kosten.webp';
+import QuickRequest from '../react/QuickRequest';
+---
+
+<section class="overflow-hidden bg-brand pt-14 lg:pt-16">
+  <!-- Handy/Tablet: Überschrift, Bild mit Text darin, Formular.
+       Ab Laptop: Text und Formular links, Bild hochkant rechts. -->
+  <div class="mx-auto grid max-w-7xl grid-cols-1 px-6 pb-14 pt-8 sm:pt-14 lg:grid-cols-[1.5fr_1fr] lg:grid-rows-[1fr_auto_auto_auto_1fr] lg:gap-x-16 lg:pb-16 lg:pt-14">
+
+    <div class="lg:row-start-2">
+      <h1 class="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+        Was kostet Ihre <span class="mark-sun">Solaranlage</span>?
+      </h1>
+      <p class="mt-4 text-[1.625rem] font-extrabold leading-[1.25] tracking-tight text-white text-balance lg:text-[2rem]">
+        Mit einem Angebot für Ihr Dach wissen Sie es genau.
+      </p>
+    </div>
+
+    <div class="relative col-start-1 row-start-2 mr-2 mt-6 lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:mr-3 lg:mt-0 lg:self-center">
+      <Picture
+        src={heroImage}
+        formats={['avif', 'webp']}
+        widths={[480, 640, 828, 1080, 1380]}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        alt="Handwerker mit Tablet neben einer Solaranlage auf einem Ziegeldach"
+        class="aspect-[8/7] w-full rounded-[1.5rem] object-cover object-[60%_50%] shadow-[8px_8px_0_var(--color-sun)] sm:aspect-[4/3] lg:aspect-[4/5] lg:object-[62%_50%] lg:shadow-[14px_14px_0_var(--color-sun)]"
+        loading="eager"
+        fetchpriority="high"
+        quality={75}
+      />
+      <div class="absolute inset-0 rounded-[1.5rem] bg-gradient-to-t from-black/90 via-black/60 via-40% to-transparent to-75% lg:hidden" aria-hidden="true"></div>
+    </div>
+
+    <!-- Liegt bis Tablet unten im Bild, ab Laptop unter der Überschrift -->
+    <p class="relative col-start-1 row-start-2 mr-2 self-end p-4 text-base leading-[1.45] text-white lg:row-start-3 sm:p-7 sm:text-lg lg:mr-0 lg:mt-6 lg:max-w-[36rem] lg:p-0 lg:leading-relaxed">
+      Jedes Dach ist anders. GrünCheck hilft Ihnen zu einem handfesten Angebot: Wir vermitteln Ihre
+      Anfrage an Fachbetriebe aus Ihrer Region.
+    </p>
+
+    <div class="col-start-1 row-start-3 mr-2 mt-8 min-w-0 lg:row-start-4 lg:mr-0 lg:max-w-[36rem]">
+      <QuickRequest variant="solar" quelle="photovoltaik-hero" client:idle />
+    </div>
+  </div>
+</section>
