@@ -7,7 +7,7 @@
  *     data-blaettern                  jede neue Zahl klappt um wie bei einer Anzeigetafel
  *   data-aufspringen                  wird kurz größer und geht zurück
  *   data-balken                       SVG-Balken darin wachsen nacheinander von links
- *   data-zug                          Strich fährt unter dem Satz entlang und hält unter .mark-sun
+ *   data-zug="neu"                    Strich fährt unter dem Satz entlang und hält unter .mark-sun
  *
  * Im HTML steht immer der echte Endwert. Zwischenwerte erscheinen nur als ::after (global.css),
  * Suchmaschinen und Vorleseprogramme bekommen also nur die richtigen Zahlen.
@@ -19,8 +19,8 @@ const ZAHL = /\d{1,3}(?:\.\d{3})+|\d+/g;
 
 interface Animation1x {
   /** Startzustand, solange das Element noch unterhalb des Bildschirms liegt */
-  vorbereiten: () => void;
-  starten: () => void;
+  vorbereiten: () => unknown;
+  starten: () => unknown;
 }
 
 function zahlenlauf(el: HTMLElement): Animation1x {
@@ -106,13 +106,13 @@ const LESETEMPO_EM = 11;
 
 function zug(el: HTMLElement): Animation1x {
   const marke = el.querySelector<HTMLElement>('.mark-sun');
-  const verstecken = () => marke?.classList.add('mark-wartet');
 
   return {
-    vorbereiten: verstecken,
-    starten: () => {
+    vorbereiten: () => (el.dataset.zug = 'wartet'),
+    starten: async () => {
       if (!marke) return;
-      verstecken();
+      // Erst mit der richtigen Schrift stimmen Wortbreiten und Zeilenumbruch
+      await document.fonts.ready;
 
       // Zeilen so vermessen, wie sie gerade umbrechen
       const rahmen = el.getBoundingClientRect();
@@ -179,7 +179,7 @@ function zug(el: HTMLElement): Animation1x {
       const fertig = () => {
         waechter.disconnect();
         gleise.forEach((g) => g.remove());
-        marke.classList.remove('mark-wartet');
+        el.dataset.zug = 'fertig';
       };
       waechter.observe(el);
       fahrten.at(-1)?.finished.then(fertig, fertig);
@@ -219,7 +219,10 @@ export function initPvAnimationen() {
       const animation = bauen(el);
       offen.set(el, animation);
       // Schon Gelesenes (oberhalb) bleibt, wie es ist
-      if (el.getBoundingClientRect().bottom < 0) return;
+      if (el.getBoundingClientRect().bottom < 0) {
+        if (el.dataset.zug) el.dataset.zug = 'fertig';
+        return;
+      }
       animation.vorbereiten();
       beobachter.observe(el);
     });

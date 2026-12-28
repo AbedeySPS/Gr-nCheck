@@ -151,8 +151,15 @@ h1, h2, h3 {
 }
 
 /* Strich, der wie ein Zug unter der Überschrift entlangfährt: Gleis = eine Textzeile */
-.mark-sun.mark-wartet {
+[data-zug='wartet'] .mark-sun {
   background-size: 0 0.15em;
+}
+
+/* Schon vor dem Skript ausblenden, sonst blitzt der fertige Strich beim Laden kurz auf */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-zug='neu'] .mark-sun {
+    background-size: 0 0.15em;
+  }
 }
 
 .zug-gleis {
