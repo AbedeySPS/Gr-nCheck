@@ -1,0 +1,94 @@
+---
+/**
+ * „Lohnt sich das?“ — Beispielrechnung für /photovoltaik.
+ * Alle Annahmen stehen hier, die Beträge werden daraus berechnet.
+ */
+interface Annahmen {
+  preis: number;
+  eigenverbrauchKwh: number;
+  einspeisungKwh: number;
+  strompreis: number;
+  strompreisNiedrig: number;
+  verguetung: number;
+  betriebskosten: number;
+}
+
+const a: Annahmen = {
+  preis: 17160,
+  eigenverbrauchKwh: 2960,
+  einspeisungKwh: 6290,
+  strompreis: 0.373,
+  strompreisNiedrig: 0.3,
+  verguetung: 0.07,
+  betriebskosten: 300,
+};
+
+const euro = (n: number) =>
+  `${(Math.round(n / 10) * 10).toLocaleString('de-DE', { useGrouping: 'always' })} €`;
+const vorteil = (preisJeKwh: number) =>
+  a.eigenverbrauchKwh * preisJeKwh + a.einspeisungKwh * a.verguetung - a.betriebskosten;
+const jahre = (preisJeKwh: number) => Math.round(a.preis / vorteil(preisJeKwh));
+
+const zeilen = [
+  { label: 'Weniger Strom gekauft', info: '2.960 kWh zu 37,3 Cent', wert: euro(a.eigenverbrauchKwh * a.strompreis) },
+  { label: 'Vergütung für Ihren Überschuss', info: '6.290 kWh zu 7 Cent', wert: `+ ${euro(a.einspeisungKwh * a.verguetung)}` },
+  { label: 'Laufende Kosten', info: 'Wartung, Versicherung, Zähler', wert: `− ${euro(a.betriebskosten)}` },
+];
+---
+
+<section class="bg-white px-6 py-16 md:py-20">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-ink">
+      Lohnt sich eine Solaranlage für mich?
+    </h2>
+    <p class="mb-8 max-w-[58ch] text-base leading-relaxed text-zinc-700">
+      Oft ja, wenn Sie viel Solarstrom selbst nutzen. Jede Kilowattstunde vom eigenen Dach
+      müssen Sie nicht kaufen. Hier ein Beispiel.
+    </p>
+
+    <div class="mr-2 rounded-[1.25rem] border border-zinc-200 bg-white p-6 shadow-[8px_8px_0_var(--color-signal)] md:mr-3 md:p-8 md:shadow-[12px_12px_0_var(--color-signal)]">
+      <h3 class="text-base font-bold text-ink">Beispiel: Einfamilienhaus mit 4.000&nbsp;kWh Verbrauch im Jahr</h3>
+      <p class="mt-1 text-sm text-zinc-600">
+        Anlage mit 10 kWp und 6-kWh-Speicher für {euro(a.preis)}
+      </p>
+
+      <div class="mt-6 grid gap-8 md:grid-cols-[3fr_2fr] md:gap-10">
+        <dl>
+          {zeilen.map((z) => (
+            <div class="flex items-baseline justify-between gap-4 border-b border-zinc-200 py-3 first:pt-0">
+              <dt class="text-base text-ink">
+                {z.label}
+                <span class="block text-sm text-zinc-600">{z.info}</span>
+              </dt>
+              <dd class="shrink-0 text-base font-semibold tabular-nums text-ink">{z.wert}</dd>
+            </div>
+          ))}
+          <div class="flex items-baseline justify-between gap-4 pt-4">
+            <dt class="text-base font-bold text-ink">Vorteil im Jahr</dt>
+            <dd class="shrink-0 text-xl font-extrabold tabular-nums text-brand">rund {euro(vorteil(a.strompreis))}</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-col justify-center rounded-xl bg-mint p-5 md:p-6">
+          <p class="text-base font-bold text-ink">Bezahlt gemacht nach</p>
+          <p class="mt-1 text-3xl font-extrabold tracking-tight text-brand">etwa {jahre(a.strompreis)} Jahren</p>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-700">
+            Zahlen Sie nur 30 Cent für Ihren Strom, sind es etwa {jahre(a.strompreisNiedrig)} Jahre.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-7 text-xs leading-relaxed text-zinc-600">
+      Vereinfachte Beispielrechnung, keine Zusage. Nicht enthalten: Kreditzinsen, größere Reparaturen
+      oder ein neuer Speicher, nachlassende Leistung und künftige Strompreise. Die 7 Cent sind für
+      Anlagen mit Start 2027 vorgesehen, die Zustimmung der EU steht noch aus. Stand 28.12.2026. Quellen:{' '}
+      <a class="underline" href="https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten">Wüstenrot</a> (Anlage, Preis, Mengen, laufende Kosten),{' '}
+      <a class="underline" href="https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/">BDEW</a> (Strompreis),{' '}
+      <a class="underline" href="https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401">Verbraucherzentrale</a> (Vergütung).
+    </p>
+
+    <p class="mt-8 mb-4 text-base font-semibold text-ink">Wie die Rechnung bei Ihnen aussieht, hängt von Dach und Verbrauch ab.</p>
+    <a href="/anfrage-photovoltaik" class="btn-primary">Angebot für mein Dach anfragen</a>
+  </div>
+</section>
