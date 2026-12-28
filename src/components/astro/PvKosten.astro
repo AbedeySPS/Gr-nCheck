@@ -1,5 +1,9 @@
 ---
 /** Kostenblock für /photovoltaik. Preise und Stand-Angaben nur zusammen mit der Quelle ändern. */
+import { Image } from 'astro:assets';
+import AiLabel from './AiLabel.astro';
+import kostenBild from '../../assets/solaranlage-kosten-angebot-vergleichen.webp';
+
 interface Preis {
   titel: string;
   spanne: string;
@@ -46,26 +50,41 @@ const preise: Preis[] = [
       Nettopreise, Stand Juni 2026. Quelle:{' '}<a class="underline" href={ADAC}>ADAC</a>
     </p>
 
-    <div class="mt-10 max-w-[68ch]">
-      <h3 class="mb-3 text-lg font-bold text-ink">Die Kosten kurz im Überblick</h3>
-      <div class="space-y-4 text-base leading-relaxed text-zinc-700">
-        <p>
-          Auf ein typisches Einfamilienhaus kommen meist <strong class="font-semibold text-ink">5 bis 12 kWp</strong>.
-          So wird die Leistung einer Solaranlage angegeben. Pro kWp zahlen Sie üblicherweise{' '}
-          <strong class="font-semibold text-ink">1.000 bis 2.000&nbsp;€</strong>, bei größeren Anlagen oft weniger.
-          Ein Speicher kostet zusätzlich etwa <strong class="font-semibold text-ink">300 bis 700&nbsp;€</strong> pro
-          Kilowattstunde Speichergröße, inklusive Einbau.
-        </p>
-        <p>
-          Für Wartung, Versicherung und Zähler kommen rund{' '}
-          <strong class="font-semibold text-ink">200 bis 400&nbsp;€ im Jahr</strong> dazu. Mehrwertsteuer fällt bei
-          Anlagen bis 30 kWp in der Regel nicht an. Wie viel Sie am Ende zahlen, hängt vor allem von der
-          Größe, dem Aufwand am Dach und der Technik ab.
+    <div class="mt-10 grid md:grid-cols-[minmax(0,1fr)_280px] md:grid-rows-[auto_1fr] md:gap-x-12">
+      <h3 class="mb-4 text-lg font-bold text-ink md:mb-3">Die Kosten kurz im Überblick</h3>
+      <div class="relative mb-7 mr-2 self-start md:col-start-2 md:row-span-2 md:row-start-1 md:mb-0">
+        <Image
+          src={kostenBild}
+          alt="Paar um die 60 prüft am Küchentisch ein Angebot für eine Solaranlage"
+          loading="lazy"
+          format="webp"
+          quality={75}
+          widths={[384, 640, 750, 1080]}
+          sizes="(min-width: 768px) 272px, calc(100vw - 56px)"
+          class="aspect-[6/5] w-full rounded-[1.25rem] object-cover object-[50%_35%] shadow-[8px_8px_0_var(--color-sun)] md:aspect-square"
+        />
+        <AiLabel />
+      </div>
+      <div>
+        <div class="space-y-4 text-base leading-relaxed text-zinc-700">
+          <p>
+            Auf ein typisches Einfamilienhaus kommen meist <strong class="font-semibold text-ink">5 bis 12 kWp</strong>.
+            So wird die Leistung einer Solaranlage angegeben. Pro kWp zahlen Sie üblicherweise{' '}
+            <strong class="font-semibold text-ink">1.000 bis 2.000&nbsp;€</strong>, bei größeren Anlagen oft weniger.
+            Ein Speicher kostet zusätzlich etwa <strong class="font-semibold text-ink">300 bis 700&nbsp;€</strong> pro
+            Kilowattstunde Speichergröße, inklusive Einbau.
+          </p>
+          <p>
+            Für Wartung, Versicherung und Zähler kommen rund{' '}
+            <strong class="font-semibold text-ink">200 bis 400&nbsp;€ im Jahr</strong> dazu. Mehrwertsteuer fällt bei
+            Anlagen bis 30 kWp in der Regel nicht an. Wie viel Sie am Ende zahlen, hängt vor allem von der
+            Größe, dem Aufwand am Dach und der Technik ab.
+          </p>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-zinc-600">
+          Stand Dezember 2026. Quellen:{' '}<a class="underline" href={ADAC}>ADAC</a>{' '}(Größe, Preis pro kWp, Mehrwertsteuer),{' '}<a class="underline" href={WUESTENROT}>Wüstenrot</a>{' '}(Speicher, laufende Kosten)
         </p>
       </div>
-      <p class="mt-3 text-xs leading-relaxed text-zinc-600">
-        Stand Dezember 2026. Quellen:{' '}<a class="underline" href={ADAC}>ADAC</a>{' '}(Größe, Preis pro kWp, Mehrwertsteuer),{' '}<a class="underline" href={WUESTENROT}>Wüstenrot</a>{' '}(Speicher, laufende Kosten)
-      </p>
     </div>
 
     <div class="mt-10 rounded-xl border-l-4 border-sun bg-mint p-5">
