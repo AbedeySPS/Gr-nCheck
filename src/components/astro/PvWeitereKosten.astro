@@ -1,0 +1,81 @@
+---
+/** Nebenkosten und Unterhalt für /photovoltaik. Beträge nur zusammen mit Quelle und Stand ändern. */
+interface Posten {
+  label: string;
+  info: string;
+  wert: string;
+}
+
+interface Gruppe {
+  titel: string;
+  posten: Posten[];
+}
+
+const gruppen: Gruppe[] = [
+  {
+    titel: 'Einmalig, nur wenn nötig',
+    posten: [
+      { label: 'Zählerschrank erneuern', info: 'bei älterer Elektrik', wert: '2.000 – 3.500 €' },
+      { label: 'Wallbox mit Einbau', info: 'wenn Sie ein E-Auto laden', wert: '1.200 – 3.500 €' },
+      { label: 'Neuer Wechselrichter', info: 'nach etwa 15 Jahren', wert: '1.300 – 3.100 €' },
+    ],
+  },
+  {
+    titel: 'Jedes Jahr',
+    posten: [
+      { label: 'Wartung', info: 'je nach Vertrag', wert: '50 – 300 €' },
+      { label: 'Versicherung', info: 'eigener Vertrag für die Anlage', wert: 'ca. 100 €' },
+      { label: 'Smart Meter', info: 'der digitale Stromzähler', wert: '40 – 50 €' },
+    ],
+  },
+];
+
+const quellen = [
+  { name: 'Verbraucherzentrale Bremen', fuer: 'Zählerschrank', href: 'https://www.verbraucherzentrale-bremen.de/sites/default/files/2025-11/vzbremen_photovoltaik_2025_final_druck.pdf' },
+  { name: 'ADAC', fuer: 'Wallbox', href: 'https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/wallbox-kosten/' },
+  { name: 'Aroundhome', fuer: 'Wechselrichter', href: 'https://www.aroundhome.de/solaranlage/lebensdauer/' },
+  { name: 'Wüstenrot', fuer: 'jährliche Kosten', href: 'https://www.wuestenrot.de/modernisieren/photovoltaikanlage-kosten' },
+];
+---
+
+<section class="bg-mint px-6 py-16 md:py-20">
+  <div class="mx-auto max-w-4xl">
+    <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-ink">
+      Welche Kosten kommen noch dazu?
+    </h2>
+    <p class="mb-8 max-w-[58ch] text-base leading-relaxed text-zinc-700">
+      Für den Betrieb sollten Sie meist 200 bis 400&nbsp;€ im Jahr einplanen. Einmalige Kosten
+      hängen davon ab, wie Ihr Haus ausgestattet ist.
+    </p>
+
+    <div class="mr-2 grid gap-7 md:mr-3 md:grid-cols-2 md:gap-8">
+      {gruppen.map((g) => (
+        <div class="rounded-[1.25rem] bg-white p-5 shadow-[8px_8px_0_var(--color-signal)] md:p-6 md:shadow-[12px_12px_0_var(--color-signal)]">
+          <h3 class="mb-2 text-lg font-bold text-ink">{g.titel}</h3>
+          <dl>
+            {g.posten.map((p) => (
+              <div class="flex items-baseline justify-between gap-3 border-b border-zinc-200 py-3 last:border-0 last:pb-0">
+                <dt class="text-base text-ink">
+                  {p.label}
+                  <span class="block text-sm text-zinc-600">{p.info}</span>
+                </dt>
+                <dd class="shrink-0 text-base font-bold tabular-nums text-brand">{p.wert}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-9 max-w-[68ch] text-base leading-relaxed text-zinc-700">
+      <strong class="font-semibold text-ink">Tipp fürs Angebot:</strong> Fragen Sie nach, ob Gerüst,
+      Elektroarbeiten und Anmeldung im Preis enthalten sind. So vergleichen Sie Angebote fair.
+    </p>
+    <p class="mt-4 text-xs leading-relaxed text-zinc-600">
+      Grobe Richtwerte, abgerufen am 28.12.2026. Quellen:{' '}
+      {quellen.map((q, i) => (
+        <><a class="underline" href={q.href}>{q.name}</a>{` (${q.fuer})${i < quellen.length - 1 ? ', ' : ''}`}</>
+      ))}
+    </p>
+  </div>
+</section>
