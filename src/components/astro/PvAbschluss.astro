@@ -1,13 +1,20 @@
 ---
-/** Abschluss der Kostenseite: PLZ-Feld wie im Hero. */
+/** Abschluss der Photovoltaik-Unterseiten: PLZ-Feld wie im Hero. Überschrift kommt in den Slot. */
 import QuickRequest from '../react/QuickRequest';
+
+interface Props {
+  /** Herkunft für die Auswertung, siehe QuickRequest */
+  quelle: string;
+}
+
+const { quelle } = Astro.props;
 ---
 
 <section class="overflow-hidden bg-brand px-6 py-16 md:py-20" aria-labelledby="abschluss-titel">
   <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_36rem] lg:gap-16">
     <div>
       <h2 id="abschluss-titel" class="text-3xl font-extrabold leading-[1.12] tracking-tight text-white text-balance sm:text-4xl">
-        Die üblichen Preise kennen Sie jetzt. Fehlt noch der für <span class="mark-sun">Ihr Dach</span>.
+        <slot />
       </h2>
       <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-white sm:text-lg">
         Mit Ihrer Postleitzahl geht es los. Wir vermitteln Ihre Anfrage an Fachbetriebe aus Ihrer
@@ -15,7 +22,7 @@ import QuickRequest from '../react/QuickRequest';
       </p>
     </div>
     <div id="direkt-anfragen" class="mr-2 min-w-0 scroll-mt-24 lg:mr-3">
-      <QuickRequest variant="solar" quelle="photovoltaik-kosten-abschluss" client:visible />
+      <QuickRequest variant="solar" quelle={quelle} client:visible />
     </div>
   </div>
 </section>

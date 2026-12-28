@@ -28,7 +28,9 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     label: 'Photovoltaik',
     href: '/photovoltaik',
-    children: [{ label: 'Kosten & Preise', href: '/photovoltaik/kosten' }],
+    children: [
+      { label: 'Kosten & Preise', href: '/photovoltaik/kosten' },
+    ],
   },
   { label: 'Wärmepumpen', href: '/waermepumpe' },
   { label: 'Energieberatung', href: '/energieberatung' },
