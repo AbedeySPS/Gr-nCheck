@@ -17,6 +17,8 @@ export default defineConfig({
       formats: ['image/avif', 'image/webp'],
     },
   }),
+  // Astro 7 entfernt sonst Leerzeichen an Zeilenumbrüchen im Code („Solaranlagefür“).
+  compressHTML: true,
   // Stylesheet direkt in die Seite, damit es das erste Anzeigen nicht blockiert.
   build: { inlineStylesheets: 'always' },
   integrations: [react(), sitemap()],
