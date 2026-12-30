@@ -203,29 +203,44 @@ const fragen = [
     id="lohnt-sich"
     titel="Wann lohnt sich eine Wärmepumpe?"
     quellen={[
-      { name: 'ADAC', fuer: 'Vorlauftemperatur', href: Q.adacAltbau },
-      { name: 'ADAC', fuer: 'Vergleich mit Gas, Tarif', href: Q.adacWp },
-      { name: 'ADAC', fuer: 'Strom sparen', href: Q.adacJaz },
+      { name: 'Verivox', fuer: 'Gas- und Strompreis, Stromverbrauch, Dezember 2026', href: Q.verivoxHeizen },
+      { name: 'HeizOel24', fuer: 'Ölpreis, 30.12.2026', href: Q.heizoel },
+      { name: 'co2online', fuer: 'Liter Öl in kWh', href: Q.heizspiegel },
+      { name: 'IWU', fuer: 'Heizkörper, 55 °C', href: Q.iwuWp },
+      { name: 'IWU', fuer: 'gedämmte Dächer, 2016', href: Q.iwuBestand },
       { name: 'Fraunhofer ISE', fuer: 'Messung an 77 Anlagen, 2025', href: Q.ise },
+      { name: 'Fraunhofer ISE', fuer: 'Fenster, Schlussbericht', href: Q.iseBericht },
+      { name: 'ADAC', fuer: 'Selbsttest', href: Q.adacAltbau },
+      { name: 'ADAC', fuer: 'Tarif', href: Q.adacWp },
+      { name: 'ADAC', fuer: 'Strom sparen', href: Q.adacJaz },
       { name: 'Verbraucherzentrale Energieberatung', fuer: 'Solarstrom', href: Q.vzWpPv },
     ]}
   >
     <Fragment slot="text">
       <p>
-        <strong>Sie lohnt sich vor allem, wenn Ihr Haus mit höchstens 55&nbsp;°C warmem Heizwasser auskommt.</strong> Das ist auch in
-        vielen älteren Häusern so. Fraunhofer hat 77 Anlagen in Häusern der Baujahre 1826 bis 2001 gemessen und keinen Zusammenhang
-        zwischen Baujahr und Effizienz gefunden.
+        <strong>Sie lohnt sich vor allem, wenn Ihr Haus mit höchstens 55&nbsp;°C warmem Heizwasser auskommt.</strong> Ein Beispiel:
+        Sie verbrauchen im Jahr 20.000&nbsp;kWh Gas oder 2.000&nbsp;Liter Öl. Eine Wärmepumpe braucht dafür etwa 6.000&nbsp;kWh
+        Strom. Damit heizen Sie rund 1.100&nbsp;€ günstiger als mit Gas und rund 1.300&nbsp;€ günstiger als mit Öl.
       </p>
     </Fragment>
     <Balken
       titel="Heizkosten im Jahr im Vergleich"
-      max={2262}
+      max={2973}
       zeilen={[
-        { name: 'Gasheizung', bis: 2262, wert: '2.262 €' },
-        { name: 'Wärmepumpe, Durchschnitt', bis: 1571, wert: '1.571 €' },
-        { name: 'Wärmepumpe, sehr gut', bis: 1337, wert: '1.337 €' },
+        { name: '2.000 Liter Öl', bis: 2973, wert: '2.973 €' },
+        { name: '20.000 kWh Gas', bis: 2718, wert: '2.718 €' },
+        { name: 'Wärmepumpe', bis: 1638, wert: '1.638 €' },
       ]}
-      text="Haus mit 20.000 kWh Gasverbrauch, Strom für 26,7 Cent. Sehr gut heißt Jahresarbeitszahl 4,0 (Beispiel des ADAC mit Zahlen von Verivox). Für den Durchschnitt haben wir mit 3,4 gerechnet, dem Messwert von Fraunhofer für Luft-Wasser."
+      text="Eigene Rechnung mit Durchschnittspreisen: Öl 1,49 € pro Liter (30.12.2026), Gas 13,59 Cent pro kWh (November 2026), Strom für Wärmepumpen 27,3 Cent. Die Wärmepumpe macht hier aus 1 kWh Strom 3,3 kWh Wärme. Ohne Anschaffung und Wartung. Vor allem der Ölpreis schwankt stark."
+    />
+    <Punkte
+      titel="Warum reichen 55 °C auch in vielen Altbauten?"
+      punkte={[
+        { titel: 'Große Heizkörper', text: 'Früher wurden Heizkörper oft größer gewählt als nötig. Dieser Puffer hilft heute: Das Wasser muss nicht mehr so heiß sein.' },
+        { titel: 'Bessere Gebäudehülle', text: 'Viele Häuser haben seitdem neue Fenster oder eine Dämmung bekommen. Bei 61 % der Häuser bis Baujahr 1978 war 2016 das Dach oder die oberste Decke nachträglich gedämmt.' },
+        { titel: 'In der Praxis gemessen', text: 'Fraunhofer hat 77 Anlagen in Häusern ab Baujahr 1826 untersucht. Das Alter des Hauses spielte für die Effizienz keine Rolle. Bei den älteren Häusern waren 95 % der Fenster schon erneuert.' },
+        { titel: 'Selbst testen', text: 'Senken Sie die Vorlauftemperatur an einem kalten Tag langsam auf 50 bis 55 °C. Bleiben alle Räume warm, ist Ihr Haus grundsätzlich geeignet.' },
+      ]}
     />
     <Punkte
       titel="Das macht den Betrieb günstiger"

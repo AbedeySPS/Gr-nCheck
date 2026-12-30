@@ -21,7 +21,7 @@ const fragen = [
   },
   {
     question: 'Funktioniert eine Wärmepumpe mit alten Heizkörpern?',
-    answer: 'Oft ja. Normale Heizkörper sind laut Verbraucherzentrale kein Hindernis. Alte Heizkörper sind aber oft für heißeres Wasser ausgelegt. Reichen sie in einzelnen Räumen nicht, helfen dort größere. Eine Fußbodenheizung ist nicht nötig.',
+    answer: 'Oft ja. Alte Heizkörper waren zwar meist für heißeres Wasser gedacht, wurden aber oft größer gewählt als nötig. Hat das Haus seitdem neue Fenster oder eine Dämmung bekommen, reicht häufig kühleres Wasser. Reichen sie in einzelnen Räumen nicht, helfen dort größere. Eine Fußbodenheizung ist nicht nötig.',
   },
   {
     question: 'Was kostet eine Wärmepumpe im Altbau zusätzlich?',
@@ -43,6 +43,7 @@ const fragen = [
   motiv="Saniertes älteres Haus mit Wärmepumpe im Vorgarten"
   themen={[
     { id: 'geht-das', label: 'Geht das?' },
+    { id: 'heizkoerper', label: 'Alte Heizkörper' },
     { id: 'test', label: 'Selbsttest' },
     { id: 'verbessern', label: 'Haus vorbereiten' },
     { id: 'kosten', label: 'Kosten' },
@@ -54,7 +55,8 @@ const fragen = [
   fragenQuellen={[
     { name: 'Fraunhofer ISE', fuer: 'Baujahr', href: Q.ise },
     { name: 'ADAC', fuer: 'Dämmung, Heizkörper, Kosten', href: Q.adacAltbau },
-    { name: 'Verbraucherzentrale', fuer: 'Heizkörper', href: Q.vzWp },
+    { name: 'Verbraucherzentrale', fuer: 'Fußbodenheizung', href: Q.vzWp },
+    { name: 'IWU', fuer: 'alte Heizkörper', href: Q.iwuWp },
   ]}
   weiter={[
     { href: '/waermepumpe/funktion/stromverbrauch', titel: 'Stromverbrauch', text: 'So rechnen Sie den Verbrauch für Ihr Haus aus.' },
@@ -92,9 +94,35 @@ const fragen = [
   </Block>
 
   <Block
+    id="heizkoerper"
+    titel="Warum reichen 55 °C auch mit alten Heizkörpern?"
+    mint
+    quellen={[
+      { name: 'IWU', fuer: 'Heizkörper, Fenster, 55 °C', href: Q.iwuWp },
+      { name: 'IWU', fuer: 'Dämmung in Altbauten, 2016', href: Q.iwuBestand },
+      { name: 'Fraunhofer ISE', fuer: 'Fenster, Schlussbericht', href: Q.iseBericht },
+      { name: 'Marek Miara, Fraunhofer ISE', fuer: 'Häuser ohne Sanierung, 2021', href: Q.iseBestand },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Weil die Heizkörper früher oft größer gewählt wurden als nötig und viele Häuser seitdem weniger Wärme
+        verlieren.</strong> Beides zusammen ist heute Ihr Puffer: Dieselben Heizkörper machen die Räume auch mit kühlerem Wasser warm.
+      </p>
+      <p>Das gilt nicht für jedes Haus. Der Test im nächsten Abschnitt zeigt es für Ihres.</p>
+    </Fragment>
+    <Karten
+      karten={[
+        { wert: '61 %', titel: 'mit gedämmtem Dach', text: 'So viele Häuser bis Baujahr 1978 hatten 2016 ein nachträglich gedämmtes Dach oder eine gedämmte oberste Decke.' },
+        { wert: '95 %', titel: 'erneuerte Fenster', text: 'So hoch war der Anteil bei den Häusern bis 1979, in denen Fraunhofer Wärmepumpen gemessen hat.' },
+        { wert: 'ca. 55 °C', titel: 'auch ohne Sanierung', text: 'Mehr brauchte es in Messungen des Fraunhofer ISE auch in unsanierten Häusern mit alten Heizkörpern nicht.' },
+      ]}
+    />
+  </Block>
+
+  <Block
     id="test"
     titel="Wie teste ich, ob mein Haus für eine Wärmepumpe geeignet ist?"
-    mint
     quellen={[{ name: 'ADAC', fuer: 'Selbsttest', href: Q.adacAltbau }]}
   >
     <Fragment slot="text">
