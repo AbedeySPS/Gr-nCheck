@@ -11,6 +11,7 @@ import Balken from '../../components/astro/ratgeber/Balken.astro';
 import Hinweis from '../../components/astro/ratgeber/Hinweis.astro';
 import { Q } from '../../lib/quellen';
 import bildHero from '../../assets/startseite-waermepumpe-service-bg.webp';
+import bildEinbau from '../../assets/waermepumpe-kosten-mit-einbau-einfamilienhaus.webp';
 import bildAngebot from '../../assets/photovoltaik-angebote-vergleichen-unterlagen.webp';
 
 const preise = [
@@ -76,6 +77,9 @@ const fragen = [
   <Block
     id="preise"
     titel="Was kostet eine Wärmepumpe mit Einbau?"
+    bild={bildEinbau}
+    bildAlt="Eingebaute Luft-Wasser-Wärmepumpe an einem Einfamilienhaus, daneben sitzt ein Golden Retriever"
+    bildAusschnitt="object-[48%_50%] md:!aspect-[6/5]"
     quellen={[
       { name: 'ADAC', fuer: 'Preise, November 2026', href: Q.adacWp },
       { name: 'Bosch', fuer: 'Temperatur im Grundwasser', href: Q.boschFunktion },

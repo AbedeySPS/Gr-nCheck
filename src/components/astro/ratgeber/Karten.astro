@@ -20,7 +20,7 @@ const Liste = nummeriert ? 'ol' : 'ul';
         <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand text-base font-bold text-white" aria-hidden="true">{i + 1}</span>
       )}
       {k.wert && (
-        <p class="text-[1.75rem] font-extrabold leading-tight tracking-tight tabular-nums text-brand">
+        <p class:list={['font-extrabold leading-tight tracking-tight tabular-nums text-brand', k.wert.length > 14 ? 'whitespace-nowrap text-[1.75rem] max-[360px]:text-2xl md:text-lg lg:text-2xl' : 'text-[1.75rem]']}>
           <span class="inline-block" data-lauf={k.von ? '' : undefined} data-von={k.von} data-schritt={k.von ? 100 : undefined}>{k.von ? k.wert : nb(k.wert)}</span>
         </p>
       )}
