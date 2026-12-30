@@ -30,6 +30,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     href: '/photovoltaik',
     children: [
       { label: 'Kosten & Preise', href: '/photovoltaik/kosten' },
+      { label: 'Angebote finden', href: '/photovoltaik/angebote' },
       { label: 'Allgemeines', href: '/photovoltaik/allgemeines' },
     ],
   },

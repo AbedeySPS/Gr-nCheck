@@ -32,6 +32,8 @@ interface Props {
   variant?: Variant;
   /** Wert für `quelle` im dataLayer-Event kategorie_gewaehlt */
   quelle: string;
+  /** Eigener Text für den Absende-Button, sonst gilt SUBMIT_LABEL */
+  buttonText?: string;
 }
 
 interface Option {
@@ -66,7 +68,7 @@ function StepBadge({ n }: { n: number }) {
   );
 }
 
-export default function QuickRequest({ variant = 'hero', quelle }: Props) {
+export default function QuickRequest({ variant = 'hero', quelle, buttonText }: Props) {
   const uid = useId();
   const [kategorie, setKategorie] = useState<AnfrageKategorie | ''>(variant === 'card' ? '' : 'photovoltaik');
   const [plz, setPlz] = useState('');
@@ -194,7 +196,7 @@ export default function QuickRequest({ variant = 'hero', quelle }: Props) {
               {plzCheck}
             </div>
             <button type="submit" className="btn-primary h-14 px-4! text-base shadow-[5px_5px_0_var(--color-signal)]! hover:shadow-[6px_6px_0_var(--color-signal)]! sm:text-lg">
-              {SUBMIT_LABEL[variant]}
+              {buttonText ?? SUBMIT_LABEL[variant]}
               <Icon name="arrow" className={solar ? 'hidden h-5 w-5 sm:block' : 'h-5 w-5'} strokeWidth={2.5} />
             </button>
           </div>
