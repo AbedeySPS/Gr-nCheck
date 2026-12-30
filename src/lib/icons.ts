@@ -37,6 +37,12 @@ export const ICONS = {
   /** Brief mit Fahrtlinien (wird verschickt) */
   send:
     '<rect x="8" y="5.5" width="14.5" height="13" rx="2"/><path d="m8.6 7 6.65 5.5L21.9 7"/><path d="M2.5 8.5H5M1 12h4M2.5 15.5H5"/>',
+  /** Brief, der ankommt */
+  received:
+    '<rect x="3" y="9.5" width="18" height="12" rx="2"/><path d="m3.7 10.7 8.3 6 8.3-6"/><path d="M12 1.5v5.3M9.4 4.4 12 7l2.6-2.6"/>',
+  /** Berater mit Headset */
+  support:
+    '<path d="M8.2 6.6v2.7a3.8 3.8 0 0 0 7.6 0V6.6"/><path d="M8.2 6.9c2.6.4 4.7-.2 5.8-1.5.4.8 1 1.3 1.8 1.5"/><path d="M7 6.9a5 5 0 0 1 10 0"/><rect x="5.6" y="6.9" width="2.6" height="3.8" rx="1"/><rect x="15.8" y="6.9" width="2.6" height="3.8" rx="1"/><path d="M17.1 10.7c0 1.7-1.2 2.3-3.3 2.3"/><path d="M4 21.5v-.8a4.2 4.2 0 0 1 4.2-4.2h7.6a4.2 4.2 0 0 1 4.2 4.2v.8"/><path d="m9.8 16.5 2.2 2.3 2.2-2.3"/>',
   /** Handwerker mit Schutzhelm */
   craftsman:
     '<path d="M6.5 8.5a5.5 5.5 0 0 1 11 0"/><path d="M4.8 8.5h14.4M10.3 3.3v2.7M13.7 3.3v2.7"/><path d="M7.8 8.5v1.7a4.2 4.2 0 0 0 8.4 0V8.5"/><path d="M4 21.5v-1a4.5 4.5 0 0 1 4.5-4.5h7a4.5 4.5 0 0 1 4.5 4.5v1"/><path d="M9 16v5.5M15 16v5.5M9 19h6"/>',

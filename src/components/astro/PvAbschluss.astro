@@ -7,9 +7,11 @@ interface Props {
   quelle: string;
   /** Oranger Strich fährt im Lesetempo unter der Überschrift entlang (src/scripts/pv-animationen.ts) */
   zug?: boolean;
+  /** Eigener Text für den Absende-Button */
+  buttonText?: string;
 }
 
-const { quelle, zug = false } = Astro.props;
+const { quelle, zug = false, buttonText } = Astro.props;
 ---
 
 <section class="overflow-hidden bg-brand px-6 py-16 md:py-20" aria-labelledby="abschluss-titel">
@@ -24,7 +26,7 @@ const { quelle, zug = false } = Astro.props;
       </p>
     </div>
     <div id="direkt-anfragen" class="mr-2 min-w-0 scroll-mt-24 lg:mr-3">
-      <QuickRequest variant="solar" quelle={quelle} client:visible />
+      <QuickRequest variant="solar" quelle={quelle} buttonText={buttonText} client:visible />
     </div>
   </div>
 </section>

@@ -1,0 +1,604 @@
+---
+/**
+ * Google-Ads-Landingpage für die Anzeigengruppe „Angebot“ (Anbieter, Angebot, kaufen, installieren).
+ * Zahlen nur zusammen mit der Quelle ändern. Der Ablauf muss zu Formular, Einwilligungstext
+ * (lib/aroundhome/shared.ts) und den AGB von Aroundhome passen.
+ */
+export const prerender = true;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/astro/Header.astro';
+import Footer from '../../components/astro/Footer.astro';
+import { Image, Picture } from 'astro:assets';
+import AiLabel from '../../components/astro/AiLabel.astro';
+import Icon from '../../components/astro/Icon.astro';
+import PvAbschluss from '../../components/astro/PvAbschluss.astro';
+import QuickRequest from '../../components/react/QuickRequest';
+import FAQ from '../../components/react/FAQ';
+import { SITE } from '../../lib/constants';
+import bildHero from '../../assets/photovoltaik-anbieter-begruesst-hausbesitzer.webp';
+import bildAnfrage from '../../assets/hausbesitzerin-telefoniert-photovoltaik-angebot.webp';
+import bildAnbieter from '../../assets/solaranlagen-anbieter-besichtigt-dach.webp';
+import bildMontage from '../../assets/solaranlage-installieren-handwerker-dach.webp';
+import bildAngebot from '../../assets/photovoltaik-angebote-vergleichen-unterlagen.webp';
+
+const STAND = '30.12.2026';
+const BUTTON = 'Kostenlos Angebote anfordern';
+
+const Q = {
+  aroundhome: 'https://www.aroundhome.de/agb/',
+  adacUmfrage: 'https://www.adac.de/rund-ums-haus/energie/solar/photovoltaik-installieren-trotz-handwerkermangel/',
+  adacAnmelden: 'https://www.adac.de/rund-ums-haus/energie/versorgung/solaranlage-anmelden/',
+  vzPlanung: 'https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/photovoltaik-was-bei-der-planung-einer-solaranlage-wichtig-ist-5574',
+  vzMaschen: 'https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/verkaufsmaschen-bei-solaranlagen-und-waermepumpen-erkennen-122643',
+  vzPreise: 'https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/was-kostet-eine-photovoltaikanlage-49155',
+  vzCheckliste: 'https://www.verbraucherzentrale.nrw/media/21612/download',
+  vzAngebot: 'https://verbraucherzentrale.nrw/node/84212',
+  vzBremen: 'https://www.verbraucherzentrale-bremen.de/sites/default/files/2025-11/vzbremen_photovoltaik_2025_final_druck.pdf',
+  vzEeg: 'https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/eeg-2027-was-ab-januar-fuer-photovoltaikanlagen-gilt-75401',
+  solarzentrum: 'https://www.berlin.de/solarcity/solarzentrum/information/anwendungsbereiche/in-wohngebaeuden/ein-und-zweifamilienhaus/finden-von-anbieter-innen/',
+  homeandsmart: 'https://www.homeandsmart.de/pv-anbieter-vergleich',
+  pvInfo: 'https://www.photovoltaik.info/lokaler-handwerker-oder-ueberregionaler-pv-installateur/',
+  utopia: 'https://utopia.de/ratgeber/wucher-bei-solaranlagen-so-vermeidest-du-zu-hohe-preise_951463/',
+  finanztip: 'https://www.finanztip.de/presse/pm-solaranlagen-kauf/',
+  installation: 'https://www.aroundhome.de/solaranlage/wie-laeuft-die-installation-einer-solaranlage-ab/',
+};
+
+const schritte = [
+  {
+    icon: 'form',
+    titel: 'Anfrage ausfüllen',
+    text: 'Sie geben Postleitzahl, Angaben zu Dach und Stromverbrauch und Ihre Kontaktdaten ein. Das dauert etwa 3 Minuten.',
+  },
+  {
+    icon: 'support',
+    titel: 'Ein Berater meldet sich',
+    text: 'Er geht Ihre Anfrage kurz mit Ihnen durch und klärt offene Fragen, damit die Angebote zu Ihrem Haus passen.',
+  },
+  {
+    icon: 'received',
+    titel: 'Angebote bekommen',
+    text: 'Bis zu drei Fachfirmen melden sich bei Ihnen und machen Angebote. Sie entscheiden, ob eine davon passt.',
+  },
+] as const;
+
+const guteZeichen = [
+  { titel: 'Kommt aus der Nähe', text: 'Bei Problemen ist der Betrieb schneller wieder da.' },
+  { titel: 'Schaut sich Ihr Haus an', text: 'Ein gutes Angebot beruht auf einem Termin vor Ort.' },
+  { titel: 'Nennt Referenzen', text: 'Fragen Sie nach Anlagen, die Sie sich ansehen können.' },
+  { titel: 'Ist dafür ausgebildet', text: 'Zum Beispiel durch Schulungen der Hersteller oder eine Fortbildung der Handwerkskammer.' },
+];
+
+const warnzeichen = [
+  { titel: '„Nur noch heute“', text: 'Rabatte mit Frist sollen Sie zur schnellen Unterschrift bringen.' },
+  { titel: 'Preis ohne Besichtigung', text: 'Pauschale Pakete passen oft nicht zum Haus.' },
+  { titel: 'Geld im Voraus', text: 'Zahlen Sie nichts für Arbeiten oder Lieferungen, die noch ausstehen.' },
+  { titel: 'Überraschender Besuch', text: 'Unterschreiben Sie nichts spontan an der Haustür oder am Telefon.' },
+];
+
+const vorteile = [
+  {
+    titel: 'Vorteile regionaler Handwerker',
+    punkte: [
+      { titel: 'Persönlicher Kontakt', text: 'Sie haben einen festen Ansprechpartner und einen Termin bei Ihnen zu Hause.' },
+      { titel: 'Kurze Wege', text: 'Bei Fragen oder Reklamationen ist der Betrieb schneller da.' },
+      { titel: 'Kennt die Gegend', text: 'Er weiß oft, was der Netzbetreiber und die Bauvorschriften vor Ort verlangen.' },
+      { titel: 'Oft günstiger', text: 'Regionale Angebote liegen häufig unter denen großer Anbieter.' },
+    ],
+  },
+  {
+    titel: 'Vorteile überregionaler Anbieter',
+    punkte: [
+      { titel: 'Alles aus einer Hand', text: 'Dach, Elektrik und Anmeldung koordiniert der Anbieter für Sie.' },
+      { titel: 'Oft schneller fertig', text: 'Feste Abläufe verkürzen häufig die Wartezeit.' },
+      { titel: 'Viel Erfahrung', text: 'Große Anbieter haben oft schon viele Anlagen gebaut.' },
+      { titel: 'Bequem online planen', text: 'Sie stellen Ihre Anlage am Computer zusammen und bekommen ein Komplettpaket.' },
+    ],
+  },
+];
+
+const studien = [
+  {
+    wert: '80 %',
+    von: '10',
+    titel: 'Preisunterschied für denselben Kunden',
+    text: 'So weit lagen die Angebote in einem Test von Finanztip höchstens auseinander.',
+    quelle: { name: 'Finanztip, 26 Angebote, 2021', href: Q.finanztip },
+  },
+  {
+    wert: '4 von 26',
+    von: '26|26',
+    titel: 'Angebote mit Einzelpreisen',
+    text: 'Nur diese vier führten Bauteile und Leistungen einzeln auf. Beim Rest war Vergleichen schwer.',
+    quelle: { name: 'Finanztip, derselbe Test', href: Q.finanztip },
+  },
+  {
+    wert: '8.000 €',
+    von: '0',
+    schritt: 100,
+    titel: 'Preisspanne bei gleicher Größe',
+    text: 'Übliche Angebote liegen bei 1.200 bis 2.000\u00a0€ pro kWp. Für 10\u00a0kWp sind das 12.000 bis 20.000\u00a0€.',
+    quelle: { name: 'Verbraucherzentrale NRW, Checkliste', href: Q.vzCheckliste },
+  },
+];
+
+const checkliste = [
+  { titel: 'Module und Wechselrichter', text: 'mit Hersteller, genauem Typ, Anzahl und Datenblatt' },
+  { titel: 'Speicher', text: 'mit eigenem Preis, Größe in kWh und Garantie' },
+  { titel: 'Montage und Gerüst', text: 'samt Kabeln und Kleinmaterial' },
+  { titel: 'Zählerschrank', text: 'falls er umgebaut werden muss' },
+  { titel: 'Anmeldung', text: 'beim Netzbetreiber und im Marktstammdatenregister' },
+  { titel: 'Ertragsprognose', text: 'wie viel Strom Ihr Dach im Jahr liefern soll' },
+  { titel: 'Zahlung und Termine', text: 'wann Sie zahlen und wann montiert wird' },
+  { titel: 'Garantien', text: 'mit den Bedingungen in schriftlicher Form' },
+];
+
+/** Verbraucherzentrale NRW, Januar 2025 bis August 2026: 71 Angebote für Anlagen, 70 für Speicher */
+const preistabellen = [
+  {
+    titel: 'Solaranlage ohne Speicher, Preis pro kWp',
+    zeilen: [
+      { groesse: '4 bis 6 kWp', euro: 2090 },
+      { groesse: '6 bis 8 kWp', euro: 1820 },
+      { groesse: '9 bis 10 kWp', euro: 1410 },
+      { groesse: '10 bis 12 kWp', euro: 1290 },
+      { groesse: '14 bis 16 kWp', euro: 1220 },
+    ],
+  },
+  {
+    titel: 'Stromspeicher, Preis pro kWh',
+    zeilen: [
+      { groesse: '4 bis 6 kWh', euro: 510 },
+      { groesse: '6 bis 8 kWh', euro: 480 },
+      { groesse: '8 bis 10 kWh', euro: 410 },
+      { groesse: '10 bis 12 kWh', euro: 390 },
+      { groesse: '12 bis 16 kWh', euro: 360 },
+    ],
+  },
+];
+const euro = (n: number) => `${n.toLocaleString('de-DE', { useGrouping: 'always' })} €`;
+
+const ablauf = [
+  { titel: 'Termin vor Ort', dauer: 'vor dem Angebot', text: 'Der Betrieb prüft Dach, Zählerschrank und Platz für die Technik.' },
+  { titel: 'Vertrag', dauer: 'nach dem Vergleich', text: 'Brauchen Sie Fördermittel, beantragen Sie diese vor der Unterschrift.' },
+  { titel: 'Netzanfrage', dauer: '4 bis 8 Wochen vorher', text: 'Der Netzbetreiber muss zustimmen. Das übernimmt meist der Betrieb.' },
+  { titel: 'Montage auf dem Dach', dauer: 'etwa 2 bis 6 Tage', text: 'Erst Gerüst und Dach, dann schließen Elektriker alles im Haus an.' },
+];
+
+const fragen = [
+  {
+    question: 'Was kostet es, Photovoltaik-Angebote anzufordern?',
+    answer:
+      'Nichts. Die Anfrage bei GrünCheck ist für Sie kostenlos und unverbindlich. GrünCheck wird von seinen Partnern bezahlt, nicht von Ihnen.',
+  },
+  {
+    question: 'Wer meldet sich nach der Anfrage bei mir?',
+    answer:
+      'Zuerst ruft Sie ein Berater an oder schreibt Ihnen eine E-Mail, um Ihre Anfrage kurz zu besprechen. Danach melden sich die Fachfirmen mit ihren Angeboten, höchstens drei.',
+  },
+  {
+    question: 'Bekomme ich sicher drei Angebote für meine Solaranlage?',
+    answer:
+      'Nein, das kann niemand versprechen. Es sind bis zu drei. Wie viele Photovoltaik-Anbieter passen, hängt von Ihrer Region und Ihrem Vorhaben ab.',
+  },
+  {
+    question: 'Wer bekommt meine Daten?',
+    answer:
+      'Mit Ihrer Zustimmung geben wir Ihre Angaben an unseren Vermittlungspartner Aroundhome weiter, und der vermittelt sie an passende Fachfirmen. Die Zustimmung ist freiwillig. Ohne sie bleibt die Anfrage bei uns, und Sie bekommen auf diesem Weg keine Angebote. Widerrufen können Sie später per E-Mail.',
+  },
+  {
+    question: 'Wie viele Photovoltaik-Angebote sollte ich einholen?',
+    answer:
+      'Mindestens drei, von verschiedenen Fachbetrieben. Das rät die Verbraucherzentrale Bremen. Haben Sie schon ein Angebot, lohnt sich ein Zweitangebot zum Vergleich.',
+  },
+  {
+    question: 'Kann ich ein Angebot für eine PV-Anlage mit Speicher anfordern?',
+    answer:
+      'Ja. Im Formular geben Sie an, ob Sie einen Stromspeicher möchten. Lassen Sie sich den Preis für den Speicher im Angebot einzeln ausweisen, dann können Sie besser vergleichen.',
+  },
+  {
+    question: 'Kann ich ein Angebot unabhängig prüfen lassen?',
+    answer:
+      'Ja. Die Verbraucherzentrale NRW vergleicht für Haushalte in Nordrhein-Westfalen kostenlos bis zu drei Angebote. In anderen Bundesländern fragen Sie am besten bei Ihrer Verbraucherzentrale nach.',
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Photovoltaik', item: `${SITE.url}/photovoltaik` },
+    { '@type': 'ListItem', position: 2, name: 'Angebote finden', item: `${SITE.url}/photovoltaik/angebote` },
+  ],
+};
+
+/** Gemeinsame Einstellungen der Bilder in den Abschnitten (am Laptop 272 px breit) */
+const bild = {
+  loading: 'lazy' as const,
+  format: 'webp' as const,
+  quality: 75,
+  widths: [384, 640, 750, 1080],
+  sizes: '(min-width: 768px) 272px, calc(100vw - 56px)',
+};
+const bildStil = 'w-full rounded-[1.25rem] object-cover shadow-[8px_8px_0_var(--color-sun)]';
+
+const h2 = 'mb-4 text-3xl font-extrabold tracking-tight text-ink';
+const intro = 'mb-8 max-w-[58ch] text-base leading-relaxed text-zinc-700';
+const fussnote = 'mt-8 text-xs leading-relaxed text-zinc-600';
+const karte = 'rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px_8px_0_var(--color-signal)] md:p-6 md:shadow-[12px_12px_0_var(--color-signal)]';
+---
+
+<BaseLayout
+  title="Photovoltaik-Anbieter finden & Angebote vergleichen"
+  description="Photovoltaik-Anbieter in Ihrer Nähe finden: eine Anfrage, bis zu drei Angebote für Ihre Solaranlage. Mit Checkliste und Preisen, auch mit Speicher. Kostenlos."
+  extraJsonLd={[breadcrumbSchema]}
+>
+  <Header />
+
+  <main>
+    <!-- Hero: wie PvHero. Handy/Tablet: Überschrift, Bild mit Text darin, Formular.
+         Ab Laptop: Text und Formular links, Bild rechts genau so hoch wie der Inhalt links. -->
+    <section class="overflow-hidden bg-brand pt-14 lg:pt-16">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 px-6 pb-14 pt-8 sm:pt-14 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_auto_auto] lg:gap-x-16 lg:pb-20 lg:pt-16">
+        <div class="lg:row-start-1">
+          <h1 data-zug="neu" class="relative isolate text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl">
+            Photovoltaik-Anbieter in Ihrer <span class="mark-sun">Region</span> <span data-zug-wende>finden</span>
+          </h1>
+          <p class="mt-3 text-[1.625rem] font-extrabold leading-[1.25] tracking-tight text-white text-balance lg:mt-4 lg:text-[2rem]">
+            Eine Anfrage, bis zu drei Angebote.
+          </p>
+        </div>
+
+        <div class="relative col-start-1 row-start-2 mr-2 mt-5 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mr-3 lg:mt-0 lg:self-center xl:self-stretch">
+          <!-- Ausschnitt so gewählt, dass beide Personen ganz im Bild sind -->
+          <Picture
+            src={bildHero}
+            formats={['avif', 'webp']}
+            widths={[480, 640, 828, 1080, 1448]}
+            sizes="(min-width: 1280px) 510px, (min-width: 1024px) 40vw, calc(100vw - 56px)"
+            alt="Handwerker begrüßt einen Hausbesitzer per Handschlag vor einem Haus mit Solaranlage auf dem Dach"
+            class="aspect-[7/5] w-full rounded-[1.25rem] object-cover object-[50%_25%] shadow-[8px_8px_0_var(--color-sun)] sm:aspect-[2/1] lg:aspect-square lg:object-[72%_50%] lg:shadow-[14px_14px_0_var(--color-sun)] xl:absolute xl:inset-0 xl:aspect-auto xl:h-full"
+            loading="eager"
+            fetchpriority="high"
+            quality={75}
+          />
+          <div class="absolute inset-0 rounded-[1.25rem] bg-gradient-to-t from-black/90 via-black/60 via-35% to-transparent to-55% lg:hidden" aria-hidden="true"></div>
+          <AiLabel class="max-lg:bottom-auto max-lg:top-2.5" />
+        </div>
+
+        <!-- Liegt bis Tablet unten im Bild, ab Laptop unter der Überschrift -->
+        <p class="relative col-start-1 row-start-2 mr-2 self-end p-4 text-base leading-[1.45] text-white sm:p-7 sm:text-lg lg:mr-0 lg:mt-5 lg:max-w-[36rem] lg:self-start lg:p-0 lg:leading-relaxed">
+          Solaranlage kaufen und installieren lassen: Vergleichen Sie Angebote von Fachbetrieben in Ihrer Nähe.
+        </p>
+
+        <div id="schnellanfrage" class="col-start-1 row-start-3 mr-2 mt-7 min-w-0 scroll-mt-24 lg:mr-0 lg:max-w-[36rem]">
+          <QuickRequest variant="solar" quelle="photovoltaik-anbieter-hero" buttonText={BUTTON} client:idle />
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Ablauf -->
+    <section id="ablauf" class="scroll-mt-14 bg-white px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-4xl">
+        <h2 class={h2}>Wie finde ich einen Photovoltaik-Anbieter in meiner Nähe?</h2>
+        <p class={intro}>
+          Mit einer Anfrage bei GrünCheck erreichen Sie mehrere Solaranlagen-Anbieter auf einmal. Bis zu drei
+          Fachfirmen melden sich mit einem Angebot bei Ihnen. Für Sie ist das kostenlos und unverbindlich.
+        </p>
+
+        <ol class="mr-2 grid gap-7 md:mr-3 md:grid-cols-3 md:gap-8">
+          {schritte.map((s, i) => (
+            <li class={karte}>
+              <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-mint text-brand">
+                <Icon name={s.icon} class="h-10 w-10" strokeWidth={1.6} />
+              </span>
+              <p class="mt-4 text-sm font-semibold text-brand">Schritt {i + 1}</p>
+              <h3 class="mt-0.5 text-lg font-bold leading-snug text-ink">{s.titel}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-12 grid gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12">
+          <div>
+            <h3 class="mb-2 text-lg font-bold text-ink">Der Handwerker meldet sich nicht?</h3>
+            <p class="text-base leading-relaxed text-zinc-700">
+              Damit sind Sie nicht allein. In einer Umfrage der ADAC Zuhause Versicherung sagten{' '}
+              <strong class="font-semibold text-ink">60&nbsp;%</strong>, dass Handwerker schwer zu bekommen sind.{' '}
+              <strong class="font-semibold text-ink">74&nbsp;%</strong> fanden die Wartezeiten zu lang. Mit einer Anfrage
+              müssen Sie nicht jeden PV-Installateur einzeln suchen.
+            </p>
+            <div class="mt-6 rounded-xl border-l-4 border-sun bg-mint p-5">
+              <h3 class="text-base font-bold text-ink">Wichtig im Formular</h3>
+              <p class="mt-1 text-sm leading-relaxed text-zinc-700">
+                Am Ende fragen wir, ob wir Ihre Angaben für die Vermittlung weitergeben dürfen. Das ist freiwillig.
+                Nur mit Ihrer Zustimmung können sich Berater und Fachfirmen bei Ihnen melden.
+              </p>
+            </div>
+          </div>
+          <div class="relative mr-2 self-start">
+            <Image {...bild} src={bildAnfrage} alt="Hausbesitzerin telefoniert lächelnd am Küchentisch vor ihrem Laptop, im Hintergrund greift ihr Kind nach Obst auf der Küchentheke" class={`${bildStil} aspect-[6/5] object-[100%_50%] md:aspect-square`} />
+            <AiLabel />
+          </div>
+        </div>
+
+        <p class={fussnote}>
+          Abgerufen am {STAND}. Quellen:{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.aroundhome}>AGB unseres Vermittlungspartners</a> (höchstens drei Firmen, Kosten),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.adacUmfrage}>ADAC</a> (Umfrage, September 2025)
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Anbieter erkennen -->
+    <section id="anbieter" class="scroll-mt-14 bg-mint px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-4xl">
+        <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12">
+          <div>
+            <h2 class={h2}>Woran erkenne ich einen guten Solaranlagen-Anbieter?</h2>
+            <p class="max-w-[58ch] text-base leading-relaxed text-zinc-700">
+              Ein guter Anbieter schaut sich Ihr Haus an, erklärt sein Angebot und lässt Ihnen Zeit.
+              Prüfen Sie jeden Betrieb selbst, auch wenn er Ihnen vermittelt wurde.
+            </p>
+          </div>
+          <div class="relative mr-2 self-start">
+            <Image {...bild} src={bildAnbieter} alt="Handwerker mit Tablet zeigt einem Hausbesitzer die Solaranlage auf dem Dach" class={`${bildStil} aspect-[6/5]`} />
+            <AiLabel />
+          </div>
+        </div>
+
+        <div class="mr-2 mt-10 grid gap-8 md:mr-3 md:grid-cols-2">
+          <div class="rounded-[1.25rem] bg-white p-5 shadow-[8px_8px_0_var(--color-signal)] md:p-6 md:shadow-[12px_12px_0_var(--color-signal)]">
+            <h3 class="mb-4 text-xl font-extrabold text-brand">Das spricht für den Betrieb</h3>
+            <ul class="space-y-4">
+              {guteZeichen.map((z) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-signal" strokeWidth={3} />
+                  <div>
+                    <h4 class="text-base font-semibold text-ink">{z.titel}</h4>
+                    <p class="mt-0.5 text-sm leading-relaxed text-zinc-700">{z.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="rounded-[1.25rem] bg-white p-5 shadow-[8px_8px_0_var(--color-sun)] md:p-6 md:shadow-[12px_12px_0_var(--color-sun)]">
+            <h3 class="mb-4 text-xl font-extrabold text-ink">Hier sollten Sie vorsichtig sein</h3>
+            <ul class="space-y-4">
+              {warnzeichen.map((z) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="close" class="mt-0.5 h-5 w-5 shrink-0 text-red-600" strokeWidth={3} />
+                  <div>
+                    <h4 class="text-base font-semibold text-ink">{z.titel}</h4>
+                    <p class="mt-0.5 text-sm leading-relaxed text-zinc-700">{z.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <h3 class="mb-2 text-lg font-bold text-ink">Regionaler Handwerker oder überregionaler Anbieter?</h3>
+          <p class="max-w-[62ch] text-base leading-relaxed text-zinc-700">
+            Beide haben Vorteile. Ein regionaler Handwerker ist nah und persönlich, ein überregionaler Anbieter
+            übernimmt meist die ganze Organisation. Holen Sie am besten von beiden ein Angebot ein.
+          </p>
+          <div class="mt-6 grid gap-6 md:grid-cols-2 md:gap-8">
+            {vorteile.map((v) => (
+              <div class="rounded-[1.25rem] border border-brand/20 bg-white p-5 md:p-6">
+                <h4 class="mb-4 text-lg font-extrabold text-brand">{v.titel}</h4>
+                <ul class="space-y-3.5">
+                  {v.punkte.map((p) => (
+                    <li class="flex items-start gap-2.5">
+                      <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-signal" strokeWidth={3} />
+                      <div>
+                        <p class="text-base font-semibold text-ink">{p.titel}</p>
+                        <p class="mt-0.5 text-sm leading-relaxed text-zinc-700">{p.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p class="mt-10 text-xs leading-relaxed text-zinc-600">
+          Abgerufen am {STAND}. Quellen: Verbraucherzentrale NRW (<a class="underline" target="_blank" rel="noopener" href={Q.vzPlanung}>Betrieb auswählen, Zahlung</a>,{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.vzMaschen}>Verkaufsmaschen</a>),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.solarzentrum}>SolarZentrum Berlin</a> (Ausbildung, Termin vor Ort),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.homeandsmart}>home&amp;smart</a> und{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.pvInfo}>photovoltaik.info</a> (Vorteile regional und überregional),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.utopia}>Utopia</a> (Preise regionaler Anbieter, Auswertung nicht repräsentativ)
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Angebot prüfen und vergleichen -->
+    <section id="angebote" class="scroll-mt-14 bg-white px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-4xl">
+        <h2 class={h2}>Wie vergleiche ich Photovoltaik-Angebote richtig?</h2>
+        <p class={intro}>
+          Holen Sie mindestens drei Angebote ein und achten Sie zuerst darauf, ob sie vollständig sind.
+          Danach vergleichen Sie den Preis pro Kilowatt Leistung (kWp).
+        </p>
+
+        <ul class="mr-2 grid gap-7 md:mr-3 md:grid-cols-3 md:gap-8">
+          {studien.map((s) => (
+            <li class:list={[karte, 'flex flex-col']}>
+              <p class="text-[1.75rem] font-extrabold leading-tight tracking-tight tabular-nums text-brand md:text-3xl">
+                <span class="inline-block whitespace-nowrap" data-lauf data-von={s.von} data-schritt={s.schritt}>{s.wert}</span>
+              </p>
+              <h3 class="mt-1 text-base font-bold leading-snug text-ink">{s.titel}</h3>
+              <p class="mb-3 mt-2 text-sm leading-relaxed text-zinc-700">{s.text}</p>
+              <p class="mt-auto text-xs text-zinc-600">
+                <a class="underline" target="_blank" rel="noopener" href={s.quelle.href}>{s.quelle.name}</a>
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-14 grid gap-8 md:grid-cols-[280px_minmax(0,1fr)] md:gap-12">
+          <div class="relative mr-2 self-start">
+            <Image {...bild} src={bildAngebot} alt="Hausbesitzerin blättert am Küchentisch in Angeboten und Unterlagen, daneben Taschenrechner und Brille" class={`${bildStil} aspect-[6/5] object-[85%_50%] md:aspect-square`} />
+            <AiLabel />
+          </div>
+          <div>
+            <h3 class="mb-4 text-lg font-bold text-ink">Was gehört zu einem guten Photovoltaik-Angebot?</h3>
+            <ul class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+              {checkliste.map((c) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-signal" strokeWidth={3} />
+                  <div>
+                    <p class="text-base font-semibold leading-snug text-ink">{c.titel}</p>
+                    <p class="mt-0.5 text-sm leading-relaxed text-zinc-700">{c.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-14">
+          <h3 class="mb-2 text-lg font-bold text-ink">Was kostet eine PV-Anlage mit Speicher?</h3>
+          <p class="max-w-[62ch] text-base leading-relaxed text-zinc-700">
+            Eine Anlage mit 10&nbsp;kWp und 10&nbsp;kWh Speicher kostet nach diesen Durchschnittspreisen rund{' '}
+            <strong class="font-semibold text-ink">18.200&nbsp;€</strong>: 14.100&nbsp;€ für die Solaranlage und 4.100&nbsp;€ für
+            den Speicher. Größere Anlagen und Speicher kosten pro kWp und pro kWh weniger. Vergleichen Sie deshalb nur
+            Angebote mit ähnlicher Größe.
+          </p>
+          <div class="mt-7 grid gap-x-12 gap-y-9 md:grid-cols-2">
+            {preistabellen.map((t) => {
+              const hoechst = Math.max(...t.zeilen.map((z) => z.euro));
+              return (
+                <div>
+                  <h4 class="mb-3 text-sm font-semibold text-ink">{t.titel}</h4>
+                  <ul class="space-y-2.5" data-balken>
+                    {t.zeilen.map((z) => (
+                      <li class="grid grid-cols-[6.75rem_minmax(0,1fr)_3.75rem] items-center gap-2 text-sm tabular-nums">
+                        <span class="text-zinc-700">{z.groesse}</span>
+                        <svg class="h-4 w-full" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true">
+                          <rect width={(z.euro / hoechst) * 100} height="16" class="fill-brand" />
+                        </svg>
+                        <span class="text-right font-semibold text-ink">{euro(z.euro)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+          <p class="mt-5 text-xs leading-relaxed text-zinc-600">
+            Durchschnitt aus 71 Angeboten für Solaranlagen und 70 für Speicher, die die{' '}<a class="underline" target="_blank" rel="noopener" href={Q.vzPreise}>Verbraucherzentrale NRW</a>{' '}
+            von Januar 2025 bis August 2026 gesehen hat. Einzelne Preise weichen stark ab.
+          </p>
+          <a href="/photovoltaik/kosten" class="mt-4 inline-block text-base font-semibold text-brand underline underline-offset-4">Alle Kosten und Preise ansehen</a>
+        </div>
+
+        <div class="mt-12 rounded-xl border-l-4 border-sun bg-mint p-5">
+          <h3 class="text-base font-bold text-ink">Schon gewusst? Mit diesen zwei Zahlen sollte Ihr Angebot rechnen</h3>
+          <dl class="mt-3 space-y-3 text-sm leading-relaxed text-zinc-700">
+            <div>
+              <dt class="font-semibold text-ink">Einspeisevergütung: 7&nbsp;Cent pro verkaufter Kilowattstunde</dt>
+              <dd class="mt-0.5">
+                So viel bekommen Sie für Solarstrom, den Sie nicht selbst verbrauchen, sondern ins Stromnetz verkaufen.
+                Das ist für Anlagen bis 20&nbsp;kWp mit Start 2027 vorgesehen und gilt 20&nbsp;Jahre lang. Die EU muss noch
+                zustimmen, vorher wird nichts ausgezahlt.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold text-ink">Strompreis: höchstens 3&nbsp;% Anstieg pro Jahr</dt>
+              <dd class="mt-0.5">
+                Rechnet ein Anbieter mit mehr, sieht Ihre Ersparnis zu hoch aus. Die Verbraucherzentrale NRW hält das für
+                sehr unrealistisch.
+              </dd>
+            </div>
+          </dl>
+          <p class="mt-2 text-xs text-zinc-600">
+            Stand {STAND}. Quellen: Verbraucherzentrale (<a class="underline" target="_blank" rel="noopener" href={Q.vzEeg}>Einspeisevergütung</a>,{' '}
+            <a class="underline" target="_blank" rel="noopener" href={Q.vzAngebot}>Strompreis</a>)
+          </p>
+        </div>
+
+        <p class={fussnote}>
+          Abgerufen am {STAND}. Quellen:{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.vzBremen}>Verbraucherzentrale Bremen</a> (Zahl der Angebote, Checkliste),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.vzAngebot}>Verbraucherzentrale NRW</a> (Checkliste),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.solarzentrum}>SolarZentrum Berlin</a> (Ertragsprognose, Zeitplan)
+        </p>
+
+        <p class="mb-4 mt-8 text-base font-semibold text-ink">Noch kein Angebot zum Vergleichen?</p>
+        <a href="/anfrage-photovoltaik" class="btn-primary">Angebote anfordern</a>
+      </div>
+    </section>
+
+    <!-- 4. Kaufen und installieren lassen -->
+    <section id="installation" class="scroll-mt-14 bg-mint px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-4xl">
+        <h2 class={h2}>Solaranlage kaufen: Wie läuft es ab, bis sie auf dem Dach ist?</h2>
+        <p class={intro}>
+          Vom ersten Termin bis zur Montage sind es vier Schritte. Eine PV-Anlage installieren zu lassen dauert
+          meist nur wenige Tage, mehr Zeit brauchen Planung und Netzbetreiber.
+        </p>
+
+        <div class="grid gap-10 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12">
+          <ol class="mr-2 rounded-[1.25rem] bg-white px-5 py-2 shadow-[8px_8px_0_var(--color-signal)] md:px-6 md:shadow-[12px_12px_0_var(--color-signal)]">
+            {ablauf.map((a, i) => (
+              <li class="flex gap-4 border-b border-zinc-200 py-4 last:border-0">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-bold text-white" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <h3 class="text-base font-bold leading-snug text-ink">{a.titel}</h3>
+                  <p class="text-sm font-semibold text-brand">{a.dauer}</p>
+                  <p class="mt-1 text-sm leading-relaxed text-zinc-700">{a.text}</p>
+                </div>
+              </li>
+            ))}
+            <li class="flex items-start gap-2.5 py-4">
+              <Icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-signal" strokeWidth={3} />
+              <p class="text-sm leading-relaxed text-zinc-700">
+                <strong class="font-semibold text-ink">Die Anlage ist auf dem Dach.</strong> Jetzt fehlt nur noch die Anmeldung im
+                Marktstammdatenregister, spätestens einen Monat nach dem Start. Klären Sie im Vertrag, wer das übernimmt.
+              </p>
+            </li>
+          </ol>
+          <div class="relative mr-2 self-start">
+            <Image {...bild} src={bildMontage} alt="Zwei Handwerker mit Helm und Sicherungsgurt montieren Solarmodule auf einem Ziegeldach" class={`${bildStil} aspect-[6/5] object-[50%_20%] md:aspect-[4/5] md:object-[14%_50%]`} />
+            <AiLabel />
+          </div>
+        </div>
+
+        <p class="mt-10 text-xs leading-relaxed text-zinc-600">
+          Grobe Richtwerte, abgerufen am {STAND}. Quellen:{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.installation}>Aroundhome</a> (Dauer der Montage),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.adacAnmelden}>ADAC</a> (Netzbetreiber, Anmeldung),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.vzPlanung}>Verbraucherzentrale NRW</a> (Fördermittel)
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. Häufige Fragen -->
+    <section id="fragen" class="scroll-mt-14 bg-white px-6 py-16 md:py-20">
+      <div class="mx-auto max-w-4xl">
+        <h2 class="mb-6 text-3xl font-extrabold tracking-tight text-ink">Häufige Fragen zu Photovoltaik-Anbietern und Angeboten</h2>
+        <FAQ items={fragen} client:visible />
+        <p class={fussnote}>
+          Abgerufen am {STAND}. Quellen:{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.aroundhome}>AGB unseres Vermittlungspartners</a> (Ablauf, Kosten),{' '}
+          <a class="underline" target="_blank" rel="noopener" href={Q.vzBremen}>Verbraucherzentrale Bremen</a> (Zahl der Angebote),{' '}
+          <a class="underline" target="_blank" rel="noopener" href="https://www.verbraucherzentrale.nrw/photovoltaikangebotsvergleich-123188">Verbraucherzentrale NRW</a> (Angebotsvergleich)
+        </p>
+      </div>
+    </section>
+
+    <PvAbschluss quelle="photovoltaik-anbieter-abschluss" buttonText={BUTTON} zug>
+      Sie wissen jetzt, worauf es ankommt. Fehlen noch <span class="mark-sun">Ihre Angebote</span>.
+    </PvAbschluss>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  import '../../scripts/pv-animationen';
+</script>
