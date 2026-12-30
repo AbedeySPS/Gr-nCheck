@@ -38,7 +38,7 @@ const fragen = [
   },
   {
     question: 'Wie hoch sind die laufenden Kosten einer Wärmepumpe?',
-    answer: 'Der ADAC nennt 750 bis 1.600 € Stromkosten im Jahr. Eine Wartung kostet ohne Vertrag meist 150 bis 300 €.',
+    answer: 'Der ADAC nennt 750 bis 1.600 € Stromkosten im Jahr. In unserem Beispiel mit 20.000 kWh Gas oder 2.000 Liter Öl sind es rund 1.640 €. Eine Wartung kostet ohne Vertrag meist 150 bis 300 €.',
   },
   {
     question: 'Was kostet eine Wärmepumpe im Altbau?',
@@ -176,30 +176,56 @@ const fragen = [
     id="stromkosten"
     titel="Was kostet eine Wärmepumpe im Betrieb?"
     mint
-    hinweis="Eigene Rechnung nach dem ADAC-Beispiel mit 15.000 kWh Wärme und 30 Cent pro kWh."
+    hinweis="Eigene Rechnung mit Durchschnittspreisen, ohne Anschaffung und Wartung."
     quellen={[
-      { name: 'ADAC', fuer: 'Strom, Tarif, Wartung', href: Q.adacWp },
+      { name: 'Verivox', fuer: 'Gas- und Strompreis, Stromverbrauch, Dezember 2026', href: Q.verivoxHeizen },
+      { name: 'HeizOel24', fuer: 'Ölpreis, 30.12.2026', href: Q.heizoel },
+      { name: 'co2online', fuer: 'Liter Öl in kWh', href: Q.heizspiegel },
+      { name: 'ADAC', fuer: 'Wartung, Stromtarif', href: Q.adacWp },
       { name: 'ADAC', fuer: 'Jahresarbeitszahl', href: Q.adacJaz },
     ]}
   >
     <Fragment slot="text">
       <p>
-        <strong>Rechnen Sie mit 750 bis 1.600&nbsp;€ für Strom und 150 bis 300&nbsp;€ für eine Wartung.</strong> Wie viel es bei
-        Ihnen wird, hängt vor allem davon ab, wie gut die Wärmepumpe aus Strom Wärme macht. Das sagt die Jahresarbeitszahl: Bei 3,5
-        werden aus 1&nbsp;kWh Strom 3,5&nbsp;kWh Wärme.
+        <strong>Rund 1.640&nbsp;€ Strom im Jahr, wenn Sie heute 20.000&nbsp;kWh Gas oder 2.000&nbsp;Liter Öl verbrauchen.</strong> Eine
+        Wärmepumpe braucht für dieselbe Wärme etwa 6.000&nbsp;kWh Strom. Eine Wartung kostet meist 150 bis 300&nbsp;€.
       </p>
     </Fragment>
-    <Balken
-      titel="Stromkosten im Jahr je nach Jahresarbeitszahl"
-      max={1800}
+    <div>
+      <h3 class="mb-4 text-xl font-extrabold text-ink">So viel können Sie im Jahr sparen</h3>
+      <Karten
+        spalten={2}
+        karten={[
+          { wert: '1.335 €', titel: 'weniger als mit Öl', text: '2.973 € für 2.000 Liter Öl, 1.638 € für den Strom der Wärmepumpe.' },
+          { wert: '1.080 €', titel: 'weniger als mit Gas', text: '2.718 € für 20.000 kWh Gas, 1.638 € für den Strom der Wärmepumpe.' },
+        ]}
+      />
+    </div>
+    <Tabelle
+      titel="Mit diesen Preisen haben wir gerechnet"
+      kopf={['Heizung', 'Preis', 'Im Jahr']}
       zeilen={[
-        { name: '2,5 (niedrig)', bis: 1800, wert: '1.800 €' },
-        { name: '3,0', bis: 1500, wert: '1.500 €' },
-        { name: '3,5 (gut)', bis: 1286, wert: '1.286 €' },
-        { name: '4,0', bis: 1125, wert: '1.125 €' },
-        { name: '4,5 (sehr gut)', bis: 1000, wert: '1.000 €' },
+        ['Öl', '1,49 € pro Liter', '2.973 €'],
+        ['Gas', '13,59 Cent pro kWh', '2.718 €'],
+        ['Wärmepumpe', '27,3 Cent pro kWh', '1.638 €'],
       ]}
-      text="Mit einem eigenen Stromtarif für Wärmepumpen kann es laut ADAC bis zu 25 % günstiger werden."
+      info={['2.000 Liter, Preis vom 30.12.2026', '20.000 kWh, Preis vom November 2026', '6.000 kWh Strom, Preis vom Dezember 2026']}
+    />
+    <p class="max-w-[70ch] text-sm leading-relaxed text-zinc-700">
+      Vor allem der Ölpreis schwankt stark, und Ihr Gasvertrag kann günstiger oder teurer sein. Beim Strom haben wir mit einem
+      eigenen Tarif für Wärmepumpen gerechnet. Mit normalem Haushaltsstrom wird es teurer.
+    </p>
+    <Balken
+      titel="Und wenn die Wärmepumpe besser oder schlechter läuft?"
+      max={2973}
+      zeilen={[
+        { name: 'Öl', bis: 2973, wert: '2.973 €' },
+        { name: 'Gas', bis: 2718, wert: '2.718 €' },
+        { name: 'Wärmepumpe (2,5)', bis: 2184, wert: '2.184 €' },
+        { name: 'Wärmepumpe (3,3)', bis: 1638, wert: '1.638 €' },
+        { name: 'Wärmepumpe (4,5)', bis: 1213, wert: '1.213 €' },
+      ]}
+      text="Die Zahl in Klammern ist die Jahresarbeitszahl. Bei 3,3 macht die Wärmepumpe aus 1 kWh Strom 3,3 kWh Wärme. 2,5 ist ein niedriger Wert, 4,5 ein sehr guter."
     />
   </Block>
 
@@ -207,9 +233,6 @@ const fragen = [
     id="lohnt-sich"
     titel="Wann lohnt sich eine Wärmepumpe?"
     quellen={[
-      { name: 'Verivox', fuer: 'Gas- und Strompreis, Stromverbrauch, Dezember 2026', href: Q.verivoxHeizen },
-      { name: 'HeizOel24', fuer: 'Ölpreis, 30.12.2026', href: Q.heizoel },
-      { name: 'co2online', fuer: 'Liter Öl in kWh', href: Q.heizspiegel },
       { name: 'IWU', fuer: 'Heizkörper, 55 °C', href: Q.iwuWp },
       { name: 'IWU', fuer: 'gedämmte Dächer, 2016', href: Q.iwuBestand },
       { name: 'Fraunhofer ISE', fuer: 'Messung an 77 Anlagen, 2025', href: Q.ise },
@@ -222,21 +245,11 @@ const fragen = [
   >
     <Fragment slot="text">
       <p>
-        <strong>Sie lohnt sich vor allem, wenn Ihr Haus mit höchstens 55&nbsp;°C warmem Heizwasser auskommt.</strong> Ein Beispiel:
-        Sie verbrauchen im Jahr 20.000&nbsp;kWh Gas oder 2.000&nbsp;Liter Öl. Eine Wärmepumpe braucht dafür etwa 6.000&nbsp;kWh
-        Strom. Damit heizen Sie rund 1.100&nbsp;€ günstiger als mit Gas und rund 1.300&nbsp;€ günstiger als mit Öl.
+        <strong>Sie lohnt sich vor allem, wenn Ihr Haus mit höchstens 55&nbsp;°C warmem Heizwasser auskommt.</strong> Dann braucht
+        sie wenig Strom. In unserem <a href="#stromkosten">Vergleich</a> mit 20.000&nbsp;kWh Gas oder 2.000&nbsp;Litern Öl heizt sie
+        rund 1.100 bis 1.300&nbsp;€ im Jahr günstiger.
       </p>
     </Fragment>
-    <Balken
-      titel="Heizkosten im Jahr im Vergleich"
-      max={2973}
-      zeilen={[
-        { name: '2.000 Liter Öl', bis: 2973, wert: '2.973 €' },
-        { name: '20.000 kWh Gas', bis: 2718, wert: '2.718 €' },
-        { name: 'Wärmepumpe', bis: 1638, wert: '1.638 €' },
-      ]}
-      text="Eigene Rechnung mit Durchschnittspreisen: Öl 1,49 € pro Liter (30.12.2026), Gas 13,59 Cent pro kWh (November 2026), Strom für Wärmepumpen 27,3 Cent. Die Wärmepumpe macht hier aus 1 kWh Strom 3,3 kWh Wärme. Ohne Anschaffung und Wartung. Vor allem der Ölpreis schwankt stark."
-    />
     <Punkte
       titel="Warum reichen 55 °C auch in vielen Altbauten?"
       punkte={[
