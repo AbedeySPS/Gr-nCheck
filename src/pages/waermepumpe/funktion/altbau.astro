@@ -1,0 +1,170 @@
+---
+export const prerender = true;
+
+import Seite from '../../../components/astro/ratgeber/Seite.astro';
+import Block from '../../../components/astro/ratgeber/Block.astro';
+import Karten from '../../../components/astro/ratgeber/Karten.astro';
+import Punkte from '../../../components/astro/ratgeber/Punkte.astro';
+import Balken from '../../../components/astro/ratgeber/Balken.astro';
+import Hinweis from '../../../components/astro/ratgeber/Hinweis.astro';
+import { Q } from '../../../lib/quellen';
+import bildHaus from '../../../assets/energieberatung-kosten.png';
+
+const fragen = [
+  {
+    question: 'Bis zu welchem Baujahr lohnt sich eine Wärmepumpe?',
+    answer: 'Das Baujahr entscheidet nicht. Fraunhofer hat Anlagen in Häusern der Baujahre 1826 bis 2001 gemessen und keinen Zusammenhang zwischen Baujahr und Effizienz gefunden. Wichtiger ist, wie warm das Heizungswasser sein muss.',
+  },
+  {
+    question: 'Muss ich den Altbau vorher dämmen?',
+    answer: 'Nicht unbedingt. Ohne Dämmung läuft die Wärmepumpe auch, braucht aber oft mehr Strom. Häufig reichen einzelne Maßnahmen wie die Kellerdecke, die Decke zum Dachboden oder neue Fenster.',
+  },
+  {
+    question: 'Funktioniert eine Wärmepumpe mit alten Heizkörpern?',
+    answer: 'Oft ja. Normale Heizkörper sind laut Verbraucherzentrale kein Hindernis. Alte Heizkörper sind aber oft für heißeres Wasser ausgelegt. Reichen sie in einzelnen Räumen nicht, helfen dort größere. Eine Fußbodenheizung ist nicht nötig.',
+  },
+  {
+    question: 'Was kostet eine Wärmepumpe im Altbau zusätzlich?',
+    answer: 'Der ADAC nennt etwa 5.000 bis 20.000 € für Zusatzarbeiten, zum Beispiel Heizkörper, Elektrik und den hydraulischen Abgleich. Der Zuschuss der KfW kann das zum Teil abfangen.',
+  },
+];
+---
+
+<Seite
+  bereich="waermepumpe"
+  titel="Wärmepumpe im Altbau: Test & Voraussetzung"
+  beschreibung="Lohnt sich eine Wärmepumpe im Altbau? Voraussetzungen, ein einfacher Selbsttest, Kosten und Stromverbrauch. Einfach erklärt, mit Messwerten."
+  pfad={[
+    { label: "So funktioniert's", href: '/waermepumpe/funktion' },
+    { label: 'Altbau', href: '/waermepumpe/funktion/altbau' },
+  ]}
+  untertitel="Das Baujahr entscheidet nicht."
+  einleitung="Mit einem einfachen Test an einem kalten Tag sehen Sie selbst, ob Ihr Haus passt."
+  motiv="Saniertes älteres Haus mit Wärmepumpe im Vorgarten"
+  themen={[
+    { id: 'geht-das', label: 'Geht das?' },
+    { id: 'test', label: 'Selbsttest' },
+    { id: 'verbessern', label: 'Haus vorbereiten' },
+    { id: 'kosten', label: 'Kosten' },
+    { id: 'fragen', label: 'Häufige Fragen' },
+  ]}
+  quelle="waermepumpe-altbau"
+  fragenTitel="Häufige Fragen zur Wärmepumpe im Altbau"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'Fraunhofer ISE', fuer: 'Baujahr', href: Q.ise },
+    { name: 'ADAC', fuer: 'Dämmung, Heizkörper, Kosten', href: Q.adacAltbau },
+    { name: 'Verbraucherzentrale', fuer: 'Heizkörper', href: Q.vzWp },
+  ]}
+  weiter={[
+    { href: '/waermepumpe/funktion/stromverbrauch', titel: 'Stromverbrauch', text: 'So rechnen Sie den Verbrauch für Ihr Haus aus.' },
+    { href: '/energieberatung/vorteile', titel: 'Energieberatung', text: 'Was sich vor der neuen Heizung lohnt.' },
+    { href: '/waermepumpe/kosten', titel: 'Kosten & Preise', text: 'Preise und Förderung im Überblick.' },
+  ]}
+>
+  <Fragment slot="h1">Wärmepumpe im <span class="mark-sun">Altbau</span></Fragment>
+
+  <Block
+    id="geht-das"
+    titel="Funktioniert eine Wärmepumpe im Altbau?"
+    quellen={[
+      { name: 'Fraunhofer ISE', fuer: '77 Wärmepumpen, 2025', href: Q.ise },
+      { name: 'ADAC', fuer: 'Vorlauftemperatur', href: Q.adacAltbau },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Ja, in vielen Fällen. Wichtig ist, dass die Heizung auch an kalten Tagen mit höchstens etwa 55&nbsp;°C warmem Wasser
+        auskommt.</strong> Fachleute nennen das Vorlauftemperatur. Dafür braucht es keine Fußbodenheizung.
+      </p>
+      <p>
+        Fraunhofer hat 77 Wärmepumpen in bestehenden Häusern gemessen. Mit Luft kamen im Durchschnitt 3,4&nbsp;kWh Wärme aus 1&nbsp;kWh
+        Strom, mit Erdwärme 4,3&nbsp;kWh.
+      </p>
+    </Fragment>
+    <Karten
+      karten={[
+        { wert: '1826 – 2001', titel: 'Baujahre in der Messung', text: 'Ein Zusammenhang zwischen Alter des Hauses und Effizienz zeigte sich nicht.' },
+        { wert: '1,3 %', titel: 'Strom für den Heizstab', text: 'So wenig machte die elektrische Zusatzheizung im Durchschnitt aus.' },
+        { wert: '64 – 68 %', titel: 'weniger CO₂', text: 'Im Vergleich zu einer Gasheizung.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="test"
+    titel="Wie teste ich, ob mein Haus für eine Wärmepumpe geeignet ist?"
+    mint
+    quellen={[{ name: 'ADAC', fuer: 'Selbsttest', href: Q.adacAltbau }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Stellen Sie die Vorlauftemperatur Ihrer jetzigen Heizung an einem kalten Tag Schritt für Schritt auf 50 bis 55&nbsp;°C
+        herunter.</strong> Bleiben alle Räume warm genug, ist Ihr Haus grundsätzlich geeignet.
+      </p>
+    </Fragment>
+    <Karten
+      nummeriert
+      karten={[
+        { titel: 'Kalten Tag abwarten', text: 'Der Test sagt nur etwas aus, wenn es draußen richtig kalt ist.' },
+        { titel: 'Langsam senken', text: 'Am Regler der Heizung in kleinen Schritten bis auf 50 bis 55 °C.' },
+        { titel: 'Räume prüfen', text: 'Wird es überall warm? Dann passt es. Bleiben einzelne Räume kühl, helfen dort oft größere Heizkörper.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="verbessern"
+    titel="Was hilft, wenn es nicht warm genug wird?"
+    bild={bildHaus}
+    bildAlt="Wärmebildkamera zeigt, wo ein altes Fachwerkhaus Wärme verliert"
+    quellen={[{ name: 'ADAC', fuer: 'Maßnahmen', href: Q.adacAltbau }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Oft reichen ein paar größere Heizkörper und kleine Dämmarbeiten.</strong> Eine Komplettsanierung ist nicht automatisch
+        nötig. Was bei Ihnen sinnvoll ist, zeigt eine Heizlastberechnung für jeden Raum.
+      </p>
+    </Fragment>
+    <Punkte
+      punkte={[
+        { titel: 'Größere Heizkörper', text: 'Nur in den Räumen, in denen es nötig ist.' },
+        { titel: 'Decken dämmen', text: 'Kellerdecke und die Decke zum Dachboden sind oft der leichteste Schritt.' },
+        { titel: 'Fenster', text: 'Neue Fenster halten die Wärme besser im Raum.' },
+        { titel: 'Hydraulischer Abgleich', text: 'So bekommt jeder Heizkörper die passende Menge Wasser.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="kosten"
+    titel="Was kostet das Heizen mit Wärmepumpe im Altbau?"
+    mint
+    hinweis="Beispiel des ADAC: 140 m², 18.000 kWh Wärmebedarf, 25 Cent pro kWh, ohne Grundpreis."
+    quellen={[{ name: 'ADAC', fuer: 'Beispiel, Zusatzkosten, September 2026', href: Q.adacAltbau }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>In einem Beispiel des ADAC sind es 1.325 bis 1.600&nbsp;€ Strom im Jahr.</strong> Es geht um ein Haus mit 140&nbsp;m²
+        und 18.000&nbsp;kWh Wärmebedarf.
+      </p>
+    </Fragment>
+    <Balken
+      titel="Stromkosten im Jahr"
+      max={1600}
+      zeilen={[
+        { name: 'Gute Werte (JAZ 3,4)', bis: 1325, wert: '1.325 €' },
+        { name: 'Schwache Werte (JAZ 2,8)', bis: 1600, wert: '1.600 €' },
+      ]}
+      text="JAZ steht für Jahresarbeitszahl. Sie sagt, wie viel Wärme aus 1 kWh Strom wird."
+    />
+    <Hinweis titel="Einmalige Zusatzkosten" weiss>
+      <p>
+        Im Altbau kommen zum Preis der Wärmepumpe oft 5.000 bis 20.000&nbsp;€ dazu, zum Beispiel für Heizkörper und Elektrik. Der Staat
+        gibt Geld dazu, mehr dazu bei den <a href="/energieberatung/foerderung">Förderungen</a>.
+      </p>
+    </Hinweis>
+  </Block>
+
+  <Fragment slot="abschluss">Ist <span class="mark-sun">Ihr Haus</span> bereit für eine Wärmepumpe?</Fragment>
+</Seite>

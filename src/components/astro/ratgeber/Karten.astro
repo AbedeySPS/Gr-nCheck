@@ -1,0 +1,37 @@
+---
+/** Karten nebeneinander, auf Wunsch nummeriert (Ablauf) oder mit großer Zahl. */
+import { nb, type Karte } from '../../../lib/ratgeber';
+
+interface Props {
+  karten: Karte[];
+  spalten?: 2 | 3 | 4;
+  nummeriert?: boolean;
+}
+
+const { karten, spalten = 3, nummeriert = false } = Astro.props;
+const raster = { 2: 'md:grid-cols-2', 3: 'md:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[spalten];
+const Liste = nummeriert ? 'ol' : 'ul';
+---
+
+<Liste class:list={['mr-2 grid gap-7 md:mr-3', raster]}>
+  {karten.map((k, i) => (
+    <li class="flex flex-col rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px_8px_0_var(--color-signal)]">
+      {nummeriert && (
+        <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand text-base font-bold text-white" aria-hidden="true">{i + 1}</span>
+      )}
+      {k.wert && (
+        <p class="text-[1.75rem] font-extrabold leading-tight tracking-tight tabular-nums text-brand">
+          <span class="inline-block" data-lauf={k.von ? '' : undefined} data-von={k.von} data-schritt={k.von ? 100 : undefined}>{k.von ? k.wert : nb(k.wert)}</span>
+        </p>
+      )}
+      <h3 class:list={['text-lg font-bold leading-snug text-ink', k.wert && 'mt-1']}>{k.titel}</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">{nb(k.text)}</p>
+      {k.passt && (
+        <p class="mt-auto pt-4 text-sm text-zinc-600">
+          <span class="block border-t border-zinc-200 pt-3">Passt gut für</span>
+          <span class="block text-base font-bold text-ink">{k.passt}</span>
+        </p>
+      )}
+    </li>
+  ))}
+</Liste>

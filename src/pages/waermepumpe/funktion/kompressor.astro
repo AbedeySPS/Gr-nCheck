@@ -1,0 +1,158 @@
+---
+export const prerender = true;
+
+import Seite from '../../../components/astro/ratgeber/Seite.astro';
+import Block from '../../../components/astro/ratgeber/Block.astro';
+import Karten from '../../../components/astro/ratgeber/Karten.astro';
+import Punkte from '../../../components/astro/ratgeber/Punkte.astro';
+import Tabelle from '../../../components/astro/ratgeber/Tabelle.astro';
+import { Q } from '../../../lib/quellen';
+
+const fragen = [
+  {
+    question: 'Ist ein Verdichter dasselbe wie ein Kompressor?',
+    answer: 'Ja. Fachleute sagen meist Verdichter, im Alltag heißt das Bauteil Kompressor.',
+  },
+  {
+    question: 'Wie lange hält der Kompressor einer Wärmepumpe?',
+    answer: 'Gute Geräte schaffen 70.000 bis 80.000 Betriebsstunden. Bei 2.000 bis 3.000 Stunden im Jahr sind 20 bis 30 Jahre möglich. Häufiges An- und Ausschalten verkürzt das.',
+  },
+  {
+    question: 'Was bedeutet Takten bei einer Wärmepumpe?',
+    answer: 'Takten heißt, dass sich die Wärmepumpe oft kurz ein- und wieder ausschaltet. Das kostet Strom und belastet den Kompressor. Häufig ist sie dann zu groß für das Haus.',
+  },
+  {
+    question: 'Was ist eine Inverter-Wärmepumpe?',
+    answer: 'Bei ihr kann der Kompressor schneller oder langsamer laufen. Sie liefert immer nur so viel Wärme, wie das Haus gerade braucht, und schaltet sich seltener ab.',
+  },
+];
+---
+
+<Seite
+  bereich="waermepumpe"
+  titel="Wärmepumpe Kompressor: Funktion & Lebensdauer"
+  beschreibung="Was macht der Kompressor in der Wärmepumpe? Funktion, Inverter-Technik, Takten und Lebensdauer einfach erklärt. Mit Tipps und Quellen."
+  pfad={[
+    { label: "So funktioniert's", href: '/waermepumpe/funktion' },
+    { label: 'Kompressor', href: '/waermepumpe/funktion/kompressor' },
+  ]}
+  untertitel="Hier wird aus lauwarm richtig heiß."
+  einleitung="Der Kompressor ist das wichtigste Bauteil der Wärmepumpe und verbraucht den meisten Strom."
+  motiv="Aufgeschnittene Wärmepumpe, Kompressor gut sichtbar"
+  themen={[
+    { id: 'funktion', label: 'Funktion' },
+    { id: 'inverter', label: 'Inverter' },
+    { id: 'takten', label: 'Takten' },
+    { id: 'lebensdauer', label: 'Lebensdauer' },
+    { id: 'fragen', label: 'Häufige Fragen' },
+  ]}
+  quelle="waermepumpe-kompressor"
+  fragenTitel="Häufige Fragen zum Kompressor"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'Buderus', fuer: 'Verdichter', href: Q.buderusVerdichter },
+    { name: 'Aroundhome', fuer: 'Betriebsstunden', href: Q.ahLebensdauer },
+    { name: 'EnBW', fuer: 'Takten', href: Q.enbwLebensdauer },
+    { name: 'Bosch', fuer: 'Inverter', href: Q.boschInverter },
+  ]}
+  weiter={[
+    { href: '/waermepumpe/funktion', titel: 'Der ganze Kreislauf', text: 'Wie Kompressor, Verdampfer und Ventil zusammenspielen.' },
+    { href: '/waermepumpe/funktion/stromverbrauch', titel: 'Stromverbrauch', text: 'Wie viel Strom im Jahr nötig ist.' },
+    { href: '/waermepumpe/angebote', titel: 'Angebote finden', text: 'Damit die Größe zu Ihrem Haus passt.' },
+  ]}
+>
+  <Fragment slot="h1">Was macht der <span class="mark-sun">Kompressor</span>?</Fragment>
+
+  <Block
+    id="funktion"
+    titel="Was macht der Kompressor in einer Wärmepumpe?"
+    quellen={[
+      { name: 'Buderus', fuer: 'Aufgabe, Stromverbrauch', href: Q.buderusVerdichter },
+      { name: 'Bosch', fuer: 'Temperaturunterschied', href: Q.boschFunktion },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Der Kompressor presst das gasförmige Kältemittel zusammen. Dadurch steigt seine Temperatur stark an.</strong> Erst dann
+        ist es heiß genug, um das Heizungswasser zu wärmen. Gleichzeitig hält er den ganzen Kreislauf in Bewegung.
+      </p>
+      <p>
+        Angetrieben wird er von einem Elektromotor. Je größer der Abstand zwischen der Temperatur draußen und der Temperatur in der
+        Heizung ist, desto mehr muss er arbeiten und desto mehr Strom braucht er.
+      </p>
+    </Fragment>
+  </Block>
+
+  <Block
+    id="inverter"
+    titel="Was ist der Unterschied zwischen Inverter und An/Aus?"
+    mint
+    quellen={[{ name: 'Bosch', fuer: 'Inverter, Pufferspeicher', href: Q.boschInverter }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Ein Inverter-Kompressor passt seine Drehzahl an, ein einfacher Kompressor kennt nur an oder aus.</strong> Das ist wie beim
+        Autofahren: gleichmäßig rollen statt ständig Gas geben und bremsen.
+      </p>
+    </Fragment>
+    <Karten
+      spalten={2}
+      karten={[
+        { titel: 'Inverter', text: 'Läuft länger mit weniger Leistung. Das ist leiser, spart Strom und schont die Technik. Ein Pufferspeicher ist oft nicht nötig.' },
+        { titel: 'An/Aus', text: 'Läuft immer mit voller Leistung und schaltet dann ab. Hier hilft ein Pufferspeicher, der Wärme zwischenlagert.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="takten"
+    titel="Warum schaltet sich die Wärmepumpe ständig ein und aus?"
+    quellen={[
+      { name: 'EnBW', fuer: 'Ursachen', href: Q.enbwLebensdauer },
+      { name: 'Aroundhome', fuer: 'Starts, Laufzeit', href: Q.ahLebensdauer },
+      { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: 'Größe', href: Q.vzRlpHeft },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Meist ist sie zu groß für das Haus.</strong> Dann ist der Wärmebedarf schnell gedeckt, sie schaltet ab und kurz darauf
+        wieder ein. Fachleute nennen das Takten. Gut ist, wenn sie höchstens zwei- bis dreimal pro Stunde startet und mindestens 15 bis
+        20&nbsp;Minuten am Stück läuft.
+      </p>
+    </Fragment>
+    <Punkte
+      titel="Das hilft gegen Takten"
+      punkte={[
+        { titel: 'Richtig ausgelegt', text: 'Eine Heizlastberechnung zeigt die passende Größe. Eher knapp als zu groß.' },
+        { titel: 'Inverter-Technik', text: 'Der Kompressor läuft langsamer, statt abzuschalten.' },
+        { titel: 'Niedrige Heiztemperatur', text: 'Das schont die Technik und spart Strom.' },
+        { titel: 'Gut eingestellt', text: 'Mit einem hydraulischen Abgleich verteilt sich die Wärme gleichmäßig.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="lebensdauer"
+    titel="Wie lange hält eine Wärmepumpe?"
+    mint
+    quellen={[{ name: 'EnBW', fuer: 'Lebensdauer, Wartung, Oktober 2026', href: Q.enbwLebensdauer }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Etwa 15 bis 25&nbsp;Jahre, je nach Art.</strong> Entscheidend sind die richtige Größe und eine regelmäßige Wartung.
+        Empfohlen wird sie alle 1 bis 2&nbsp;Jahre.
+      </p>
+    </Fragment>
+    <Tabelle
+      titel="Übliche Lebensdauer"
+      kopf={['Art', 'Jahre']}
+      zeilen={[
+        ['Luft-Wasser', '15 – 20'],
+        ['Erdwärme', '20 – 25'],
+        ['Grundwasser', '20 – 25'],
+      ]}
+    />
+  </Block>
+
+  <Fragment slot="abschluss">Welche Größe passt zu <span class="mark-sun">Ihrem Haus</span>?</Fragment>
+</Seite>

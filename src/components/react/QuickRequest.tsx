@@ -19,8 +19,8 @@ import { PLZ_PREFILL_KEY } from '../../lib/plz-prefill';
  *
  * Varianten (Design v12):
  * - `hero`: weiße Karte, nummerierte Schritte, Kacheln mit Icon oben
- * - `solar`: wie `hero`, aber fest auf Photovoltaik (Kosten-Landingpage)
- * - `schmal`: nur PLZ und Button in einer Zeile, fest auf Photovoltaik (Ratgeberseiten)
+ * - `solar`: wie `hero`, aber fest auf eine Kategorie (Landingpages, Standard Photovoltaik)
+ * - `schmal`: nur PLZ und Button in einer Zeile, fest auf eine Kategorie (Ratgeberseiten)
  * - `band`: auf Grün, Kacheln quer mit Radio-Punkt, oranger Absende-Button
  * - `card`: kompakte Karte mit Themen-Auswahlliste
  */
@@ -34,6 +34,8 @@ interface Props {
   quelle: string;
   /** Eigener Text für den Absende-Button, sonst gilt SUBMIT_LABEL */
   buttonText?: string;
+  /** Feste Kategorie der Varianten `solar` und `schmal` */
+  bereich?: AnfrageKategorie;
 }
 
 interface Option {
@@ -68,9 +70,9 @@ function StepBadge({ n }: { n: number }) {
   );
 }
 
-export default function QuickRequest({ variant = 'hero', quelle, buttonText }: Props) {
+export default function QuickRequest({ variant = 'hero', quelle, buttonText, bereich = 'photovoltaik' }: Props) {
   const uid = useId();
-  const [kategorie, setKategorie] = useState<AnfrageKategorie | ''>(variant === 'card' ? '' : 'photovoltaik');
+  const [kategorie, setKategorie] = useState<AnfrageKategorie | ''>(variant === 'card' ? '' : bereich);
   const [plz, setPlz] = useState('');
   const [topicError, setTopicError] = useState<string | null>(null);
   const [plzError, setPlzError] = useState<string | null>(null);
@@ -145,7 +147,7 @@ export default function QuickRequest({ variant = 'hero', quelle, buttonText }: P
   if (variant === 'hero' || variant === 'solar') {
     const solar = variant === 'solar';
     return (
-      <form action={solar ? ANFRAGE_HREFS.photovoltaik : '/anfrage'} method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 shadow-[8px_8px_0_var(--color-sun)]! sm:p-6 md:shadow-[14px_14px_0_var(--color-sun)]! lg:p-7" aria-label="Schnellanfrage">
+      <form action={solar ? ANFRAGE_HREFS[bereich] : '/anfrage'} method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 shadow-[8px_8px_0_var(--color-sun)]! sm:p-6 md:shadow-[14px_14px_0_var(--color-sun)]! lg:p-7" aria-label="Schnellanfrage">
         {!solar && (
           <fieldset>
             <legend className="mb-3 flex items-center gap-2.5 text-base font-semibold text-ink">
@@ -222,7 +224,7 @@ export default function QuickRequest({ variant = 'hero', quelle, buttonText }: P
   // ── Schmal ────────────────────────────────────────────────────────────────
   if (variant === 'schmal') {
     return (
-      <form action={ANFRAGE_HREFS.photovoltaik} method="get" onSubmit={onSubmit} noValidate aria-label="Fachbetrieb fragen">
+      <form action={ANFRAGE_HREFS[bereich]} method="get" onSubmit={onSubmit} noValidate aria-label={buttonText ?? SUBMIT_LABEL.schmal}>
         <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-3">
           <div className="relative">
             <label htmlFor={`${uid}-plz`} className="sr-only">Ihre Postleitzahl</label>
@@ -236,7 +238,7 @@ export default function QuickRequest({ variant = 'hero', quelle, buttonText }: P
             {plzCheck}
           </div>
           <button type="submit" className="btn-primary h-13 px-3! py-0! text-base">
-            {SUBMIT_LABEL.schmal}
+            {buttonText ?? SUBMIT_LABEL.schmal}
           </button>
         </div>
         {errorNode}
