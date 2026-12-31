@@ -135,7 +135,7 @@ export default function CookieBanner() {
                   Ihre Privatsphäre ist uns wichtig
                 </h2>
                 <p className="text-sm leading-relaxed text-zinc-600">
-                  Wir verwenden Cookies, um die Website zu betreiben und zu verbessern. Technisch notwendige Cookies sind immer aktiv. Mit Ihrer Einwilligung werten wir außerdem aus, wie die Website genutzt wird, und messen den Erfolg unserer Werbung. Dazu zeichnen wir auch Klicks, Mausbewegungen und Scrollen auf. Was Sie in Formulare eintippen, bleibt dabei unkenntlich.{' '}
+                  Sie sollen sich bei uns leicht zurechtfinden. Mit Ihrer Einwilligung sehen wir, was auf der Website gut funktioniert, wo es hakt und welche Anzeigen hilfreich sind. Dafür nutzen wir Cookies und Aufzeichnungen von Besuchen. Was Sie in Formulare eintippen, ist darin nicht lesbar. Technisch notwendige Cookies sind immer aktiv.{' '}
                   <a href="/cookies" className="font-medium text-brand underline underline-offset-2 hover:text-brand-deep">
                     Mehr erfahren
                   </a>
@@ -204,7 +204,7 @@ export default function CookieBanner() {
                 <div>
                   <p className="mb-1 text-sm font-semibold text-ink">Analyse-Cookies</p>
                   <p className="text-xs leading-relaxed text-zinc-600">
-                    Helfen uns zu verstehen, wie Besucher die Website nutzen (Google Analytics und PostHog). PostHog zeichnet Klicks, Mausbewegungen und Scrollen auf. Was Sie in Formulare eintippen, bleibt dabei unkenntlich.
+                    Zeigen uns, wo Besucher gut zurechtkommen und wo nicht (Google Analytics und PostHog). Dazu gehören Aufzeichnungen, wie eine Seite bedient wird, etwa durch Klicken und Scrollen. Was Sie in Formulare eintippen, ist darin nicht lesbar.
                   </p>
                 </div>
                 <Toggle checked={analyticsEnabled} onChange={setAnalyticsEnabled} />
@@ -215,7 +215,7 @@ export default function CookieBanner() {
                 <div>
                   <p className="mb-1 text-sm font-semibold text-ink">Marketing-Cookies</p>
                   <p className="text-xs leading-relaxed text-zinc-600">
-                    Ermöglichen die Messung des Erfolgs unserer Werbekampagnen (Google Ads über Google Tag Manager).
+                    Zeigen uns, welche unserer Anzeigen zu einer Anfrage führen (Google Ads über Google Tag Manager).
                   </p>
                 </div>
                 <Toggle checked={marketingEnabled} onChange={setMarketingEnabled} />
