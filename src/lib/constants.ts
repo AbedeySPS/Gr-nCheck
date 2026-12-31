@@ -31,7 +31,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     children: [
       { label: 'Kosten & Preise', href: '/photovoltaik/kosten' },
       { label: 'Angebote finden', href: '/photovoltaik/angebote' },
-      { label: 'So funktioniert\'s', href: '/photovoltaik/funktion' },
     ],
   },
   {
@@ -40,18 +39,9 @@ export const NAV_ITEMS: readonly NavItem[] = [
     children: [
       { label: 'Kosten & Preise', href: '/waermepumpe/kosten' },
       { label: 'Angebote finden', href: '/waermepumpe/angebote' },
-      { label: 'So funktioniert\'s', href: '/waermepumpe/funktion' },
     ],
   },
-  {
-    label: 'Energieberatung',
-    href: '/energieberatung',
-    children: [
-      { label: 'Vorteile', href: '/energieberatung/vorteile' },
-      { label: 'Förderungen', href: '/energieberatung/foerderung' },
-      { label: 'So funktioniert\'s', href: '/energieberatung/funktion' },
-    ],
-  },
+  { label: 'Energieberatung', href: '/energieberatung' },
 ];
 
 // ── Anfrage-Routen ──
