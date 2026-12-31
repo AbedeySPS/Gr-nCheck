@@ -1,17 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { pushDataLayer, DL_EVENTS } from '../../lib/analytics';
 import Icon from './Icon';
+import PvErtragsrechner from './PvErtragsrechner';
 import {
-  PV_STEPS,
   HEAT_PUMP_STEPS,
   CONSUMPTION_OPTIONS,
   CTA_HREFS,
-  calculatePv,
   calculateHeatPump,
   formatEuro,
   formatNumber,
   type StepOption,
-  type PvResults,
   type HeatPumpResults,
 } from '../../lib/calculatorConfig';
 
@@ -23,13 +21,6 @@ type SelectorLayout = 'grid' | 'stacked';
 interface SavingsCalculatorProps {
   showHeader?: boolean;
   selectorLayout?: SelectorLayout;
-}
-
-interface PvState {
-  consumption: string | null;
-  roofArea: string | null;
-  buildingType: string | null;
-  systemSize: string | null;
 }
 
 interface HeatPumpState {
@@ -215,88 +206,6 @@ function getSavingsDisplay(value: number, positiveLabel: string, negativeLabel: 
   };
 }
 
-// ── PV Results Panel ──────────────────────────────────────────────────────────
-
-function PvResultsPanel({
-  results,
-  subtitle,
-  onReset,
-}: {
-  results: PvResults;
-  subtitle: string;
-  onReset: () => void;
-}) {
-  return (
-    <div className="animate-fade-in-up">
-      <div className="text-center mb-8">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand">
-          Ihr Ergebnis
-        </p>
-        <h2 className="mb-2 text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
-          Ihr Einsparpotenzial
-        </h2>
-        <p className="text-sm text-zinc-600">{subtitle}</p>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 mb-6">
-        <ResultMetric
-          label="Kosten ohne PV / Jahr"
-          value={formatEuro(results.costWithoutPv)}
-        />
-        <ResultMetric
-          label="PV-Erzeugung / Jahr"
-          value={formatNumber(results.annualGeneration, 'kWh')}
-        />
-        <ResultMetric
-          label="Eigenverbrauch"
-          value={formatNumber(results.selfConsumption, 'kWh')}
-        />
-        <ResultMetric
-          label="Einspeisung"
-          value={formatNumber(results.feedIn, 'kWh')}
-        />
-      </div>
-
-      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <ResultHighlight
-          label="Vorteil / Jahr"
-          value={formatEuro(results.annualBenefit)}
-          accent
-        />
-        <ResultHighlight
-          label="Über 10 Jahre"
-          value={formatEuro(results.benefit10)}
-        />
-        <ResultHighlight
-          label="Über 20 Jahre"
-          value={formatEuro(results.benefit20)}
-        />
-      </div>
-
-      <div className="flex flex-col gap-4 sm:flex-row">
-        <button
-          type="button"
-          onClick={onReset}
-          className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-6 py-3 text-base font-semibold leading-5 text-brand transition-colors hover:bg-mint active:scale-[0.98]"
-        >
-          <RefreshIcon />
-          Neu berechnen
-        </button>
-        <a
-          href={CTA_HREFS.pv}
-          data-cta-quelle="rechner-pv"
-          className="btn-primary flex-1"
-        >
-          Jetzt Angebot erhalten
-          <ArrowRightIcon />
-        </a>
-      </div>
-
-      <CalculatorDisclaimer />
-    </div>
-  );
-}
-
 // ── Heat Pump Results Panel ───────────────────────────────────────────────────
 
 function HeatPumpResultsPanel({
@@ -391,107 +300,6 @@ function HeatPumpResultsPanel({
       </div>
 
       <CalculatorDisclaimer />
-    </div>
-  );
-}
-
-// ── PV Calculator ─────────────────────────────────────────────────────────────
-
-function PvCalculator({ onBack }: { onBack: () => void }) {
-  const [step, setStep] = useState(1);
-  const [data, setData] = useState<PvState>({
-    consumption: null,
-    roofArea: null,
-    buildingType: null,
-    systemSize: null,
-  });
-  const [showResults, setShowResults] = useState(false);
-
-  const TOTAL = PV_STEPS.length;
-  const stepDef = PV_STEPS[step - 1];
-
-  function handleSelect(field: keyof PvState, value: string) {
-    const updated = { ...data, [field]: value };
-    setData(updated);
-    setTimeout(() => {
-      if (step < TOTAL) {
-        setStep((p) => p + 1);
-      } else {
-        pushDataLayer(DL_EVENTS.RECHNER_COMPLETE, { rechner_typ: 'pv' });
-        setShowResults(true);
-      }
-    }, 150);
-  }
-
-  function handleBack() {
-    if (step === 1) {
-      onBack();
-    } else {
-      setStep((p) => p - 1);
-    }
-  }
-
-  function handleReset() {
-    setData({ consumption: null, roofArea: null, buildingType: null, systemSize: null });
-    setStep(1);
-    setShowResults(false);
-    onBack();
-  }
-
-  if (showResults && data.consumption && data.roofArea && data.buildingType && data.systemSize) {
-    const results = calculatePv({
-      consumption: Number(data.consumption),
-      roofArea: Number(data.roofArea),
-      buildingType: data.buildingType,
-      systemSize: Number(data.systemSize),
-    });
-    const systemLabel = `${data.systemSize} kWp`;
-    const consumptionLabel = `${Number(data.consumption).toLocaleString('de-DE')} kWh Jahresverbrauch`;
-    return (
-      <PvResultsPanel
-        results={results}
-        subtitle={`Basierend auf einer ${systemLabel}-Anlage bei ${consumptionLabel}`}
-        onReset={handleReset}
-      />
-    );
-  }
-
-  return (
-    <div>
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <button
-          type="button"
-          onClick={handleBack}
-          className="flex items-center gap-1 text-xs font-medium text-zinc-500 transition-colors hover:text-brand"
-        >
-          <ChevronLeftIcon />
-          Zurück
-        </button>
-        <span className="text-xs font-semibold uppercase tracking-widest text-brand">
-          Photovoltaik
-        </span>
-        <span className="text-xs text-zinc-500 tabular-nums w-16 text-right">
-          {step} / {TOTAL}
-        </span>
-      </div>
-
-      <ProgressIndicator total={TOTAL} current={step} />
-
-      <div key={step} className="animate-fade-in-up">
-        <h2 className="mb-2 text-center text-xl font-extrabold tracking-tight text-ink md:text-2xl">
-          {stepDef.question}
-        </h2>
-        <p className="mb-7 text-center text-sm text-zinc-600">
-          {stepDef.subTitle}
-        </p>
-        <OptionGrid
-          options={stepDef.options}
-          selectedValue={data[stepDef.field as keyof PvState]}
-          onSelect={(val) => handleSelect(stepDef.field as keyof PvState, val)}
-          columns={stepDef.columns}
-        />
-      </div>
     </div>
   );
 }
@@ -745,7 +553,7 @@ export default function SavingsCalculator({
       {view === 'pv' && (
         <div key="pv" className={calculatorWrapperClass}>
           <div className="card-offset-lg p-6 sm:p-8 md:p-10">
-            <PvCalculator onBack={() => setView('selector')} />
+            <PvErtragsrechner onBack={() => setView('selector')} />
           </div>
         </div>
       )}

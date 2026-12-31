@@ -1,25 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // GrünCheck — Einsparrechner Konfiguration
-// Alle Rechenparameter, Schritt-Definitionen und Optionen zentral hier pflegen.
+// Rechenparameter, Schritt-Definitionen und Optionen für die Wärmepumpe.
+// Der PV-Rechner steht in pvErtrag.ts.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ANFRAGE_HREFS } from './constants';
 
 // ── Rechenparameter ───────────────────────────────────────────────────────────
-
-/** Photovoltaik Rechenparameter */
-export const PV_PARAMS = {
-  /** Strompreis in €/kWh */
-  electricityPrice: 0.34,
-  /** PV-Ertrag in kWh pro kWp pro Jahr (konservativer Deutschland-Durchschnitt) */
-  pvYieldPerKwp: 950,
-  /** Eigenverbrauchsquote (ohne Batteriespeicher) */
-  selfConsumptionRate: 0.30,
-  /** Eigenverbrauchsquote (mit Batteriespeicher) */
-  selfConsumptionRateWithStorage: 0.60,
-  /** Einspeisevergütung in €/kWh */
-  feedInTariff: 0.0778,
-} as const;
 
 /** Wärmepumpe Rechenparameter */
 export const HEAT_PUMP_PARAMS = {
@@ -59,63 +46,6 @@ export interface StepDefinition {
   options: StepOption[];
   columns: 2 | 3 | 4;
 }
-
-// ── PV Schritt-Definitionen ───────────────────────────────────────────────────
-
-export const PV_STEPS: StepDefinition[] = [
-  {
-    id: 1,
-    question: 'Wie hoch ist Ihr jährlicher Stromverbrauch?',
-    subTitle: 'Wählen Sie den Wert, der Ihrem Haushalt am nächsten kommt.',
-    field: 'consumption',
-    columns: 2,
-    options: [
-      { value: '1500', label: '1.500 kWh', subLabel: '1 Person' },
-      { value: '2500', label: '2.500 kWh', subLabel: '2 Personen' },
-      { value: '3500', label: '3.500 kWh', subLabel: '3–4 Personen' },
-      { value: '4500', label: '4.500 kWh', subLabel: '5+ Personen' },
-    ],
-  },
-  {
-    id: 2,
-    question: 'Wie groß ist Ihre verfügbare Dachfläche?',
-    subTitle: 'Schätzen Sie die nutzbare Fläche Ihres Daches.',
-    field: 'roofArea',
-    columns: 2,
-    options: [
-      { value: '30', label: '30 m²', subLabel: 'Kleines Dach' },
-      { value: '50', label: '50 m²', subLabel: 'Mittleres Dach' },
-      { value: '70', label: '70 m²', subLabel: 'Großes Dach' },
-      { value: '100', label: '100 m²', subLabel: 'Sehr großes Dach' },
-    ],
-  },
-  {
-    id: 3,
-    question: 'Welchen Gebäudetyp bewohnen Sie?',
-    subTitle: 'Der Gebäudetyp beeinflusst Ihre Dachnutzung.',
-    field: 'buildingType',
-    columns: 2,
-    options: [
-      { value: 'einfamilienhaus', label: 'Einfamilienhaus', subLabel: 'Freistehend' },
-      { value: 'doppelhaus', label: 'Doppelhaushälfte', subLabel: 'Geteilte Wand' },
-      { value: 'reihenhaus', label: 'Reihenhaus', subLabel: 'Eingereiht' },
-      { value: 'mehrfamilienhaus', label: 'Mehrfamilienhaus', subLabel: 'Mehrere Einheiten' },
-    ],
-  },
-  {
-    id: 4,
-    question: 'Welche Anlagengröße bevorzugen Sie?',
-    subTitle: 'Wählen Sie die gewünschte Leistung Ihrer PV-Anlage.',
-    field: 'systemSize',
-    columns: 2,
-    options: [
-      { value: '4', label: '4 kWp', subLabel: 'Kompaktanlage' },
-      { value: '6', label: '6 kWp', subLabel: 'Standard' },
-      { value: '8', label: '8 kWp', subLabel: 'Empfohlen' },
-      { value: '10', label: '10 kWp', subLabel: 'Maximale Leistung' },
-    ],
-  },
-];
 
 // ── Wärmepumpe Schritt-Definitionen ───────────────────────────────────────────
 
@@ -192,47 +122,6 @@ export const CTA_HREFS = {
 } as const;
 
 // ── Rechenlogik ───────────────────────────────────────────────────────────────
-
-export interface PvInputs {
-  consumption: number;    // kWh/Jahr
-  roofArea: number;       // m²
-  buildingType: string;
-  systemSize: number;     // kWp
-}
-
-export interface PvResults {
-  costWithoutPv: number;      // €/Jahr
-  annualGeneration: number;   // kWh/Jahr
-  selfConsumption: number;    // kWh/Jahr
-  feedIn: number;             // kWh/Jahr
-  annualBenefit: number;      // €/Jahr
-  benefit10: number;          // €
-  benefit20: number;          // €
-}
-
-export function calculatePv(inputs: PvInputs): PvResults {
-  const p = PV_PARAMS;
-  const annualGeneration = inputs.systemSize * p.pvYieldPerKwp;
-  const selfConsumption = Math.min(
-    annualGeneration * p.selfConsumptionRate,
-    inputs.consumption
-  );
-  const feedIn = annualGeneration - selfConsumption;
-  const costWithoutPv = inputs.consumption * p.electricityPrice;
-  const savedCost = selfConsumption * p.electricityPrice;
-  const feedInRevenue = feedIn * p.feedInTariff;
-  const annualBenefit = savedCost + feedInRevenue;
-
-  return {
-    costWithoutPv: Math.round(costWithoutPv),
-    annualGeneration: Math.round(annualGeneration),
-    selfConsumption: Math.round(selfConsumption),
-    feedIn: Math.round(feedIn),
-    annualBenefit: Math.round(annualBenefit),
-    benefit10: Math.round(annualBenefit * 10),
-    benefit20: Math.round(annualBenefit * 20),
-  };
-}
 
 export interface HeatPumpInputs {
   heatingType: 'oel' | 'gas';
