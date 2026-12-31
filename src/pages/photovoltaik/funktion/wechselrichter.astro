@@ -1,0 +1,153 @@
+---
+export const prerender = true;
+
+import Seite from '../../../components/astro/ratgeber/Seite.astro';
+import Block from '../../../components/astro/ratgeber/Block.astro';
+import Karten from '../../../components/astro/ratgeber/Karten.astro';
+import Punkte from '../../../components/astro/ratgeber/Punkte.astro';
+import Tabelle from '../../../components/astro/ratgeber/Tabelle.astro';
+import { Q } from '../../../lib/quellen';
+import bildHero from '../../../assets/zaehlerschrank-wechselrichter-stromspeicher.webp';
+
+const fragen = [
+  {
+    question: 'Wie lange hält ein Wechselrichter?',
+    answer: 'Etwa 10 bis 15 Jahre. Die Module halten länger, deshalb gehört ein Austausch in die Planung. Ein kühler, trockener Platz verlängert die Lebensdauer.',
+  },
+  {
+    question: 'Was kostet ein Wechselrichter?',
+    answer: 'Für ein Einfamilienhaus mit 3 bis 5 kW kostet er etwa 900 bis 1.800 €, mit rund 10 kW etwa 1.800 bis 3.500 €. Hybrid-Geräte für Anlagen mit Speicher können mehr kosten.',
+  },
+  {
+    question: 'Wie groß muss der Wechselrichter sein?',
+    answer: 'Als Faustregel gelten 80 bis 100 % der Modulleistung. Zu 10 kWp auf dem Dach passt also ein Gerät mit 8 bis 10 kW.',
+  },
+  {
+    question: 'Was passiert bei einem Stromausfall?',
+    answer: 'Damit das Haus dann weiter Strom hat, braucht die Anlage eine Notstromfunktion. Viele Hybrid-Wechselrichter mit Speicher können das. Sie kostet oft extra, am besten fragen Sie gleich beim Angebot danach.',
+  },
+];
+---
+
+<Seite
+  bereich="photovoltaik"
+  titel="Wechselrichter für Photovoltaik erklärt"
+  beschreibung="Was macht ein Wechselrichter? Funktion, Arten (String, Hybrid, Mikro), Größe, Kosten und Lebensdauer einfach erklärt. Mit Quellen."
+  pfad={[
+    { label: "So funktioniert's", href: '/photovoltaik/funktion' },
+    { label: 'Wechselrichter', href: '/photovoltaik/funktion/wechselrichter' },
+  ]}
+  untertitel="Er macht Solarstrom für Ihr Haus nutzbar."
+  einleitung="Ein unscheinbarer Kasten an der Wand, ohne den keine Solaranlage läuft."
+  bild={bildHero}
+  bildAlt="Wechselrichter an der Kellerwand, darunter ein Stromspeicher, links der Zählerschrank"
+  bildAusschnitt="object-[50%_30%]"
+  themen={[
+    { id: 'funktion', label: 'Funktion' },
+    { id: 'arten', label: 'Arten' },
+    { id: 'groesse', label: 'Größe und Kosten' },
+    { id: 'platz', label: 'Der richtige Platz' },
+    { id: 'fragen', label: 'Häufige Fragen' },
+  ]}
+  quelle="photovoltaik-wechselrichter"
+  fragenTitel="Häufige Fragen zum Wechselrichter"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'ADAC', fuer: 'Kosten, Größe, Lebensdauer, Notstrom', href: Q.adacWechselrichter },
+    { name: 'Verbraucherzentrale', fuer: 'Notstrom', href: Q.vzSpeicher },
+  ]}
+  weiter={[
+    { href: '/photovoltaik/funktion/stromspeicher', titel: 'Stromspeicher', text: 'Wie Sie Solarstrom auch abends nutzen.' },
+    { href: '/photovoltaik/funktion/solarmodule', titel: 'Solarmodule', text: 'Arten, Größe und Anzahl.' },
+    { href: '/photovoltaik/kosten', titel: 'Kosten & Preise', text: 'Was die ganze Anlage kostet.' },
+  ]}
+>
+  <Fragment slot="h1">Was macht ein <span class="mark-sun">Wechselrichter</span>?</Fragment>
+
+  <Block
+    id="funktion"
+    titel="Was ist ein Wechselrichter?"
+    quellen={[{ name: 'ADAC', fuer: 'Aufgaben, Wirkungsgrad, Juli 2026', href: Q.adacWechselrichter }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Ein Wechselrichter wandelt den Gleichstrom der Solarmodule in Wechselstrom mit 230&nbsp;Volt um.</strong> Erst damit laufen
+        Ihre Geräte im Haus. Gute Geräte geben über 97&nbsp;% des Stroms weiter.
+      </p>
+    </Fragment>
+    <Karten
+      karten={[
+        { titel: 'Umwandeln', text: 'Aus dem Strom der Module wird Strom, wie er aus der Steckdose kommt.' },
+        { titel: 'Das Beste herausholen', text: 'Er stellt sich ständig so ein, dass die Module möglichst viel Leistung bringen. Fachleute sagen MPP-Tracking dazu.' },
+        { titel: 'Aufpassen', text: 'Bei einer Störung trennt er die Anlage vom Netz. Außerdem zeichnet er auf, wie viel Strom Ihr Dach liefert.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="arten"
+    titel="Welcher Wechselrichter passt zu meinem Dach?"
+    mint
+    quellen={[{ name: 'ADAC', fuer: 'Arten', href: Q.adacWechselrichter }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Ohne Schatten reicht meist ein String-Wechselrichter, mit Speicher ein Hybrid-Gerät, bei viel Schatten helfen
+        Mikro-Wechselrichter.</strong>
+      </p>
+    </Fragment>
+    <Karten
+      karten={[
+        { titel: 'String', text: 'Ein Gerät für eine ganze Modulreihe. Weit verbreitet und günstig. Schatten auf einem Modul bremst aber die ganze Reihe.', passt: 'Dächer ohne Schatten' },
+        { titel: 'Hybrid', text: 'Wechselrichter und Anschluss für den Speicher in einem Gerät. Kostet mehr und passt oft nur zu bestimmten Speichern.', passt: 'Anlagen mit Speicher' },
+        { titel: 'Mikro', text: 'Kleine Geräte direkt an den Modulen. Teurer, und auf dem Dach kommt man schlechter heran.', passt: 'Dächer mit Schatten' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="groesse"
+    titel="Wie groß sollte der Wechselrichter sein und was kostet er?"
+    quellen={[{ name: 'ADAC', fuer: 'Größe, Preise 2026', href: Q.adacWechselrichter }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Er sollte etwa 80 bis 100&nbsp;% der Leistung haben, die auf dem Dach liegt.</strong> Zu 5&nbsp;kWp auf dem
+        Dach passen also 4 bis 5&nbsp;kW. Planen Sie später mehr Module oder einen Speicher, sagen Sie das am besten gleich dazu.
+      </p>
+    </Fragment>
+    <Tabelle
+      titel="Preise für den Wechselrichter"
+      kopf={['Leistung', 'Preis']}
+      zeilen={[
+        ['3 bis 5 kW', '900 – 1.800 €'],
+        ['etwa 10 kW', '1.800 – 3.500 €'],
+      ]}
+      info={['Kleinere Anlage auf dem Einfamilienhaus', 'Größere Anlage']}
+    />
+  </Block>
+
+  <Block
+    id="platz"
+    titel="Wo hängt man den Wechselrichter am besten auf?"
+    mint
+    quellen={[{ name: 'ADAC', fuer: 'Aufstellort', href: Q.adacWechselrichter }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Am besten in einem trockenen, kühlen und belüfteten Raum, zum Beispiel im Keller oder Hauswirtschaftsraum.</strong> Hitze
+        und Feuchtigkeit verkürzen die Lebensdauer.
+      </p>
+    </Fragment>
+    <Punkte
+      punkte={[
+        { titel: 'Nicht ins Schlafzimmer', text: 'Das Gerät kann leise brummen.' },
+        { titel: 'Nicht in die Sonne', text: 'Hitze schadet der Technik.' },
+        { titel: 'Platz lassen', text: 'Rundherum muss Luft durchziehen können.' },
+        { titel: 'Überspannungsschutz', text: 'Er schützt das Gerät zum Beispiel bei Blitzschlag.' },
+      ]}
+    />
+  </Block>
+
+  <Fragment slot="abschluss">Welche Technik passt zu <span class="mark-sun">Ihrem Dach</span>?</Fragment>
+</Seite>

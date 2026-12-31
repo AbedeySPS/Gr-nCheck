@@ -1,0 +1,186 @@
+---
+export const prerender = true;
+
+import Seite from '../../../components/astro/ratgeber/Seite.astro';
+import Block from '../../../components/astro/ratgeber/Block.astro';
+import Karten from '../../../components/astro/ratgeber/Karten.astro';
+import Punkte from '../../../components/astro/ratgeber/Punkte.astro';
+import Hinweis from '../../../components/astro/ratgeber/Hinweis.astro';
+import { Q } from '../../../lib/quellen';
+import bildHero from '../../../assets/vertrauen-waermepumpe.jpg';
+
+const fragen = [
+  {
+    question: 'Wie laut ist eine Luft-Wasser-Wärmepumpe?',
+    answer: 'Die Verbraucherzentrale nennt 40 bis 50 dB(A). Wie laut es bei Ihnen oder beim Nachbarn ankommt, hängt vom Abstand und vom Aufstellort ab. Die Angabe steht im Datenblatt des Geräts.',
+  },
+  {
+    question: 'Wie viel Abstand muss eine Wärmepumpe zum Nachbarn haben?',
+    answer: 'Die Verbraucherzentrale empfiehlt mindestens 3 bis 4 Meter Abstand zu Schlafzimmern und zum Nachbarn. Genaue Regeln stehen im Baurecht Ihres Bundeslands, der Fachbetrieb kennt sie.',
+  },
+  {
+    question: 'Was ist der Unterschied zwischen Monoblock und Split?',
+    answer: 'Beim Monoblock steckt der ganze Kältekreislauf in einem Gerät, das macht den Einbau einfacher. Bei Split ist er auf eine Innen- und eine Außeneinheit verteilt. Die Leitung dazwischen darf nur eine Firma mit Zertifikat anschließen.',
+  },
+  {
+    question: 'Was kostet eine Luft-Wasser-Wärmepumpe mit Einbau?',
+    answer: 'Laut ADAC etwa 24.000 bis 44.000 € vor Förderung. Im Durchschnitt von 160 Angeboten aus Rheinland-Pfalz waren es rund 36.400 €.',
+  },
+];
+---
+
+<Seite
+  bereich="waermepumpe"
+  titel="Luft-Wasser-Wärmepumpe: Funktion & Platz"
+  beschreibung="Wie funktioniert eine Luft-Wasser-Wärmepumpe? Aufbau, Vorteile und Nachteile, Lautstärke und der richtige Platz. Einfach erklärt, mit Quellen."
+  pfad={[
+    { label: "So funktioniert's", href: '/waermepumpe/funktion' },
+    { label: 'Luft-Wasser-Wärmepumpe', href: '/waermepumpe/funktion/luft-wasser-waermepumpe' },
+  ]}
+  untertitel="Sie holt die Wärme einfach aus der Luft."
+  einleitung="Sie braucht keine Bohrung und keinen Brunnen und wird in Deutschland am häufigsten eingebaut."
+  bild={bildHero}
+  bildAlt="Monteur schließt die Außeneinheit einer Wärmepumpe im Garten an"
+  bildAusschnitt="object-[50%_40%]"
+  themen={[
+    { id: 'funktion', label: 'Funktion' },
+    { id: 'vergleich', label: 'Vor- und Nachteile' },
+    { id: 'bauarten', label: 'Bauarten' },
+    { id: 'platz', label: 'Platz und Lautstärke' },
+    { id: 'fragen', label: 'Häufige Fragen' },
+  ]}
+  quelle="waermepumpe-luft-wasser"
+  fragenTitel="Häufige Fragen zur Luft-Wasser-Wärmepumpe"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'Verbraucherzentrale', fuer: 'Lautstärke, Abstand', href: Q.vzAufstellung },
+    { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: 'Bauarten', href: Q.vzRlpHeft },
+    { name: 'ADAC', fuer: 'Preise, häufigste Art', href: Q.adacWp },
+    { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: '160 Angebote', href: Q.vzRlp },
+  ]}
+  weiter={[
+    { href: '/waermepumpe/funktion/kompressor', titel: 'Kompressor', text: 'Was im Inneren die Wärme erzeugt.' },
+    { href: '/waermepumpe/funktion/altbau', titel: 'Wärmepumpe im Altbau', text: 'So testen Sie, ob Ihr Haus passt.' },
+    { href: '/waermepumpe/kosten', titel: 'Kosten & Preise', text: 'Was Gerät, Einbau und Strom kosten.' },
+  ]}
+>
+  <Fragment slot="h1">Die <span class="mark-sun">Luft-Wasser-</span>Wärmepumpe</Fragment>
+
+  <Block
+    id="funktion"
+    titel="Wie funktioniert eine Luft-Wasser-Wärmepumpe?"
+    quellen={[
+      { name: 'Bosch', fuer: 'Kreislauf', href: Q.boschFunktion },
+      { name: 'Verbraucherzentrale Energieberatung', fuer: 'Aufbau, Heizstab', href: Q.vzLuft },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Ein Ventilator saugt Außenluft an, die Wärmepumpe entzieht ihr Wärme und gibt sie an das Heizungswasser ab.</strong> Daher
+        der Name: von der Luft ins Wasser. Das warme Wasser fließt dann wie gewohnt durch Heizkörper oder Fußbodenheizung.
+      </p>
+      <p>
+        Je kälter es draußen ist, desto mehr Strom braucht sie. An sehr kalten Tagen kann ein Heizstab mithelfen, das ist eine
+        elektrische Zusatzheizung. Den genauen Ablauf zeigt unser <a href="/waermepumpe/funktion">Schaubild</a>.
+      </p>
+    </Fragment>
+  </Block>
+
+  <Block
+    id="vergleich"
+    titel="Welche Vorteile und Nachteile hat sie?"
+    mint
+    quellen={[
+      { name: 'Verbraucherzentrale Energieberatung', fuer: 'Vorteile, Nachteile', href: Q.vzLuft },
+      { name: 'Fraunhofer ISE', fuer: 'Vergleich Luft und Erde', href: Q.ise },
+      { name: 'Vaillant', fuer: 'Dauer', href: Q.vaillantEinbau },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Sie ist günstiger und schneller eingebaut als eine Erdwärmepumpe, braucht dafür aber mehr Strom.</strong> In der Messung
+        von Fraunhofer machte Luft im Durchschnitt aus 1&nbsp;kWh Strom 3,4&nbsp;kWh Wärme, Erdwärme 4,3&nbsp;kWh.
+      </p>
+    </Fragment>
+    <div class="mr-2 grid gap-8 md:mr-3 md:grid-cols-2">
+      <Punkte
+        karte
+        titel="Vorteile"
+        punkte={[
+          { titel: 'Keine Bohrung', text: 'Der Garten bleibt, wie er ist.' },
+          { titel: 'Wenig Platz nötig', text: 'Im Haus stehen meist nur das Innenteil und ein Speicher.' },
+          { titel: 'Schnell eingebaut', text: 'Meist in 2 bis 3 Tagen.' },
+          { titel: 'Kann auch kühlen', text: 'Viele Geräte lassen sich im Sommer umstellen.' },
+        ]}
+      />
+      <Punkte
+        karte
+        art="warnung"
+        titel="Nachteile"
+        punkte={[
+          { titel: 'Mehr Strom im Winter', text: 'Bei Kälte sinkt die Leistung, während Sie am meisten heizen.' },
+          { titel: 'Geräusche', text: 'Der Ventilator ist zu hören, der Platz will gut gewählt sein.' },
+          { titel: 'Steht draußen', text: 'Die Außeneinheit ist sichtbar.' },
+        ]}
+      />
+    </div>
+  </Block>
+
+  <Block
+    id="bauarten"
+    titel="Monoblock oder Split: Was ist der Unterschied?"
+    quellen={[
+      { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: 'Bauarten', href: Q.vzRlpHeft },
+      { name: 'Bundesverband Wärmepumpe', fuer: 'Kältemittel, EU-Regeln', href: Q.bwpKaeltemittel },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Beim Monoblock steckt die ganze Technik in einem Gerät, bei Split ist sie auf zwei Geräte verteilt.</strong> Der
+        Unterschied liegt vor allem im Einbau.
+      </p>
+    </Fragment>
+    <Karten
+      spalten={2}
+      karten={[
+        { titel: 'Monoblock', text: 'Der Kältekreislauf ist ab Werk geschlossen. Zum Haus führen nur Wasserleitungen und Strom.' },
+        { titel: 'Split', text: 'Außen- und Inneneinheit sind mit einer Kältemittelleitung verbunden. Die darf nur eine zertifizierte Firma anschließen.' },
+      ]}
+    />
+    <Hinweis titel="Welches Kältemittel ist zukunftssicher?">
+      <p>
+        Propan (R290) schadet dem Klima kaum und gilt als natürliches Kältemittel. Ab 2027 dürfen neue Monoblock-Geräte bis
+        50&nbsp;kW in der EU nur noch mit klimaschonenden Kältemitteln verkauft werden.
+      </p>
+    </Hinweis>
+  </Block>
+
+  <Block
+    id="platz"
+    titel="Wo stellt man eine Wärmepumpe am besten auf?"
+    mint
+    motiv="Außeneinheit mit Abstand zum Haus und zur Grundstücksgrenze"
+    quellen={[
+      { name: 'Verbraucherzentrale', fuer: 'Abstand, Lautstärke, Schallhaube', href: Q.vzAufstellung },
+      { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: 'Wände, Schlafzimmer', href: Q.vzRlpHeft },
+      { name: 'EnBW', fuer: 'Platz für die Luft', href: Q.enbwLebensdauer },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Am besten frei an der Luft, 3 bis 4&nbsp;Meter entfernt von Schlafzimmern und Nachbarn.</strong> Wände in der Nähe werfen
+        den Schall zurück und machen das Gerät lauter.
+      </p>
+    </Fragment>
+    <Punkte
+      punkte={[
+        { titel: 'Nicht unter dem Schlafzimmer', text: 'Nachts fällt jedes Geräusch mehr auf.' },
+        { titel: 'Nicht in eine Ecke', text: 'Dort wird der Schall von mehreren Wänden zurückgeworfen.' },
+        { titel: 'Luft muss strömen', text: 'Vor dem Ventilator bleibt Platz, auch wenn die Hecke wächst.' },
+        { titel: 'Schallhaube', text: 'Sie kann das Geräusch um bis zu 15 dB(A) senken, wenn es eng ist.' },
+      ]}
+    />
+  </Block>
+
+  <Fragment slot="abschluss">Passt eine <span class="mark-sun">Luft-Wasser-</span>Wärmepumpe zu Ihrem Haus?</Fragment>
+</Seite>
