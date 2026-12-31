@@ -1,0 +1,63 @@
+---
+/** Schaubild: Kältekreislauf der Wärmepumpe. Eigene Zeichnung, die Erklärung steht als Text darunter. */
+---
+
+<figure class="mr-2 rounded-[1.25rem] border border-zinc-200 bg-white p-4 shadow-[8px_8px_0_var(--color-signal)] md:mr-3 md:p-6">
+  <svg viewBox="0 0 720 400" class="h-auto w-full max-sm:hidden" role="img" aria-label="Kreislauf der Wärmepumpe: Umweltwärme geht in den Verdampfer, der Kompressor macht das Gas heiß, der Verflüssiger gibt die Wärme an die Heizung ab, das Ventil senkt den Druck.">
+    <defs>
+      <marker id="kl-pfeil" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" class="fill-ink" /></marker>
+    </defs>
+    <g fill="none" stroke-width="7" stroke-linecap="round">
+      <path d="M185 130V75H262" class="stroke-brand" marker-end="url(#kl-pfeil)" />
+      <path d="M450 75H535V120" class="stroke-sun" marker-end="url(#kl-pfeil)" />
+      <path d="M535 270V325H462" class="stroke-sun" marker-end="url(#kl-pfeil)" />
+      <path d="M270 325H185V282" class="stroke-brand" marker-end="url(#kl-pfeil)" />
+      <path d="M12 200H92" class="stroke-brand" marker-end="url(#kl-pfeil)" />
+      <path d="M617 200H700" class="stroke-sun" marker-end="url(#kl-pfeil)" />
+    </g>
+    <g class="fill-mint stroke-brand" stroke-width="3">
+      <rect x="105" y="132" width="160" height="138" rx="16" />
+      <rect x="455" y="132" width="160" height="138" rx="16" />
+      <rect x="272" y="36" width="176" height="78" rx="16" />
+      <rect x="272" y="286" width="176" height="78" rx="16" />
+    </g>
+    <g class="fill-ink font-bold" text-anchor="middle" font-size="19">
+      <text x="185" y="196">1. Verdampfer</text>
+      <text x="360" y="71">2. Kompressor</text>
+      <text x="535" y="196">3. Verflüssiger</text>
+      <text x="360" y="331">4. Ventil</text>
+    </g>
+    <g class="fill-zinc-700" text-anchor="middle" font-size="16">
+      <text x="185" y="222">nimmt Wärme auf</text>
+      <text x="360" y="95">macht das Gas heiß</text>
+      <text x="535" y="222">gibt Wärme ab</text>
+      <text x="360" y="353">senkt den Druck</text>
+      <text x="55" y="178">Umwelt</text>
+      <text x="662" y="178">Heizung</text>
+    </g>
+  </svg>
+  <!-- Handy: untereinander, damit die Schrift lesbar bleibt -->
+  <svg viewBox="0 0 320 470" class="h-auto w-full sm:hidden" role="img" aria-label="Kreislauf der Wärmepumpe: Verdampfer, Kompressor, Verflüssiger, Ventil.">
+    <defs>
+      <marker id="kh-pfeil" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" class="fill-ink" /></marker>
+    </defs>
+    <g fill="none" stroke-width="6" stroke-linecap="round">
+      <path d="M135 92V118" class="stroke-brand" marker-end="url(#kh-pfeil)" />
+      <path d="M135 206V232" class="stroke-sun" marker-end="url(#kh-pfeil)" />
+      <path d="M135 320V346" class="stroke-sun" marker-end="url(#kh-pfeil)" />
+      <path d="M240 397H292V48H250" class="stroke-brand" marker-end="url(#kh-pfeil)" />
+    </g>
+    <g class="fill-mint stroke-brand" stroke-width="2.5">
+      {[8, 122, 236, 350].map((y) => <rect x="30" y={y} width="210" height="82" rx="14" />)}
+    </g>
+    <g class="fill-ink font-bold" text-anchor="middle" font-size="18">
+      {['1. Verdampfer', '2. Kompressor', '3. Verflüssiger', '4. Ventil'].map((t, i) => <text x="135" y={43 + i * 114}>{t}</text>)}
+    </g>
+    <g class="fill-zinc-700" text-anchor="middle" font-size="15.5">
+      {['holt Wärme von draußen', 'macht das Gas heiß', 'gibt Wärme an die Heizung', 'senkt den Druck'].map((t, i) => <text x="135" y={68 + i * 114}>{t}</text>)}
+    </g>
+  </svg>
+  <figcaption class="mt-3 text-sm leading-relaxed text-zinc-600">
+    In den Leitungen fließt ein Kältemittel. Es läuft immer wieder im Kreis.
+  </figcaption>
+</figure>

@@ -8,6 +8,7 @@ import Karten from '../../../components/astro/ratgeber/Karten.astro';
 import Punkte from '../../../components/astro/ratgeber/Punkte.astro';
 import PvSchaubild from '../../../components/astro/ratgeber/PvSchaubild.astro';
 import Tabelle from '../../../components/astro/ratgeber/Tabelle.astro';
+import Themenliste from '../../../components/astro/ratgeber/Themenliste.astro';
 import { Q } from '../../../lib/quellen';
 import bildHero from '../../../assets/solaranlage-dach-einfamilienhaus.webp';
 import bildZelle from '../../../assets/solarzelle-aufbau-sonnenlicht-strom.webp';
@@ -54,6 +55,7 @@ const fragen = [
     { id: 'ertrag', label: 'Ertrag im Jahr' },
     { id: 'eigenverbrauch', label: 'Selbst nutzen' },
     { id: 'groesse', label: 'Größe der Anlage' },
+    { id: 'themen', label: 'Technik im Detail' },
     { id: 'vorteile', label: 'Vor- und Nachteile' },
     { id: 'beachten', label: 'Was zu beachten ist' },
     { id: 'fragen', label: 'Häufige Fragen' },
@@ -174,7 +176,7 @@ const fragen = [
       </p>
       <p>
         Mehr selbst nutzen heißt: Waschmaschine und Spülmaschine mittags laufen lassen, das E-Auto tagsüber laden oder den Strom für den
-        Abend speichern.
+        Abend <a href="/photovoltaik/funktion/stromspeicher">speichern</a>.
       </p>
     </Fragment>
     <Balken
@@ -224,7 +226,7 @@ const fragen = [
         Oft entscheidet am Ende das Dach: Pro kWp braucht es etwa 5 bis 6&nbsp;m² freie Fläche.
       </p>
       <p>
-        Steht ein E-Auto oder eine <a href="/waermepumpe">Wärmepumpe</a> erst in ein paar Jahren an, plant man sie
+        Steht ein E-Auto oder eine <a href="/waermepumpe/funktion/photovoltaik">Wärmepumpe</a> erst in ein paar Jahren an, plant man sie
         am besten gleich mit ein.
       </p>
     </Fragment>
@@ -240,9 +242,22 @@ const fragen = [
     />
   </Block>
 
+  <Themenliste
+    id="themen"
+    titel="Was möchten Sie genauer wissen?"
+    weiss
+    links={[
+      { href: '/photovoltaik/funktion/solarmodule', titel: 'Solarmodule', text: 'Arten, Größe und wie viele auf Ihr Dach passen.' },
+      { href: '/photovoltaik/funktion/wechselrichter', titel: 'Wechselrichter', text: 'Was er macht und welcher zu Ihnen passt.' },
+      { href: '/photovoltaik/funktion/stromspeicher', titel: 'Stromspeicher', text: 'Wie groß er sein sollte und was er bringt.' },
+      { href: '/photovoltaik/funktion/dach', titel: 'Das passende Dach', text: 'Himmelsrichtung, Neigung und Schatten.' },
+    ]}
+  />
+
   <Block
     id="vorteile"
     titel="Welche Vor- und Nachteile hat Photovoltaik?"
+    mint
     quellen={[
       { name: 'Fraunhofer ISE', fuer: 'Alterung, CO₂, Energie für die Herstellung, Dezember 2026', href: Q.isePv },
       { name: 'ADAC', fuer: 'Kosten je kWh', href: Q.adacEigenverbrauch },
