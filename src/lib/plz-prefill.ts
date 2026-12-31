@@ -22,3 +22,29 @@ export function readPrefillPlz(): string | null {
     return null;
   }
 }
+
+const PLZ_AUS_RECHNER_KEY = 'gruencheck_plz_rechner';
+
+/**
+ * Übergabe vom Einsparrechner: Die Postleitzahl ist schon bekannt. Das Formular lässt den eigenen
+ * Schritt dafür weg und zeigt sie erst bei der Adresse.
+ */
+export function merkePlzAusRechner(plz: string): void {
+  try {
+    window.sessionStorage.setItem(PLZ_PREFILL_KEY, plz);
+    window.sessionStorage.setItem(PLZ_AUS_RECHNER_KEY, '1');
+  } catch {
+    // Ohne Speicherzugriff fragt das Formular wie gewohnt nach der Postleitzahl
+  }
+}
+
+/** Kommt der Besucher aus dem Rechner? Liest den Vermerk genau einmal. */
+export function readKommtAusRechner(): boolean {
+  try {
+    const ja = window.sessionStorage.getItem(PLZ_AUS_RECHNER_KEY) === '1';
+    window.sessionStorage.removeItem(PLZ_AUS_RECHNER_KEY);
+    return ja;
+  } catch {
+    return false;
+  }
+}

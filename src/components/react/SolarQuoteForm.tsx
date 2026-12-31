@@ -13,7 +13,7 @@ import { optionIcon } from '../../lib/form-option-icons';
 import { isValidPhone } from '../../lib/phone';
 import AroundhomeConsent from './AroundhomeConsent';
 import Icon from './Icon';
-import { readPrefillPlz } from '../../lib/plz-prefill';
+import { readKommtAusRechner, readPrefillPlz } from '../../lib/plz-prefill';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -123,6 +123,7 @@ function validateStep(
   }
 
   if (step === 13) {
+    if (!/^\d{5}$/.test(data.plz)) errs.plz = 'Bitte geben Sie eine gültige 5-stellige Postleitzahl ein.';
     if (!data.street.trim()) errs.street = 'Bitte geben Sie Ihre Straße und Hausnummer ein.';
     if (!data.city.trim()) errs.city = 'Bitte geben Sie Ihren Ort ein.';
     if (!data.privacyAccepted) {
@@ -203,12 +204,14 @@ function TrustFooter() {
 
 function ProgressHeader({
   currentStep,
+  total,
   onBack,
 }: {
   currentStep: number;
+  total: number;
   onBack: () => void;
 }) {
-  const progress = (currentStep / 13) * 100;
+  const progress = (currentStep / total) * 100;
   return (
     <div className="flex flex-col gap-3 pb-6">
       <div className="flex items-center justify-between gap-2">
@@ -225,7 +228,7 @@ function ProgressHeader({
           Photovoltaik
         </span>
         <span className="text-xs sm:text-sm font-medium text-zinc-600 tabular-nums">
-          Schritt {currentStep} von 13
+          Schritt {currentStep} von {total}
         </span>
       </div>
       <div
@@ -233,8 +236,8 @@ function ProgressHeader({
         role="progressbar"
         aria-valuenow={currentStep}
         aria-valuemin={1}
-        aria-valuemax={13}
-        aria-label={`Schritt ${currentStep} von 13`}
+        aria-valuemax={total}
+        aria-label={`Schritt ${currentStep} von ${total}`}
       >
         <div
           className="h-full bg-brand rounded-full transition-all duration-500 ease-out"
@@ -499,6 +502,8 @@ function schrittName(step: number): string {
 export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuoteFormProps) {
   const [screen, setScreen] = useState<Screen>(initialScreen);
   const [currentStep, setCurrentStep] = useState(1);
+  /** Aus dem Einsparrechner: Schritt 10 (Postleitzahl) entfällt, sie steht dann bei der Adresse. */
+  const [plzBekannt, setPlzBekannt] = useState(false);
   const [formData, setFormData] = useState<FormData>(initialFormData);
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -534,8 +539,11 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
   // im initialen State, sonst weicht das Client-Markup vom SSR-Markup ab.
   useEffect(() => {
     if (initialScreen !== 'form') return;
+    const ausRechner = readKommtAusRechner();
     const plz = readPrefillPlz();
-    if (plz) setFormData((prev) => (prev.plz ? prev : { ...prev, plz }));
+    if (!plz) return;
+    setFormData((prev) => (prev.plz ? prev : { ...prev, plz }));
+    setPlzBekannt(ausRechner);
   }, []);
 
   function handleBack() {
@@ -543,7 +551,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
     if (currentStep === 1) {
       window.location.href = '/anfrage';
     } else {
-      setCurrentStep((prev) => prev - 1);
+      setCurrentStep((prev) => (plzBekannt && prev === 11 ? 9 : prev - 1));
     }
   }
 
@@ -616,7 +624,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
     setFormData((prev) => ({ ...prev, [field]: value }));
     setErrors({});
     setTimeout(() => {
-      setCurrentStep((prev) => prev + 1);
+      setCurrentStep((prev) => (plzBekannt && prev === 9 ? 11 : prev + 1));
     }, 150);
   }
 
@@ -701,6 +709,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
   }
 
   // ── Form Screen ──────────────────────────────────────────────────────────────
+  const anzeigeSchritt = plzBekannt && currentStep > 10 ? currentStep - 1 : currentStep;
   const isOptionStep = currentStep >= 1 && currentStep <= 9;
   const stepMeta = isOptionStep ? OPTION_STEPS[currentStep - 1] : null;
 
@@ -710,7 +719,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
 
         {/* Progress Header */}
         <div className="px-6 pt-6 md:px-10 md:pt-8">
-          <ProgressHeader currentStep={currentStep} onBack={handleBack} />
+          <ProgressHeader currentStep={anzeigeSchritt} total={plzBekannt ? 12 : 13} onBack={handleBack} />
         </div>
 
         {/* Step Content */}
@@ -720,7 +729,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             {/* Steps 1–9: Option Cards */}
             {isOptionStep && stepMeta && (
               <div>
-                <StepLabel step={currentStep}>{stepMeta.label}</StepLabel>
+                <StepLabel step={anzeigeSchritt}>{stepMeta.label}</StepLabel>
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   {stepMeta.question}
                 </h2>
@@ -752,7 +761,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             {/* Step 10: PLZ */}
             {currentStep === 10 && (
               <div>
-                <StepLabel step={currentStep}>Standort</StepLabel>
+                <StepLabel step={anzeigeSchritt}>Standort</StepLabel>
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Postleitzahl
                 </h2>
@@ -789,7 +798,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             {/* Step 11: Kontaktdaten */}
             {currentStep === 11 && (
               <div>
-                <StepLabel step={currentStep}>Kontakt</StepLabel>
+                <StepLabel step={anzeigeSchritt}>Kontakt</StepLabel>
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Kontaktdaten
                 </h2>
@@ -871,7 +880,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             {/* Step 12: Telefon */}
             {currentStep === 12 && (
               <div>
-                <StepLabel step={currentStep}>Telefon</StepLabel>
+                <StepLabel step={anzeigeSchritt}>Telefon</StepLabel>
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Telefonnummer
                 </h2>
@@ -925,7 +934,7 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
             {/* Step 13: Adresse + Datenschutz */}
             {currentStep === 13 && (
               <div>
-                <StepLabel step={currentStep}>Adresse</StepLabel>
+                <StepLabel step={anzeigeSchritt}>Adresse</StepLabel>
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-ink mb-6">
                   Ihre Adresse
                 </h2>
@@ -939,6 +948,21 @@ export default function SolarQuoteForm({ initialScreen = 'category' }: SolarQuot
                     placeholder="Musterstraße 42"
                     autoFocus
                   />
+                  {plzBekannt && (
+                    <TextInput
+                      id="plz"
+                      label="Postleitzahl"
+                      value={formData.plz}
+                      onChange={(e) => {
+                        setFormData((prev) => ({ ...prev, plz: e.target.value.replace(/\D/g, '').slice(0, 5) }));
+                        if (errors.plz) setErrors((prev) => ({ ...prev, plz: undefined }));
+                      }}
+                      error={errors.plz}
+                      placeholder="z.B. 90402"
+                      inputMode="numeric"
+                      maxLength={5}
+                    />
+                  )}
                   <TextInput
                     id="city"
                     label="Ort"

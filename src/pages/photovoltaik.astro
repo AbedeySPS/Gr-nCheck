@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import FAQ from '../components/react/FAQ';
+import Themenliste from '../components/astro/ratgeber/Themenliste.astro';
 import Icon from '../components/astro/Icon.astro';
 import pvBereich from '../assets/PV-Bereich.jpg';
 import pvKosten from '../assets/jakub-zerdzicki-heiYgqp0Tsk-unsplash.jpg';
@@ -73,7 +74,7 @@ const faqItems = [
               <Icon name="arrow" class="h-4 w-4" strokeWidth={2.5} />
             </a>
             <a
-              href="/rechner"
+              href="/photovoltaik/rechner"
               class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/40 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
               Einsparrechner
@@ -225,7 +226,7 @@ const faqItems = [
               <Icon name="arrow" class="h-4 w-4" strokeWidth={2.5} />
             </a>
             <a
-              href="/rechner"
+              href="/photovoltaik/rechner"
               class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-brand transition-colors hover:text-brand-deep"
             >
               Einsparrechner starten
@@ -352,6 +353,18 @@ const faqItems = [
       </div>
     </section>
 
+    <!-- Unterseiten -->
+    <Themenliste
+      id="mehr-dazu"
+      titel="Was möchten Sie über Photovoltaik wissen?"
+      links={[
+        { href: '/photovoltaik/kosten', titel: 'Kosten & Preise', text: 'Was eine Solaranlage kostet und wann sie sich rechnet.' },
+        { href: '/photovoltaik/angebote', titel: 'Angebote finden', text: 'Woran Sie einen guten Anbieter erkennen.' },
+        { href: '/photovoltaik/funktion', titel: "So funktioniert's", text: 'Ertrag, passende Größe, Vor- und Nachteile einfach erklärt.' },
+        { href: '/photovoltaik/rechner', titel: 'Einsparrechner', text: 'Wie viel Stromkosten Sie mit Ihrem Dach sparen.' },
+      ]}
+    />
+
     <!-- Final CTA -->
     <section class="bg-brand px-6 py-20 md:py-24" aria-label="Jetzt anfragen">
       <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
@@ -371,7 +384,7 @@ const faqItems = [
               <Icon name="arrow" class="h-5 w-5" strokeWidth={2.5} />
             </a>
             <a
-              href="/rechner"
+              href="/photovoltaik/rechner"
               class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 px-7 py-4 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
               Einsparrechner
