@@ -13,12 +13,15 @@ interface Props {
 }
 
 /**
- * Knopf „Inhalt“, der unten links mitläuft. Er öffnet eine Liste mit allen Fragen der Seite,
+ * Knopf „Inhalt“, der als Lasche links unter der Kopfzeile mitläuft. Er öffnet eine Liste mit allen Fragen der Seite,
  * ein Tippen springt dorthin. Die Frage, bei der man gerade ist, ist hervorgehoben.
  *
  * Er erscheint erst nach dem Hero und verschwindet beim Formular am Ende,
  * damit er nie über einer Anfrage liegt.
  */
+/** Unterkante des Knopfs mit etwas Luft: Hero und Formular müssen darüber bzw. darunter liegen */
+const UNTERKANTE = 124;
+
 export default function InhaltKnopf({ eintraege }: Props) {
   const [offen, setOffen] = useState(false);
   const [sichtbar, setSichtbar] = useState(false);
@@ -33,14 +36,14 @@ export default function InhaltKnopf({ eintraege }: Props) {
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     const erstes = ziele[0];
-    const ende = document.getElementById('direkt-anfragen');
+    const ende = document.getElementById('direkt-anfragen')?.closest('section');
     let frame = 0;
 
     const messen = () => {
       frame = 0;
       const hoehe = window.innerHeight;
-      const nachHero = !!erstes && erstes.getBoundingClientRect().top < hoehe * 0.5;
-      const vorFormular = !ende || ende.getBoundingClientRect().top > hoehe;
+      const nachHero = !!erstes && erstes.getBoundingClientRect().top < UNTERKANTE;
+      const vorFormular = !ende || ende.getBoundingClientRect().top > UNTERKANTE;
       const zeigen = nachHero && vorFormular;
       setSichtbar(zeigen);
       if (!zeigen) setOffen(false);
@@ -101,8 +104,8 @@ export default function InhaltKnopf({ eintraege }: Props) {
       ref={wurzel}
       aria-label="Inhalt dieser Seite"
       inert={!sichtbar}
-      className={`fixed bottom-4 left-4 z-40 transition-[opacity,translate] duration-200 ease-snappy motion-reduce:transition-opacity lg:bottom-6 lg:left-6 ${
-        sichtbar ? 'opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
+      className={`fixed left-0 top-[4.5rem] z-40 transition-[opacity,translate] duration-200 ease-snappy motion-reduce:transition-opacity lg:top-20 ${
+        sichtbar ? 'opacity-100' : 'pointer-events-none -translate-x-full opacity-0'
       }`}
     >
       <button
@@ -111,16 +114,16 @@ export default function InhaltKnopf({ eintraege }: Props) {
         onClick={() => setOffen((o) => !o)}
         aria-expanded={offen}
         aria-controls="inhalt-liste"
-        className="flex min-h-12 items-center gap-2.5 rounded-full border-2 border-brand bg-white pl-4 pr-5 text-base font-bold text-brand shadow-[4px_4px_0_var(--color-signal)] transition-colors duration-150 hover:bg-mint"
+        className="relative flex h-10 items-center gap-2 rounded-r-full border-2 border-l-0 border-brand bg-white pl-3 pr-4 text-[0.9375rem] font-bold text-brand shadow-[3px_3px_0_var(--color-signal)] transition-colors duration-150 before:absolute before:-inset-y-1 before:inset-x-0 hover:bg-mint"
       >
-        <Icon name={offen ? 'close' : 'list'} className="h-6 w-6" strokeWidth={2.5} />
+        <Icon name={offen ? 'close' : 'list'} className="h-5 w-5" strokeWidth={2.5} />
         Inhalt
       </button>
 
       <div
         id="inhalt-liste"
         inert={!offen}
-        className={`absolute bottom-full left-0 mb-3 w-[min(22rem,calc(100vw-2.5rem))] origin-bottom-left overflow-hidden rounded-[1.25rem] border border-zinc-200 bg-white shadow-[8px_8px_0_var(--color-signal)] transition-[opacity,scale] duration-200 ease-snappy motion-reduce:transition-opacity ${
+        className={`absolute left-4 top-full mt-3 w-[min(22rem,calc(100vw-2.5rem))] origin-top-left overflow-hidden rounded-[1.25rem] border border-zinc-200 bg-white shadow-[8px_8px_0_var(--color-signal)] transition-[opacity,scale] duration-200 ease-snappy motion-reduce:transition-opacity ${
           offen ? 'opacity-100' : 'pointer-events-none scale-[0.97] opacity-0'
         }`}
       >
