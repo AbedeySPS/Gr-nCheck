@@ -135,7 +135,7 @@ export default function CookieBanner() {
                   Ihre Privatsphäre ist uns wichtig
                 </h2>
                 <p className="text-sm leading-relaxed text-zinc-600">
-                  Sie sollen sich bei uns leicht zurechtfinden. Mit Ihrer Einwilligung sehen wir, was auf der Website gut funktioniert, wo es hakt und welche Anzeigen hilfreich sind. Dafür nutzen wir Cookies und Aufzeichnungen von Besuchen. Was Sie in Formulare eintippen, ist darin nicht lesbar. Technisch notwendige Cookies sind immer aktiv.{' '}
+                  Sie sollen sich bei uns leicht zurechtfinden. Mit Ihrer Einwilligung sehen wir, was auf der Website gut funktioniert, wo es hakt und welche unserer Anzeigen zu Anfragen führen. Dafür nutzen wir Cookies und Aufzeichnungen von Besuchen. Was Sie in Formulare eintippen, ist darin nicht lesbar. Technisch notwendige Cookies sind immer aktiv.{' '}
                   <a href="/cookies" className="font-medium text-brand underline underline-offset-2 hover:text-brand-deep">
                     Mehr erfahren
                   </a>
