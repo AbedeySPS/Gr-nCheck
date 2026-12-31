@@ -57,7 +57,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '');
                         aria-current={currentPath === child.href ? 'page' : undefined}
                         class:list={[
                           'block rounded-lg px-3 py-2.5 text-base transition-colors duration-150 hover:bg-mint hover:text-brand',
-                          currentPath === child.href || currentPath.startsWith(`${child.href}/`) ? 'font-semibold text-brand' : 'text-ink',
+                          currentPath === child.href ? 'font-semibold text-brand' : 'text-ink',
                         ]}
                       >
                         {child.label}
