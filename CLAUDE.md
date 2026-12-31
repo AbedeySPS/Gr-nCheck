@@ -96,26 +96,12 @@ Seiten — siehe lokale `TODO.md`.
 | Photovoltaik | `src/pages/photovoltaik.astro` | ✅ live |
 | Photovoltaik: Kosten & Preise | `src/pages/photovoltaik/kosten.astro` | ✅ live |
 | Photovoltaik: Angebote finden | `src/pages/photovoltaik/angebote.astro` | ✅ live |
-| Photovoltaik: So funktioniert's | `src/pages/photovoltaik/funktion/index.astro` | 🟡 Entwurf |
-| … Solarmodule | `src/pages/photovoltaik/funktion/solarmodule.astro` | 🟡 Entwurf |
-| … Wechselrichter | `src/pages/photovoltaik/funktion/wechselrichter.astro` | 🟡 Entwurf |
-| … Stromspeicher | `src/pages/photovoltaik/funktion/stromspeicher.astro` | 🟡 Entwurf |
-| … Dach | `src/pages/photovoltaik/funktion/dach.astro` | 🟡 Entwurf |
+| Photovoltaik: So funktioniert's | `src/pages/photovoltaik/funktion/index.astro` | ✅ live |
+| Photovoltaik: Einsparrechner | `src/pages/photovoltaik/rechner.astro` | ✅ live |
 | Wärmepumpe | `src/pages/waermepumpe.astro` | ✅ live |
 | Wärmepumpe: Kosten & Preise | `src/pages/waermepumpe/kosten.astro` | ✅ live |
 | Wärmepumpe: Angebote finden | `src/pages/waermepumpe/angebote.astro` | ✅ live |
-| Wärmepumpe: So funktioniert's | `src/pages/waermepumpe/funktion/index.astro` | 🟡 Entwurf |
-| … Luft-Wasser-Wärmepumpe | `src/pages/waermepumpe/funktion/luft-wasser-waermepumpe.astro` | 🟡 Entwurf |
-| … Kompressor | `src/pages/waermepumpe/funktion/kompressor.astro` | 🟡 Entwurf |
-| … Stromverbrauch | `src/pages/waermepumpe/funktion/stromverbrauch.astro` | 🟡 Entwurf |
-| … Altbau | `src/pages/waermepumpe/funktion/altbau.astro` | 🟡 Entwurf |
-| … Mit Photovoltaik | `src/pages/waermepumpe/funktion/photovoltaik.astro` | 🟡 Entwurf |
 | Energieberatung | `src/pages/energieberatung.astro` | ✅ live |
-| Energieberatung: Vorteile | `src/pages/energieberatung/vorteile.astro` | 🟡 Entwurf |
-| Energieberatung: Förderungen | `src/pages/energieberatung/foerderung.astro` | 🟡 Entwurf |
-| Energieberatung: So funktioniert's | `src/pages/energieberatung/funktion/index.astro` | 🟡 Entwurf |
-| … Sanierungsfahrplan | `src/pages/energieberatung/funktion/sanierungsfahrplan.astro` | 🟡 Entwurf |
-| Photovoltaik: Einsparrechner | `src/pages/photovoltaik/rechner.astro` | 🟡 Entwurf |
 | Einsparrechner | `src/pages/rechner.astro` | ✅ live |
 | Anfrage (Auswahl) | `src/pages/anfrage.astro` | ✅ live |
 | Anfrage Photovoltaik | `src/pages/anfrage-photovoltaik.astro` | ✅ live |
