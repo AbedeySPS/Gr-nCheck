@@ -12,6 +12,10 @@ import Punkte from '../../components/astro/ratgeber/Punkte.astro';
 import Hinweis from '../../components/astro/ratgeber/Hinweis.astro';
 import { Q } from '../../lib/quellen';
 import bildHero from '../../assets/vertrauen-waermepumpe.jpg';
+import bildAnbieter from '../../assets/waermepumpen-anbieter-finden-familie.webp';
+import bildUnterlagen from '../../assets/waermepumpe-angebot-unterlagen-hausplaene.webp';
+import bildFragen from '../../assets/waermepumpe-beratung-fragen-vor-unterschrift.webp';
+import bildEinbau from '../../assets/waermepumpe-einbau-heizungskeller-monteure.webp';
 
 const fragen = [
   {
@@ -69,6 +73,9 @@ const fragen = [
   <Block
     id="ablauf"
     titel="Wie finde ich einen Anbieter für Wärmepumpen in meiner Nähe?"
+    bild={bildAnbieter}
+    bildAlt="Vater und Sohn schauen auf dem Sofa zusammen aufs Handy, die Mutter sitzt mit einer Tasse daneben"
+    bildAusschnitt="object-[50%_35%]"
     quellen={[{ name: 'AGB unseres Vermittlungspartners', fuer: 'höchstens drei Firmen, Kosten', href: Q.agb }]}
   >
     <Fragment slot="text">
@@ -97,6 +104,8 @@ const fragen = [
     id="unterlagen"
     titel="Was brauche ich für ein Wärmepumpen-Angebot?"
     mint
+    bild={bildUnterlagen}
+    bildAlt="Bauunterlagen für ein Wärmepumpen-Angebot: Schnitt durch das Haus, Grundriss und Flurkarte auf einem Tisch"
     quellen={[{ name: 'co2online', fuer: 'Angaben und Fotos für das Angebot', href: Q.co2Angebote }]}
   >
     <Fragment slot="text">
@@ -207,6 +216,8 @@ const fragen = [
   <Block
     id="nachfragen"
     titel="Welche Fragen sollte ich vor der Unterschrift stellen?"
+    bild={bildFragen}
+    bildAlt="Ältere Dame zeigt am Esstisch auf eine Stelle im Wärmepumpen-Angebot, der Berater hört zu"
     quellen={[
       { name: 'co2online', fuer: 'Fragen an den Betrieb', href: Q.co2Angebote },
       { name: 'Finanztip', fuer: 'Heizlast, Heizkörper', href: Q.finanztipFragen },
@@ -235,7 +246,8 @@ const fragen = [
     id="einbau"
     titel="Wie läuft der Einbau einer Wärmepumpe ab?"
     mint
-    motiv="Monteure stellen die Außeneinheit auf das Fundament"
+    bild={bildEinbau}
+    bildAlt="Zwei Monteure im Heizungskeller beim Einbau der Inneneinheit einer Wärmepumpe, daneben ein Pufferspeicher"
     quellen={[
       { name: 'Vaillant', fuer: 'Ablauf, Dauer', href: Q.vaillantEinbau },
       { name: 'co2online', fuer: 'Planung', href: Q.co2Angebote },
