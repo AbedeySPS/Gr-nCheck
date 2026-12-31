@@ -2,10 +2,12 @@
 export const prerender = true;
 
 import Seite from '../../../components/astro/ratgeber/Seite.astro';
+import Balken from '../../../components/astro/ratgeber/Balken.astro';
 import Block from '../../../components/astro/ratgeber/Block.astro';
 import Karten from '../../../components/astro/ratgeber/Karten.astro';
 import Punkte from '../../../components/astro/ratgeber/Punkte.astro';
 import PvSchaubild from '../../../components/astro/ratgeber/PvSchaubild.astro';
+import Tabelle from '../../../components/astro/ratgeber/Tabelle.astro';
 import Themenliste from '../../../components/astro/ratgeber/Themenliste.astro';
 import { Q } from '../../../lib/quellen';
 import bildHero from '../../../assets/solaranlage-dach-einfamilienhaus.webp';
@@ -17,11 +19,19 @@ const fragen = [
   },
   {
     question: 'Was bedeutet kWp bei einer Solaranlage?',
-    answer: 'kWp steht für Kilowatt-Peak. Das ist die Leistung der Module unter genormten Testbedingungen. In Deutschland liefert 1 kWp etwa 750 bis 1.050 kWh Strom im Jahr. Eine Anlage mit 10 kWp kommt damit auf rund 7.500 bis 10.500 kWh.',
+    answer: 'kWp steht für Kilowatt-Peak. Das ist die Leistung der Module unter genormten Testbedingungen. Auf einem guten Süddach liefert 1 kWp je nach Bundesland etwa 980 bis 1.120 kWh Strom im Jahr. Eine Anlage mit 10 kWp kommt dort also auf rund 10.000 kWh.',
   },
   {
     question: 'Funktioniert Photovoltaik auch im Winter?',
     answer: 'Ja, aber mit deutlich weniger Ertrag. Von Oktober bis März entstehen nur rund 20 bis 30 % des Jahresstroms, von April bis September 70 bis 80 %. Auch bei Wolken kommt Strom, weil die Module diffuses Licht nutzen.',
+  },
+  {
+    question: 'Was ist der Unterschied zwischen Überschuss- und Volleinspeisung?',
+    answer: 'Bei der Überschusseinspeisung nutzen Sie Ihren Solarstrom zuerst selbst, nur der Rest geht ins Netz. Bei der Volleinspeisung geht alles ins Netz und Sie kaufen Ihren Strom weiter ein. Für die meisten Haushalte rechnet sich die erste Variante besser.',
+  },
+  {
+    question: 'Muss ich Solarstrom versteuern?',
+    answer: 'Bei Anlagen bis 30 kWp auf dem Einfamilienhaus in der Regel nicht. Sie brauchen dafür auch kein Gewerbe anzumelden. Beim Kauf fällt außerdem keine Mehrwertsteuer an.',
   },
   {
     question: 'Was ist der Unterschied zwischen Photovoltaik und Solarthermie?',
@@ -41,9 +51,11 @@ const fragen = [
   bildAlt="Einfamilienhaus mit Solaranlage auf dem Dach in der Sonne"
   themen={[
     { id: 'funktion', label: 'Funktion' },
-    { id: 'stromerzeugung', label: 'Stromerzeugung' },
-    { id: 'netz', label: 'Zähler und Netz' },
-    { id: 'themen', label: 'Alle Themen' },
+    { id: 'ertrag', label: 'Ertrag im Jahr' },
+    { id: 'eigenverbrauch', label: 'Selbst nutzen' },
+    { id: 'groesse', label: 'Größe der Anlage' },
+    { id: 'themen', label: 'Technik im Detail' },
+    { id: 'vorteile', label: 'Vor- und Nachteile' },
     { id: 'beachten', label: 'Was zu beachten ist' },
     { id: 'fragen', label: 'Häufige Fragen' },
   ]}
@@ -53,13 +65,16 @@ const fragen = [
   fragenQuellen={[
     { name: 'Verbraucherzentrale', fuer: 'Lebensdauer', href: Q.vzSpeicher },
     { name: 'ADAC', fuer: 'Wechselrichter', href: Q.adacWechselrichter },
-    { name: 'co2online', fuer: 'kWp, Solarthermie', href: Q.co2Pv },
+    { name: 'co2online', fuer: 'Ertrag je kWp', href: Q.co2Ertrag },
+    { name: 'co2online', fuer: 'Solarthermie', href: Q.co2Pv },
+    { name: 'ADAC', fuer: 'Einspeisung', href: Q.adacEigenverbrauch },
+    { name: 'Verbraucherzentrale', fuer: 'Steuer, Gewerbe', href: Q.vzPlanung },
     { name: 'EnBW', fuer: 'Winter', href: Q.enbwWinter },
   ]}
   weiter={[
+    { href: '/photovoltaik/rechner', titel: 'Einsparrechner', text: 'Wie viel Stromkosten Sie mit Ihrem Dach sparen.' },
     { href: '/photovoltaik/kosten', titel: 'Kosten & Preise', text: 'Was eine Solaranlage kostet und wann sie sich rechnet.' },
     { href: '/photovoltaik/angebote', titel: 'Angebote finden', text: 'Woran Sie einen guten Anbieter erkennen.' },
-    { href: '/waermepumpe/funktion/photovoltaik', titel: 'Mit Wärmepumpe', text: 'Wie viel Solarstrom die Heizung nutzen kann.' },
   ]}
 >
   <Fragment slot="h1">So funktioniert <span class="mark-sun">Photovoltaik</span></Fragment>
@@ -113,6 +128,72 @@ const fragen = [
   </Block>
 
   <Block
+    id="ertrag"
+    titel="Wie viel Strom liefert eine Solaranlage im Jahr?"
+    quellen={[
+      { name: 'co2online', fuer: 'Ertrag nach Bundesland', href: Q.co2Ertrag },
+      { name: 'EnBW', fuer: 'Sommer und Winter', href: Q.enbwWinter },
+      { name: 'ADAC', fuer: 'Himmelsrichtung', href: Q.adacPvGroesse },
+      { name: 'ADAC', fuer: 'Verbrauch je Haushalt', href: Q.adacRechner },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Eine Anlage mit 10&nbsp;kWp auf einem guten Süddach liefert rund 10.000&nbsp;kWh Strom im Jahr.</strong> Ein Haushalt mit
+        vier Personen braucht etwa 4.000&nbsp;kWh. kWp steht für die Leistung der Module, kWh für die Menge Strom, die daraus wird.
+      </p>
+      <p>
+        Wie viel es bei Ihnen ist, hängt von Region, Himmelsrichtung, Neigung und Schatten ab. Der{' '}
+        <a href="/photovoltaik/rechner">Einsparrechner</a> zeigt es für Ihr Dach.
+      </p>
+    </Fragment>
+    <Karten
+      karten={[
+        { wert: '980 – 1.120', titel: 'kWh je kWp im Jahr', text: 'So viel liefert ein Süddach je nach Bundesland. Im Süden ist es am meisten, an der Küste etwas weniger.' },
+        { wert: '80 – 85 %', titel: 'nach Osten oder Westen', text: 'So viel kommt dort im Vergleich zum Süddach an, dafür mehr am Morgen oder am Abend.' },
+        { wert: '70 – 80 %', titel: 'von April bis September', text: 'In dieser Zeit entsteht der größte Teil des Jahresstroms, im Winter nur 20 bis 30 %.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="eigenverbrauch"
+    titel="Solarstrom selbst nutzen oder einspeisen?"
+    mint
+    quellen={[
+      { name: 'ADAC', fuer: 'Eigenverbrauch, Strompreis, Juli 2026', href: Q.adacEigenverbrauch },
+      { name: 'Verbraucherzentrale', fuer: 'Vergütung ab 2027', href: Q.vzEeg },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Selbst nutzen lohnt sich mehr.</strong> Jede Kilowattstunde vom eigenen Dach ersetzt Strom, der im Schnitt rund
+        37&nbsp;Cent kostet. Fürs Einspeisen sind bei neuen Anlagen ab 2027 nur 7&nbsp;Cent vorgesehen, und die Zustimmung der EU dazu
+        steht noch aus.
+      </p>
+      <p>
+        Mehr selbst nutzen heißt: Waschmaschine und Spülmaschine mittags laufen lassen, das E-Auto tagsüber laden oder den Strom für den
+        Abend <a href="/photovoltaik/funktion/stromspeicher">speichern</a>.
+      </p>
+    </Fragment>
+    <Balken
+      titel="So viel ist eine Kilowattstunde Solarstrom wert"
+      max={37}
+      zeilen={[
+        { name: 'Selbst genutzt', bis: 37, wert: '37 Cent' },
+        { name: 'Eingespeist', bis: 7, wert: '7 Cent' },
+      ]}
+    />
+    <Karten
+      spalten={2}
+      karten={[
+        { titel: 'Eigenverbrauch', text: 'Wie viel von Ihrem Solarstrom Sie selbst nutzen. Ohne Speicher sind das meist 25 bis 35 %, mit Speicher deutlich mehr.' },
+        { titel: 'Autarkie', text: 'Wie viel von Ihrem Strombedarf Ihr Dach deckt. Je höher der Wert, desto weniger Strom kaufen Sie zu.' },
+      ]}
+    />
+  </Block>
+
+  <Block
     id="netz"
     titel="Wie kommt der Solarstrom ins Netz?"
     quellen={[{ name: 'ADAC', fuer: 'Zähler, Kosten, September 2026', href: Q.adacZaehler }]}
@@ -130,9 +211,38 @@ const fragen = [
     </Fragment>
   </Block>
 
+  <Block
+    id="groesse"
+    titel="Wie groß sollte meine Solaranlage sein?"
+    mint
+    quellen={[{ name: 'ADAC', fuer: 'Größe, Dachfläche, Mai 2026', href: Q.adacPvGroesse }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Für einen Haushalt mit vier Personen passen meist 5 bis 10&nbsp;kWp, mit Wärmepumpe und E-Auto eher 15 bis 20&nbsp;kWp.</strong>
+        Oft entscheidet am Ende das Dach: Pro kWp braucht es etwa 5 bis 6&nbsp;m² freie Fläche.
+      </p>
+      <p>
+        Steht ein E-Auto oder eine <a href="/waermepumpe/funktion/photovoltaik">Wärmepumpe</a> erst in ein paar Jahren an, plant man sie
+        am besten gleich mit ein.
+      </p>
+    </Fragment>
+    <Tabelle
+      titel="Größe nach Stromverbrauch"
+      kopf={['Verbrauch im Jahr', 'Anlage', 'Dachfläche']}
+      zeilen={[
+        ['Haushalt', '5 – 7 kWp', '25 – 42 m²'],
+        ['Mit E-Auto', '8 – 12 kWp', '40 – 72 m²'],
+        ['Mit E-Auto und Wärmepumpe', '12 – 20 kWp', '60 – 120 m²'],
+      ]}
+      info={['3.500 kWh, 3 Personen', '6.500 bis 7.500 kWh', '9.500 bis 12.500 kWh']}
+    />
+  </Block>
+
   <Themenliste
     id="themen"
     titel="Was möchten Sie genauer wissen?"
+    weiss
     links={[
       { href: '/photovoltaik/funktion/solarmodule', titel: 'Solarmodule', text: 'Arten, Größe und wie viele auf Ihr Dach passen.' },
       { href: '/photovoltaik/funktion/wechselrichter', titel: 'Wechselrichter', text: 'Was er macht und welcher zu Ihnen passt.' },
@@ -142,21 +252,67 @@ const fragen = [
   />
 
   <Block
+    id="vorteile"
+    titel="Welche Vor- und Nachteile hat Photovoltaik?"
+    mint
+    quellen={[
+      { name: 'Fraunhofer ISE', fuer: 'Alterung, CO₂, Energie für die Herstellung, Dezember 2026', href: Q.isePv },
+      { name: 'ADAC', fuer: 'Kosten je kWh', href: Q.adacEigenverbrauch },
+      { name: 'Verbraucherzentrale', fuer: 'Vergütung ab 2027', href: Q.vzEeg },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Der größte Vorteil ist günstiger Strom über viele Jahre, der größte Nachteil sind die Kosten am Anfang.</strong> Ob sich
+        das für Sie rechnet, hängt vor allem davon ab, wie viel Strom Sie selbst nutzen.
+      </p>
+    </Fragment>
+    <div class="mr-2 grid gap-8 md:mr-3 md:grid-cols-2">
+      <Punkte
+        karte
+        titel="Das spricht dafür"
+        punkte={[
+          { titel: 'Günstiger Strom', text: 'Solarstrom vom eigenen Dach kostet auf die Laufzeit gerechnet etwa 6 bis 14 Cent, Strom aus dem Netz rund 37 Cent.' },
+          { titel: 'Lange Lebensdauer', text: 'Module verlieren im Schnitt nur etwa 0,15 % Leistung im Jahr.' },
+          { titel: 'Gut fürs Klima', text: 'Pro kWh entstehen etwa 30 bis 35 g CO₂, Herstellung eingerechnet. Die Energie dafür haben heutige Module nach gut einem Jahr wieder erzeugt.' },
+          { titel: 'Unabhängiger', text: 'Steigt der Strompreis, trifft Sie das nur noch bei dem Teil, den Sie zukaufen.' },
+        ]}
+      />
+      <Punkte
+        karte
+        art="warnung"
+        titel="Das spricht dagegen"
+        punkte={[
+          { titel: 'Kosten am Anfang', text: 'Die Anlage wird auf einmal bezahlt oder finanziert, die Ersparnis kommt über viele Jahre.' },
+          { titel: 'Wenig Strom im Winter', text: 'Gerade wenn viel geheizt wird, liefert das Dach am wenigsten.' },
+          { titel: 'Einspeisen bringt wenig', text: 'Wer kaum Strom selbst nutzt, wartet lange, bis sich die Anlage bezahlt macht.' },
+          { titel: 'Nicht jedes Dach passt', text: 'Viel Schatten, ein altes Dach oder eine reine Nordseite können dagegen sprechen.' },
+        ]}
+      />
+    </div>
+  </Block>
+
+  <Block
     id="beachten"
     titel="Was ist bei einer Solaranlage zu beachten?"
     quellen={[
       { name: 'ADAC', fuer: 'Dach, Statik, Genehmigung, Netzbetreiber', href: Q.adacPvVoraussetzung },
       { name: 'Verbraucherzentrale', fuer: 'Marktstammdatenregister', href: Q.vzRegister },
       { name: 'Verbraucherzentrale', fuer: 'Standort des Speichers', href: Q.vzSpeicher },
+      { name: 'Verbraucherzentrale', fuer: 'Betrieb, Versicherung', href: Q.vzPlanung },
+      { name: 'ADAC', fuer: 'Wechselrichter', href: Q.adacWechselrichter },
     ]}
+    hinweis="Laufende Kosten: Richtwert von unserer Seite Kosten & Preise."
   >
     <Fragment slot="text">
       <p>
-        <strong>Wichtig sind sechs Punkte: Schatten, Zustand des Dachs, Statik, Genehmigung, Platz für die Technik und die
-        Anmeldung.</strong> Das meiste davon klärt der Fachbetrieb beim Termin vor Ort.
+        <strong>Vor dem Bau zählen sechs Punkte: Schatten, Zustand des Dachs, Statik, Genehmigung, Platz für die Technik und die
+        Anmeldung.</strong> Das meiste davon klärt der Fachbetrieb. Danach
+        macht die Anlage wenig Arbeit.
       </p>
     </Fragment>
     <Punkte
+      titel="Vor dem Bau"
       punkte={[
         { titel: 'Schatten', text: 'Bäume, Gauben oder Nachbarhäuser kosten Ertrag. Der Fachbetrieb plant darum herum.' },
         { titel: 'Zustand des Dachs', text: 'Steht bald eine neue Eindeckung an, macht man am besten beides zusammen.' },
@@ -164,6 +320,15 @@ const fragen = [
         { titel: 'Genehmigung', text: 'Meist nicht nötig. Ausnahmen gibt es zum Beispiel beim Denkmalschutz.' },
         { titel: 'Platz für die Technik', text: 'Wechselrichter und Speicher stehen gern kühl und trocken, zum Beispiel im Keller.' },
         { titel: 'Anmeldung', text: 'Vor dem Bau beim Netzbetreiber, danach innerhalb eines Monats im Marktstammdatenregister.' },
+      ]}
+    />
+    <Punkte
+      titel="Wenn die Anlage läuft"
+      punkte={[
+        { titel: 'Ertrag im Blick behalten', text: 'Ein Blick in die App reicht. Kommt deutlich weniger Strom als im Vorjahr, schaut ein Fachbetrieb nach.' },
+        { titel: 'Versicherung', text: 'Am einfachsten nimmt man die Anlage in die Wohngebäudeversicherung auf, gegen Sturm, Hagel, Blitz und Feuer.' },
+        { titel: 'Laufende Kosten', text: 'Für Wartung, Versicherung und Zähler kann man mit rund 300 € im Jahr rechnen.' },
+        { titel: 'Wechselrichter', text: 'Er hält meist 10 bis 15 Jahre und wird im Lauf der Zeit einmal getauscht.' },
       ]}
     />
   </Block>

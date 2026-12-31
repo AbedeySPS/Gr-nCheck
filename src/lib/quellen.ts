@@ -82,6 +82,7 @@ export const Q = {
   htwSpeicher: 'https://solar.htw-berlin.de/wp-content/uploads/MEISSNER-2024-Feldmessdaten-von-110-PV-Speichersystemen.pdf',
   htwEAuto: 'https://solar.htw-berlin.de/wp-content/uploads/HTW-Solares-Laden-von-Elektrofahrzeugen.pdf',
   adacPvGroesse: `${ADAC}/versorgung/pv-anlage-richtig-dimensionieren/`,
+  adacEigenverbrauch: `${ADAC}/versorgung/einspeiseverguetung-oder-eigenverbrauch-solarstrom/`,
   adacRechner: `${ADAC}/solar/solarrechner/`,
   co2Ertrag: `${CO2}/modernisieren-und-bauen/photovoltaik/pv-ertrag/`,
   co2Pv: `${CO2}/modernisieren-und-bauen/photovoltaik/was-ist-photovoltaik-faq/`,
