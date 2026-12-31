@@ -11,6 +11,7 @@ import Tabelle from '../../../components/astro/ratgeber/Tabelle.astro';
 import Themenliste from '../../../components/astro/ratgeber/Themenliste.astro';
 import { Q } from '../../../lib/quellen';
 import bildHero from '../../../assets/solaranlage-dach-einfamilienhaus.webp';
+import bildZelle from '../../../assets/solarzelle-aufbau-sonnenlicht-strom.webp';
 
 const fragen = [
   {
@@ -111,7 +112,9 @@ const fragen = [
     id="stromerzeugung"
     titel="Wie wird aus Sonnenlicht Strom?"
     mint
-    motiv="Nahaufnahme einer Solarzelle oder Schnittbild der beiden Schichten"
+    bild={bildZelle}
+    bildAlt="Aufbau einer Solarzelle: Sonnenlicht setzt Elektronen in Bewegung, sie fließen durch ein Kabel und bringen eine Lampe zum Leuchten"
+    ki={false}
     quellen={[{ name: 'EnBW', fuer: 'Aufbau der Solarzelle', href: Q.enbwZelle }]}
   >
     <Fragment slot="text">
