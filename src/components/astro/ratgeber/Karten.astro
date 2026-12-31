@@ -21,7 +21,7 @@ const Liste = nummeriert ? 'ol' : 'ul';
       )}
       {k.wert && (
         <p class:list={['font-extrabold leading-tight tracking-tight tabular-nums text-brand', k.wert.length > 14 ? 'whitespace-nowrap text-[1.75rem] max-[360px]:text-2xl md:text-lg lg:text-2xl' : 'text-[1.75rem]']}>
-          <span class="inline-block" data-lauf={k.von ? '' : undefined} data-von={k.von} data-schritt={k.von ? 100 : undefined}>{k.von ? k.wert : nb(k.wert)}</span>
+          <span class="inline-block origin-left" data-lauf={k.von ? '' : undefined} data-von={k.von} data-schritt={k.von ? (k.schritt ?? 100) : undefined} data-aufspringen={k.springt ? '' : undefined}>{k.von ? k.wert : nb(k.wert)}</span>
         </p>
       )}
       <h3 class:list={['text-lg font-bold leading-snug text-ink', k.wert && 'mt-1']}>{k.titel}</h3>

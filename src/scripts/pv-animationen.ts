@@ -1,5 +1,5 @@
 /**
- * Einmalige Animationen der Photovoltaik-Unterseiten. Sie starten, sobald das Element ganz im Bild ist.
+ * Einmalige Animationen der Unterseiten. Sie starten, sobald das Element ganz im Bild ist.
  *
  *   data-lauf data-von="5000|11000"   Zahlen laufen vom Startwert zum Wert, der im HTML steht
  *     data-schritt="100"              Rundung unterwegs (Standard 1)
@@ -142,13 +142,13 @@ function zug(el: HTMLElement): Animation1x {
       let start = 0;
 
       /** Gleis = sichtbarer Abschnitt einer Zeile, an beiden Enden verschwindet der Strich im „Tunnel“ */
-      const gleisBauen = (z: (typeof zeilen)[number], breite: number) => {
+      const gleisBauen = (z: (typeof zeilen)[number], breite: number, laenge: number) => {
         const gleis = document.createElement('span');
         gleis.className = 'zug-gleis';
         gleis.setAttribute('aria-hidden', 'true');
         gleis.style.cssText = `left:${z.links - rahmen.left}px;top:${z.oben - rahmen.top + (z.hoehe - dicke) * 0.88}px;width:${breite}px;height:${dicke}px`;
         const wagen = document.createElement('span');
-        wagen.style.width = `${halt.width}px`;
+        wagen.style.width = `${laenge}px`;
         gleis.append(wagen);
         el.append(gleis);
         gleise.push(gleis);
@@ -156,58 +156,63 @@ function zug(el: HTMLElement): Animation1x {
       };
       const x = (px: number) => `translateX(${px}px)`;
 
-      zeilen.forEach((z, i) => {
-        const breite = (i === letzte && !wende ? halt.right : z.rechts) - z.links;
-        const wagen = gleisBauen(z, breite);
-
-        if (i === letzte && wende) {
-          // Bis unter das letzte Wort, kurz stehen bleiben, dann rückwärts
-          const ende = breite - halt.width;
-          const selbeZeile = Math.abs(z.oben - halt.top) < z.hoehe / 2;
-          const ziel = selbeZeile ? halt.left - z.links : -halt.width;
-          const hin = ((ende + halt.width) / tempo) * 1.3;
-          const pause = 180;
-          const zurueck = Math.max(500, (Math.abs(ende - ziel) / tempo) * 1.3);
-          const gesamt = hin + pause + zurueck;
-          fahrten.push(
-            wagen.animate(
-              [
-                { transform: x(-halt.width), easing: 'cubic-bezier(0.4, 0.6, 0.6, 1)' },
-                { transform: x(ende), offset: hin / gesamt },
-                { transform: x(ende), offset: (hin + pause) / gesamt, easing: selbeZeile ? 'cubic-bezier(0.6, 0, 0.3, 1)' : 'ease-in' },
-                { transform: x(ziel) },
-              ],
-              { duration: gesamt, delay: start, fill: 'both' },
-            ),
-          );
-          start += gesamt;
-          if (selbeZeile) return;
-
-          // Markiertes Wort steht eine Zeile höher: von rechts wieder hinein
-          const oben = zeilen.find((o) => Math.abs(o.oben - halt.top) < o.hoehe / 2);
-          if (!oben) return;
-          const weg = oben.rechts - halt.left;
-          fahrten.push(
-            gleisBauen(oben, oben.rechts - oben.links).animate(
-              [{ transform: x(oben.rechts - oben.links) }, { transform: x(halt.left - oben.links) }],
-              { duration: (weg / tempo) * 1.5, delay: start, easing: 'cubic-bezier(0.4, 0.6, 0.6, 1)', fill: 'both' },
-            ),
-          );
-          return;
+      if (wende) {
+        // Alle Zeilen als eine durchgehende Strecke: Jede Zeile zeigt ihren Abschnitt desselben Zuges.
+        // So darf das markierte Wort auch umbrechen, der Strich liegt am Ende unter beiden Teilen.
+        const teile = Array.from(marke.getClientRects()).filter((r) => r.width > 1);
+        const zeileVon = (r: DOMRect) => zeilen.findIndex((z) => Math.abs(z.oben - r.top) < z.hoehe / 2);
+        const anfang: number[] = [];
+        let strecke = 0;
+        for (const z of zeilen) {
+          anfang.push(strecke);
+          strecke += z.rechts - z.links;
         }
+        const erste = teile[0] ? zeileVon(teile[0]) : -1;
+        if (!teile[0] || erste < 0) return void (el.dataset.zug = 'fertig');
 
-        // Letzte Zeile: gleiches Anfangstempo, dann weich bis zum Halt unter der Markierung
-        const strecke = i === letzte ? breite : breite + halt.width;
-        fahrten.push(
-          wagen.animate([{ transform: x(-halt.width) }, { transform: x(strecke - halt.width) }], {
-            duration: (strecke / tempo) * (i === letzte ? 1.5 : 1),
-            delay: start,
-            easing: i === letzte ? 'cubic-bezier(0.4, 0.6, 0.6, 1)' : 'linear',
-            fill: 'both',
-          }),
-        );
-        start += breite / tempo;
-      });
+        const laenge = teile.reduce((summe, r) => summe + r.width, 0);
+        const ende = strecke - laenge;
+        const ziel = anfang[erste] + teile[0].left - zeilen[erste].links;
+        // Lesetempo bis zur letzten Zeile, dort langsamer bis unter das letzte Wort, kurze Pause, zurück
+        const anfahrt = anfang[letzte] / tempo;
+        const hin = ((strecke - anfang[letzte]) / tempo) * 1.3;
+        const pause = 180;
+        const zurueck = Math.max(500, (Math.abs(ende - ziel) / tempo) * 1.3);
+        const gesamt = anfahrt + hin + pause + zurueck;
+
+        zeilen.forEach((z, i) => {
+          const px = (ort: number) => x(ort - anfang[i]);
+          fahrten.push(
+            gleisBauen(z, z.rechts - z.links, laenge).animate(
+              [
+                { transform: px(-laenge), easing: 'linear' },
+                { transform: px(anfang[letzte] - laenge), offset: anfahrt / gesamt, easing: 'cubic-bezier(0.4, 0.6, 0.6, 1)' },
+                { transform: px(ende), offset: (anfahrt + hin) / gesamt },
+                { transform: px(ende), offset: (anfahrt + hin + pause) / gesamt, easing: 'cubic-bezier(0.6, 0, 0.3, 1)' },
+                { transform: px(ziel) },
+              ],
+              { duration: gesamt, fill: 'both' },
+            ),
+          );
+        });
+      } else {
+        zeilen.forEach((z, i) => {
+          const breite = (i === letzte ? halt.right : z.rechts) - z.links;
+          const wagen = gleisBauen(z, breite, halt.width);
+
+          // Letzte Zeile: gleiches Anfangstempo, dann weich bis zum Halt unter der Markierung
+          const strecke = i === letzte ? breite : breite + halt.width;
+          fahrten.push(
+            wagen.animate([{ transform: x(-halt.width) }, { transform: x(strecke - halt.width) }], {
+              duration: (strecke / tempo) * (i === letzte ? 1.5 : 1),
+              delay: start,
+              easing: i === letzte ? 'cubic-bezier(0.4, 0.6, 0.6, 1)' : 'linear',
+              fill: 'both',
+            }),
+          );
+          start += breite / tempo;
+        });
+      }
 
       // Danach (oder wenn sich der Umbruch ändert) steht wieder die normale Unterstreichung
       const breiteVorher = rahmen.width;

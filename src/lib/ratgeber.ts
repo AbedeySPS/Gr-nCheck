@@ -21,6 +21,10 @@ export interface Karte {
   wert?: string;
   /** Startwerte der Zahl, siehe src/scripts/pv-animationen.ts */
   von?: string;
+  /** Rundung unterwegs, Standard 100 */
+  schritt?: number;
+  /** Wird beim Erscheinen kurz größer statt hochzuzählen */
+  springt?: boolean;
   /** Kleine Zeile am Ende der Karte: „Passt gut für …“ */
   passt?: string;
 }

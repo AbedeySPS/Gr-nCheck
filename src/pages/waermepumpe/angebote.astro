@@ -68,7 +68,7 @@ const fragen = [
     { href: '/energieberatung/foerderung', titel: 'Alle Förderungen', text: 'Welche Zuschüsse es gibt und wo Sie den Antrag stellen.' },
   ]}
 >
-  <Fragment slot="h1">Wärmepumpen-Anbieter in Ihrer <span class="mark-sun">Region</span> <span data-zug-wende>finden</span></Fragment>
+  <Fragment slot="h1"><span class="mark-sun">Wärmepumpen-Anbieter</span> in Ihrer Region <span data-zug-wende>finden</span></Fragment>
 
   <Block
     id="ablauf"
@@ -194,8 +194,8 @@ const fragen = [
     <Karten
       karten={[
         { wert: '33.000 €', von: '0', titel: 'Preisunterschied', text: 'So weit lagen das günstigste und das teuerste von 160 Angeboten auseinander (21.099 und 54.168 €).' },
-        { wert: 'nur 1 von 3', titel: 'nennt den Zählerschrank', text: 'Das ist der Kasten mit Ihrem Stromzähler. Muss er umgebaut werden, kostet das sonst später extra.' },
-        { wert: 'ca. 90 %', titel: 'sagen nichts zum Stromzähler', text: 'Dabei zahlen Sie mit einem eigenen Zähler für die Wärmepumpe oft weniger für den Strom. Fragen Sie einfach danach.' },
+        { wert: 'nur 1 von 3', springt: true, titel: 'nennt den Zählerschrank', text: 'Das ist der Kasten mit Ihrem Stromzähler. Muss er umgebaut werden, kostet das sonst später extra.' },
+        { wert: 'ca. 90 %', von: '0', schritt: 1, titel: 'sagen nichts zum Stromzähler', text: 'Dabei zahlen Sie mit einem eigenen Zähler für die Wärmepumpe oft weniger für den Strom. Fragen Sie einfach danach.' },
       ]}
     />
     <Punkte
