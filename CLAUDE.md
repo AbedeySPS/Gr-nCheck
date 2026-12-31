@@ -96,7 +96,7 @@ Seiten — siehe lokale `TODO.md`.
 | Photovoltaik | `src/pages/photovoltaik.astro` | ✅ live |
 | Photovoltaik: Kosten & Preise | `src/pages/photovoltaik/kosten.astro` | ✅ live |
 | Photovoltaik: Angebote finden | `src/pages/photovoltaik/angebote.astro` | ✅ live |
-| Photovoltaik: So funktioniert's | `src/pages/photovoltaik/funktion/index.astro` | 🟡 Entwurf |
+| Photovoltaik: So funktioniert's | `src/pages/photovoltaik/funktion/index.astro` | ✅ live |
 | … Solarmodule | `src/pages/photovoltaik/funktion/solarmodule.astro` | 🟡 Entwurf |
 | … Wechselrichter | `src/pages/photovoltaik/funktion/wechselrichter.astro` | 🟡 Entwurf |
 | … Stromspeicher | `src/pages/photovoltaik/funktion/stromspeicher.astro` | 🟡 Entwurf |
@@ -115,7 +115,7 @@ Seiten — siehe lokale `TODO.md`.
 | Energieberatung: Förderungen | `src/pages/energieberatung/foerderung.astro` | 🟡 Entwurf |
 | Energieberatung: So funktioniert's | `src/pages/energieberatung/funktion/index.astro` | 🟡 Entwurf |
 | … Sanierungsfahrplan | `src/pages/energieberatung/funktion/sanierungsfahrplan.astro` | 🟡 Entwurf |
-| Photovoltaik: Einsparrechner | `src/pages/photovoltaik/rechner.astro` | 🟡 Entwurf |
+| Photovoltaik: Einsparrechner | `src/pages/photovoltaik/rechner.astro` | ✅ live |
 | Einsparrechner | `src/pages/rechner.astro` | ✅ live |
 | Anfrage (Auswahl) | `src/pages/anfrage.astro` | ✅ live |
 | Anfrage Photovoltaik | `src/pages/anfrage-photovoltaik.astro` | ✅ live |
