@@ -132,87 +132,61 @@ function zug(el: HTMLElement): Animation1x {
         }
       }
 
-      const halt = marke.getBoundingClientRect();
+      // Alle Zeilen als eine durchgehende Strecke: Jede Zeile zeigt ihren Abschnitt desselben Zuges, an den
+      // Enden verschwindet er im „Tunnel“. So darf das markierte Wort auch umbrechen.
+      const teile = Array.from(marke.getClientRects()).filter((r) => r.width > 1);
+      const zeileVon = (r?: DOMRect) => zeilen.findIndex((z) => r && Math.abs(z.oben - r.top) < z.hoehe / 2);
+      const erste = zeileVon(teile[0]);
+      const letzte = wende ? zeilen.length - 1 : zeileVon(teile.at(-1));
+      if (erste < 0 || letzte < 0) {
+        el.dataset.zug = 'fertig';
+        return;
+      }
+
+      const anfang: number[] = [];
+      let strecke = 0;
+      for (const z of zeilen) {
+        anfang.push(strecke);
+        strecke += z.rechts - z.links;
+      }
+      const laenge = teile.reduce((summe, r) => summe + r.width, 0);
+      const ziel = anfang[erste] + teile[0].left - zeilen[erste].links;
+      const umkehr = wende ? strecke - laenge : ziel;
+
       const em = parseFloat(getComputedStyle(el).fontSize);
       const dicke = em * 0.15;
       const tempo = (em * LESETEMPO_EM) / 1000; // px pro Millisekunde
-      const letzte = zeilen.length - 1;
-      const gleise: HTMLElement[] = [];
-      const fahrten: globalThis.Animation[] = [];
-      let start = 0;
+      // Lesetempo bis zur letzten Zeile, dort weich bis zum Halt; mit Wende kurz warten und zurück
+      const anfahrt = anfang[letzte] / tempo;
+      const halt = anfahrt + ((umkehr + laenge - anfang[letzte]) / tempo) * (wende ? 1.3 : 1.5);
+      const pause = wende ? 180 : 0;
+      const zurueck = wende ? Math.max(500, (Math.abs(umkehr - ziel) / tempo) * 1.3) : 0;
+      const gesamt = halt + pause + zurueck;
 
-      /** Gleis = sichtbarer Abschnitt einer Zeile, an beiden Enden verschwindet der Strich im „Tunnel“ */
-      const gleisBauen = (z: (typeof zeilen)[number], breite: number, laenge: number) => {
+      const gleise: HTMLElement[] = [];
+      const fahrten = zeilen.map((z, i) => {
         const gleis = document.createElement('span');
         gleis.className = 'zug-gleis';
         gleis.setAttribute('aria-hidden', 'true');
-        gleis.style.cssText = `left:${z.links - rahmen.left}px;top:${z.oben - rahmen.top + (z.hoehe - dicke) * 0.88}px;width:${breite}px;height:${dicke}px`;
+        gleis.style.cssText = `left:${z.links - rahmen.left}px;top:${z.oben - rahmen.top + (z.hoehe - dicke) * 0.88}px;width:${z.rechts - z.links}px;height:${dicke}px`;
         const wagen = document.createElement('span');
         wagen.style.width = `${laenge}px`;
         gleis.append(wagen);
         el.append(gleis);
         gleise.push(gleis);
-        return wagen;
-      };
-      const x = (px: number) => `translateX(${px}px)`;
 
-      if (wende) {
-        // Alle Zeilen als eine durchgehende Strecke: Jede Zeile zeigt ihren Abschnitt desselben Zuges.
-        // So darf das markierte Wort auch umbrechen, der Strich liegt am Ende unter beiden Teilen.
-        const teile = Array.from(marke.getClientRects()).filter((r) => r.width > 1);
-        const zeileVon = (r: DOMRect) => zeilen.findIndex((z) => Math.abs(z.oben - r.top) < z.hoehe / 2);
-        const anfang: number[] = [];
-        let strecke = 0;
-        for (const z of zeilen) {
-          anfang.push(strecke);
-          strecke += z.rechts - z.links;
-        }
-        const erste = teile[0] ? zeileVon(teile[0]) : -1;
-        if (!teile[0] || erste < 0) return void (el.dataset.zug = 'fertig');
-
-        const laenge = teile.reduce((summe, r) => summe + r.width, 0);
-        const ende = strecke - laenge;
-        const ziel = anfang[erste] + teile[0].left - zeilen[erste].links;
-        // Lesetempo bis zur letzten Zeile, dort langsamer bis unter das letzte Wort, kurze Pause, zurück
-        const anfahrt = anfang[letzte] / tempo;
-        const hin = ((strecke - anfang[letzte]) / tempo) * 1.3;
-        const pause = 180;
-        const zurueck = Math.max(500, (Math.abs(ende - ziel) / tempo) * 1.3);
-        const gesamt = anfahrt + hin + pause + zurueck;
-
-        zeilen.forEach((z, i) => {
-          const px = (ort: number) => x(ort - anfang[i]);
-          fahrten.push(
-            gleisBauen(z, z.rechts - z.links, laenge).animate(
-              [
-                { transform: px(-laenge), easing: 'linear' },
-                { transform: px(anfang[letzte] - laenge), offset: anfahrt / gesamt, easing: 'cubic-bezier(0.4, 0.6, 0.6, 1)' },
-                { transform: px(ende), offset: (anfahrt + hin) / gesamt },
-                { transform: px(ende), offset: (anfahrt + hin + pause) / gesamt, easing: 'cubic-bezier(0.6, 0, 0.3, 1)' },
-                { transform: px(ziel) },
-              ],
-              { duration: gesamt, fill: 'both' },
-            ),
-          );
-        });
-      } else {
-        zeilen.forEach((z, i) => {
-          const breite = (i === letzte ? halt.right : z.rechts) - z.links;
-          const wagen = gleisBauen(z, breite, halt.width);
-
-          // Letzte Zeile: gleiches Anfangstempo, dann weich bis zum Halt unter der Markierung
-          const strecke = i === letzte ? breite : breite + halt.width;
-          fahrten.push(
-            wagen.animate([{ transform: x(-halt.width) }, { transform: x(strecke - halt.width) }], {
-              duration: (strecke / tempo) * (i === letzte ? 1.5 : 1),
-              delay: start,
-              easing: i === letzte ? 'cubic-bezier(0.4, 0.6, 0.6, 1)' : 'linear',
-              fill: 'both',
-            }),
-          );
-          start += breite / tempo;
-        });
-      }
+        const bei = (ort: number) => `translateX(${ort - anfang[i]}px)`;
+        return wagen.animate(
+          [
+            { transform: bei(-laenge), easing: 'linear' },
+            { transform: bei(anfang[letzte] - laenge), offset: anfahrt / gesamt, easing: 'cubic-bezier(0.4, 0.6, 0.6, 1)' },
+            { transform: bei(umkehr), offset: halt / gesamt },
+            { transform: bei(umkehr), offset: (halt + pause) / gesamt, easing: 'cubic-bezier(0.6, 0, 0.3, 1)' },
+            { transform: bei(ziel), offset: 1 },
+          ],
+          { duration: gesamt, fill: 'both' },
+        );
+      });
 
       // Danach (oder wenn sich der Umbruch ändert) steht wieder die normale Unterstreichung
       const breiteVorher = rahmen.width;

@@ -102,8 +102,8 @@ Seiten — siehe lokale `TODO.md`.
 | … Stromspeicher | `src/pages/photovoltaik/funktion/stromspeicher.astro` | 🟡 Entwurf |
 | … Dach | `src/pages/photovoltaik/funktion/dach.astro` | 🟡 Entwurf |
 | Wärmepumpe | `src/pages/waermepumpe.astro` | ✅ live |
-| Wärmepumpe: Kosten & Preise | `src/pages/waermepumpe/kosten.astro` | 🟡 Entwurf |
-| Wärmepumpe: Angebote finden | `src/pages/waermepumpe/angebote.astro` | 🟡 Entwurf |
+| Wärmepumpe: Kosten & Preise | `src/pages/waermepumpe/kosten.astro` | ✅ live |
+| Wärmepumpe: Angebote finden | `src/pages/waermepumpe/angebote.astro` | ✅ live |
 | Wärmepumpe: So funktioniert's | `src/pages/waermepumpe/funktion/index.astro` | 🟡 Entwurf |
 | … Luft-Wasser-Wärmepumpe | `src/pages/waermepumpe/funktion/luft-wasser-waermepumpe.astro` | 🟡 Entwurf |
 | … Kompressor | `src/pages/waermepumpe/funktion/kompressor.astro` | 🟡 Entwurf |
