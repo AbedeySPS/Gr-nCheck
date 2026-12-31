@@ -12,7 +12,12 @@ interface Benefit {
 }
 
 // Alte Adresse des Solar-Rechners, er hat jetzt eine eigene Seite
-if (Astro.url.searchParams.get('rechner') === 'pv') return Astro.redirect('/photovoltaik/rechner', 301);
+const parameter = new URLSearchParams(Astro.url.search);
+if (parameter.get('rechner') === 'pv') {
+  // Übrige Angaben behalten, z. B. die Klick-ID aus einer Anzeige
+  parameter.delete('rechner');
+  return Astro.redirect(`/photovoltaik/rechner${parameter.size ? `?${parameter}` : ''}`, 301);
+}
 
 const benefits: Benefit[] = [
   { icon: 'lock', text: 'Ohne Eintragung von Nummer oder Mail' },
