@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CONSENT_VERSION, hasPosthogConsent, needsNewConsent } from '../src/lib/analytics';
-import { bereinige, maskiere, maskiereAttribut } from '../src/lib/posthog';
+import { bereinige, maskiere, maskiereAttribut, ohneAdresszusatz } from '../src/lib/posthog';
 
 const speichere = (analytics: boolean, version?: number) =>
   localStorage.setItem(
@@ -60,5 +60,18 @@ describe('Maskierung in Aufzeichnungen', () => {
     expect(maskiereAttribut('href', 'https://x.de/?gclid=abc&utm_source=google#k')).toBe(
       'https://x.de/?gclid=*&utm_source=google#k',
     );
+  });
+});
+
+describe('Heatmap', () => {
+  it('zählt Besucher mit Anzeigen-Zusatz oder Sprungmarke zur selben Seite', () => {
+    expect(
+      ohneAdresszusatz({
+        'https://x.de/kosten': [1],
+        'https://x.de/kosten?gclid=abc&utm_source=google': [2, 3],
+        'https://x.de/kosten#fragen': [4],
+        'https://x.de/': [5],
+      }),
+    ).toEqual({ 'https://x.de/kosten': [1, 2, 3, 4], 'https://x.de/': [5] });
   });
 });

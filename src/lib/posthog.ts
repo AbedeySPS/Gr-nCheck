@@ -59,6 +59,20 @@ export function bereinige<T>(wert: T): T {
   return wert;
 }
 
+/**
+ * Heatmap-Punkte zählen zur Seite, nicht zur genauen Adresse. PostHog sammelt im
+ * Gratis-Tarif nur für bis zu drei exakte Adressen, Besucher aus Anzeigen kommen
+ * aber mit Zusatz („?gclid=…“) und würden sonst verworfen.
+ */
+export function ohneAdresszusatz(punkte: Record<string, unknown[]>): Record<string, unknown[]> {
+  const jeSeite: Record<string, unknown[]> = {};
+  for (const [adresse, liste] of Object.entries(punkte)) {
+    const seite = adresse.replace(/[?#].*$/, '');
+    jeSeite[seite] = [...(jeSeite[seite] ?? []), ...liste];
+  }
+  return jeSeite;
+}
+
 /** Löscht alles, was PostHog im Browser abgelegt hat. */
 function loescheSpeicher(): void {
   for (const speicher of [localStorage, sessionStorage]) {
@@ -119,6 +133,9 @@ async function starte(): Promise<void> {
     // Aufzeichnungen ($snapshot) nie, auch wenn sie in PostHog eingeschaltet sind.
     before_send: (ereignis) => {
       if (!erlaubt || !ereignis || ereignis.event === '$snapshot') return null;
+      if (ereignis.event === '$$heatmap' && ereignis.properties.$heatmap_data) {
+        ereignis.properties.$heatmap_data = ohneAdresszusatz(ereignis.properties.$heatmap_data);
+      }
       return bereinige(ereignis);
     },
   });
