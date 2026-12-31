@@ -135,7 +135,7 @@ export default function CookieBanner() {
                   Ihre Privatsphäre ist uns wichtig
                 </h2>
                 <p className="text-sm leading-relaxed text-zinc-600">
-                  Sie sollen sich bei uns leicht zurechtfinden. Mit Ihrer Einwilligung sehen wir, was auf der Website gut funktioniert, wo es hakt und welche unserer Anzeigen zu Anfragen führen. Dafür nutzen wir Cookies und Aufzeichnungen von Besuchen. Was Sie in Formulare eintippen, ist darin nicht lesbar. Technisch notwendige Cookies sind immer aktiv.{' '}
+                  Wir möchten Ihnen so gut wie möglich weiterhelfen. Mit Ihrer Einwilligung sehen wir, wo Besucher nicht weiterkommen und wie wir unsere Informationen verbessern können. Außerdem sehen wir, welche unserer Anzeigen zu Anfragen führen. Dafür nutzen wir Cookies und Statistiken zu den Besuchen. Technisch notwendige Cookies sind immer aktiv.{' '}
                   <a href="/cookies" className="font-medium text-brand underline underline-offset-2 hover:text-brand-deep">
                     Mehr erfahren
                   </a>
@@ -204,7 +204,7 @@ export default function CookieBanner() {
                 <div>
                   <p className="mb-1 text-sm font-semibold text-ink">Analyse-Cookies</p>
                   <p className="text-xs leading-relaxed text-zinc-600">
-                    Zeigen uns, wo Besucher gut zurechtkommen und wo nicht (Google Analytics und PostHog). Dazu gehören Aufzeichnungen, wie eine Seite bedient wird, etwa durch Klicken und Scrollen. Was Sie in Formulare eintippen, ist darin nicht lesbar.
+                    Zeigen uns, wo Besucher nicht weiterkommen, damit wir unsere Informationen verbessern können. Dafür nutzen wir Statistiken, zum Beispiel, wo geklickt und wie weit gescrollt wird (Google Analytics und PostHog).
                   </p>
                 </div>
                 <Toggle checked={analyticsEnabled} onChange={setAnalyticsEnabled} />

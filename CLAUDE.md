@@ -145,7 +145,7 @@ Seiten — siehe lokale `TODO.md`.
   `css-what` und `domutils` (beide über astro → svgo → css-select) sind auf gepatchte Versionen
   gezwungen, weil die Elternpakete noch alte Bereiche verlangen. Entfernen,
   sobald die Eltern nachziehen.
-- **PostHog** (Heatmaps, Aufzeichnungen): `src/lib/posthog.ts`, EU-Server, lädt nur
+- **PostHog** (Statistiken, Heatmaps, bewusst keine Aufzeichnungen): `src/lib/posthog.ts`, EU-Server, lädt nur
   mit Einwilligung und nur mit `PUBLIC_POSTHOG_KEY` (in Vercel nur „Production“).
   Bereiche, in denen Antworten von Besuchern als Text erscheinen, brauchen
   `data-eingaben`. Kommt ein weiterer Analysedienst dazu: Texte ergänzen und

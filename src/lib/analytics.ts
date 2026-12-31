@@ -15,9 +15,9 @@ const CONSENT_KEY = 'gruencheck_cookie_consent';
 
 /**
  * Stand des Einwilligungstextes, wird mit jeder Entscheidung gespeichert.
- * 2 = Text nennt PostHog und die Aufzeichnung der Nutzung (Dezember 2026).
+ * 2 = Text nennt PostHog mit Statistiken, aber ohne Aufzeichnungen (Dezember 2026).
  * Ältere Zustimmungen gelten weiter für Google, aber nicht für PostHog.
- * Erhöhen, sobald ein weiterer Analysedienst dazukommt.
+ * Erhöhen, sobald ein Analysedienst oder die Aufzeichnung von Besuchen dazukommt.
  */
 export const CONSENT_VERSION = 2;
 

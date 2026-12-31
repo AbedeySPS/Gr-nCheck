@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// GrünCheck — Besucheranalyse mit PostHog (Heatmaps, Klicks, Aufzeichnungen)
+// GrünCheck — Besucheranalyse mit PostHog (Statistiken und Heatmaps)
 //
 // Einzige Ausnahme von der Regel „alle Tags über GTM“: So hängt der Start direkt
 // an der Einwilligung, und die Maskierung liegt geprüft im eigenen Code.
@@ -8,6 +8,9 @@
 // - Geladen wird erst nach Einwilligung in Analyse-Cookies (hasPosthogConsent).
 // - Ohne PUBLIC_POSTHOG_KEY passiert nichts. Der Schlüssel steht nur in der
 //   Vercel-Umgebung „Production“, damit Vorschauen die Zahlen nicht verfälschen.
+// - Aufzeichnungen einzelner Besuche sind AUS (Entscheidung vom 31.12.2026), Banner
+//   und Datenschutzerklärung sagen das zu. Einschalten nur mit neuen Texten und
+//   höherer CONSENT_VERSION. Die Maskierung unten bleibt als Sicherung bestehen.
 // - Eingabefelder sind immer unkenntlich. In Bereichen mit [data-eingaben]
 //   (Anfrageformulare, Einsparrechner) auch alle Texte außer den Überschriften.
 // - Kein Personenprofil, keine Wiedererkennung beim nächsten Besuch
@@ -69,7 +72,6 @@ async function starte(): Promise<void> {
   if (client) {
     // Erneute Zustimmung auf derselben Seite, nach einem Widerruf.
     client.set_config({ disable_persistence: false });
-    client.startSessionRecording();
     return;
   }
   if (laedt || !KEY) return;
@@ -102,6 +104,7 @@ async function starte(): Promise<void> {
     disable_conversations: true,
     advanced_disable_feature_flags: true,
 
+    disable_session_recording: true,
     session_recording: {
       maskAllInputs: true,
       maskTextSelector: EINGABEN,
@@ -112,20 +115,17 @@ async function starte(): Promise<void> {
       captureJsonLd: false,
     },
 
-    // Letzte Sperre: Nach einem Widerruf verlässt kein Ereignis den Browser.
-    // Aufzeichnungen ($snapshot) sind an dieser Stelle schon maskiert.
+    // Letzte Sperre: Nach einem Widerruf verlässt kein Ereignis den Browser, und
+    // Aufzeichnungen ($snapshot) nie, auch wenn sie in PostHog eingeschaltet sind.
     before_send: (ereignis) => {
-      if (!erlaubt || !ereignis) return null;
-      return ereignis.event === '$snapshot' ? ereignis : bereinige(ereignis);
+      if (!erlaubt || !ereignis || ereignis.event === '$snapshot') return null;
+      return bereinige(ereignis);
     },
   });
 }
 
 function stoppe(): void {
-  if (client) {
-    client.stopSessionRecording();
-    client.set_config({ disable_persistence: true });
-  }
+  client?.set_config({ disable_persistence: true });
   loescheSpeicher();
 }
 
