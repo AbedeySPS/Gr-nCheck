@@ -16,7 +16,9 @@ import SolarQuoteForm from '../components/react/SolarQuoteForm';
         <h1 class="text-3xl font-extrabold tracking-tight text-ink md:text-4xl">Photovoltaik-Angebote kostenlos anfragen</h1>
         <p class="mt-3 text-base text-zinc-600 md:text-lg">Ein paar Fragen zu Dach und Verbrauch, dann Ihre Kontaktdaten. Kostenlos und unverbindlich.</p>
       </header>
-      <SolarQuoteForm initialScreen="form" client:load />
+      <div data-eingaben>
+        <SolarQuoteForm initialScreen="form" client:load />
+      </div>
     </div>
   </main>
   <Footer />

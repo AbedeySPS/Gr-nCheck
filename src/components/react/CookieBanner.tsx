@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { updateConsentMode } from '../../lib/analytics';
+import { CONSENT_VERSION, needsNewConsent, updateConsentMode } from '../../lib/analytics';
 
 type ConsentState = 'pending' | 'accepted' | 'rejected' | 'custom';
 
@@ -56,7 +56,7 @@ export default function CookieBanner() {
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
+    if (saved && !needsNewConsent()) {
       setState(JSON.parse(saved).state);
     } else {
       // Slight delay so the page renders first
@@ -87,7 +87,7 @@ export default function CookieBanner() {
   }, []);
 
   function saveConsent(newState: ConsentState, prefs: CookiePreferences) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: newState, prefs }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ state: newState, prefs, version: CONSENT_VERSION }));
     // Synchron mit dem Klick an Google melden — nicht erst über den
     // CustomEvent-Umweg. Sonst verstreicht das wait_for_update-Fenster
     // (500 ms, gesetzt im BaseLayout) bevor die Zustimmung ankommt.
@@ -135,7 +135,7 @@ export default function CookieBanner() {
                   Ihre Privatsphäre ist uns wichtig
                 </h2>
                 <p className="text-sm leading-relaxed text-zinc-600">
-                  Wir verwenden Cookies, um die Website zu betreiben und zu verbessern. Technisch notwendige Cookies sind immer aktiv. Analyse- und Marketing-Cookies helfen uns, die Nutzung zu verstehen und den Erfolg unserer Werbung zu messen — diese setzen wir nur mit Ihrer Einwilligung.{' '}
+                  Wir verwenden Cookies, um die Website zu betreiben und zu verbessern. Technisch notwendige Cookies sind immer aktiv. Mit Ihrer Einwilligung werten wir außerdem aus, wie die Website genutzt wird, und messen den Erfolg unserer Werbung. Dazu zeichnen wir auch Klicks, Mausbewegungen und Scrollen auf. Was Sie in Formulare eintippen, bleibt dabei unkenntlich.{' '}
                   <a href="/cookies" className="font-medium text-brand underline underline-offset-2 hover:text-brand-deep">
                     Mehr erfahren
                   </a>
@@ -204,7 +204,7 @@ export default function CookieBanner() {
                 <div>
                   <p className="mb-1 text-sm font-semibold text-ink">Analyse-Cookies</p>
                   <p className="text-xs leading-relaxed text-zinc-600">
-                    Helfen uns zu verstehen, wie Besucher die Website nutzen (Google Analytics).
+                    Helfen uns zu verstehen, wie Besucher die Website nutzen (Google Analytics und PostHog). PostHog zeichnet Klicks, Mausbewegungen und Scrollen auf. Was Sie in Formulare eintippen, bleibt dabei unkenntlich.
                   </p>
                 </div>
                 <Toggle checked={analyticsEnabled} onChange={setAnalyticsEnabled} />
