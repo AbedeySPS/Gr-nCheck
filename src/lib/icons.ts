@@ -29,8 +29,6 @@ export const ICONS = {
   leaf: '<path d="M5 19c0-8 5-13.5 15-14.5C19.5 14 14 19 6 19.5"/><path d="M5 19 14 10"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-  /** Punkte mit Zeilen (Inhaltsverzeichnis), damit es nicht wie das Menü aussieht */
-  list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   /** Formular mit Haken und Zeilen */
