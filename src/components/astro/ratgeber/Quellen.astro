@@ -1,0 +1,19 @@
+---
+/** Kleine Quellenzeile unter jedem Block. Nur Quellen nennen, aus denen wirklich etwas stammt. */
+import { GEPRUEFT, type Quelle } from '../../../lib/ratgeber';
+
+interface Props {
+  quellen: Quelle[];
+  /** Zusatz vor den Quellen, z. B. „Eigene Rechnung.“ */
+  hinweis?: string;
+}
+
+const { quellen, hinweis } = Astro.props;
+---
+
+<p class="mt-8 text-xs leading-relaxed text-zinc-600">
+  {hinweis && `${hinweis} `}Abgerufen am {GEPRUEFT.kurz}. {quellen.length > 1 ? 'Quellen' : 'Quelle'}:{' '}
+  {quellen.map((q, i) => (
+    <><a class="underline" target="_blank" rel="noopener" href={q.href}>{q.name}</a>{` (${q.fuer})${i < quellen.length - 1 ? ', ' : ''}`}</>
+  ))}
+</p>

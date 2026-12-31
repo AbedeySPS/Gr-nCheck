@@ -33,7 +33,14 @@ export const NAV_ITEMS: readonly NavItem[] = [
       { label: 'Angebote finden', href: '/photovoltaik/angebote' },
     ],
   },
-  { label: 'Wärmepumpen', href: '/waermepumpe' },
+  {
+    label: 'Wärmepumpen',
+    href: '/waermepumpe',
+    children: [
+      { label: 'Kosten & Preise', href: '/waermepumpe/kosten' },
+      { label: 'Angebote finden', href: '/waermepumpe/angebote' },
+    ],
+  },
   { label: 'Energieberatung', href: '/energieberatung' },
 ];
 

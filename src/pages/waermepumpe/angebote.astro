@@ -1,0 +1,277 @@
+---
+/**
+ * Landingpage für „Wärmepumpe Angebot / Anbieter“. Der Ablauf muss zu Formular, Einwilligungstext
+ * (lib/aroundhome/shared.ts) und den AGB von Aroundhome passen, wie auf /photovoltaik/angebote.
+ */
+export const prerender = true;
+
+import Seite from '../../components/astro/ratgeber/Seite.astro';
+import Block from '../../components/astro/ratgeber/Block.astro';
+import Karten from '../../components/astro/ratgeber/Karten.astro';
+import Punkte from '../../components/astro/ratgeber/Punkte.astro';
+import Hinweis from '../../components/astro/ratgeber/Hinweis.astro';
+import { Q } from '../../lib/quellen';
+import bildHero from '../../assets/vertrauen-waermepumpe.jpg';
+import bildAnbieter from '../../assets/waermepumpen-anbieter-finden-familie.webp';
+import bildUnterlagen from '../../assets/waermepumpe-angebot-unterlagen-hausplaene.webp';
+import bildFragen from '../../assets/waermepumpe-beratung-fragen-vor-unterschrift.webp';
+import bildEinbau from '../../assets/waermepumpe-einbau-heizungskeller-monteure.webp';
+
+const fragen = [
+  {
+    question: 'Was kostet es, Angebote für eine Wärmepumpe anzufordern?',
+    answer: 'Nichts. Die Anfrage bei GrünCheck ist für Sie kostenlos und unverbindlich. GrünCheck wird von seinen Partnern bezahlt, nicht von Ihnen.',
+  },
+  {
+    question: 'Wer meldet sich nach der Anfrage bei mir?',
+    answer: 'Zuerst meldet sich ein Berater und geht Ihre Anfrage kurz mit Ihnen durch. Danach melden sich die Fachfirmen, höchstens drei. Wie viele es sind, hängt von Ihrer Region und Ihrem Vorhaben ab.',
+  },
+  {
+    question: 'Wer bekommt meine Daten?',
+    answer: 'Mit Ihrer Zustimmung geben wir Ihre Angaben an unseren Vermittlungspartner Aroundhome weiter, und der vermittelt sie an passende Fachfirmen. Die Zustimmung ist freiwillig. Ohne sie bleibt die Anfrage bei uns, und Sie bekommen auf diesem Weg keine Angebote. Widerrufen können Sie später per E-Mail.',
+  },
+  {
+    question: 'Muss ich den Förderantrag vor dem Auftrag stellen?',
+    answer: 'Der Antrag bei der KfW muss gestellt sein, bevor die Arbeiten beginnen. Einen Vertrag brauchen Sie dafür schon. Er enthält eine Klausel, dass er erst gilt, wenn die Förderung zugesagt ist. Der Fachbetrieb kennt das und bereitet es vor.',
+  },
+  {
+    question: 'Kann ich mein Angebot unabhängig prüfen lassen?',
+    answer: 'Ja. Die Verbraucherzentralen beraten unabhängig zu Wärmepumpen, per Video oder bei Ihnen zu Hause. In Rheinland-Pfalz gibt es einen eigenen Check für Wärmepumpen-Angebote.',
+  },
+];
+---
+
+<Seite
+  bereich="waermepumpe"
+  variante="anfrage"
+  titel="Wärmepumpe: Angebote vergleichen und finden"
+  beschreibung="Wärmepumpen-Anbieter in Ihrer Nähe finden: eine Anfrage, bis zu drei Angebote. Mit Checkliste, Warnzeichen und Ablauf bis zum Einbau. Kostenlos."
+  pfad={[{ label: 'Angebote finden', href: '/waermepumpe/angebote' }]}
+  untertitel="Eine Anfrage, bis zu drei Angebote."
+  einleitung="Wärmepumpe kaufen und einbauen lassen: Vergleichen Sie Angebote von Fachbetrieben in Ihrer Nähe."
+  bild={bildHero}
+  bildAlt="Monteur schließt eine Wärmepumpe im Garten an, ein Vater und seine Tochter schauen zu"
+  bildAusschnitt="object-[50%_40%]"
+  quelle="waermepumpe-angebote"
+  buttonText="Kostenlos Angebote anfordern"
+  fragenTitel="Häufige Fragen zu Wärmepumpen-Angeboten"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'AGB unseres Vermittlungspartners', fuer: 'höchstens drei Firmen', href: Q.agb },
+    { name: 'KfW', fuer: 'Antrag und Vertrag', href: Q.kfw458 },
+    { name: 'Verbraucherzentrale Energieberatung', fuer: 'Beratung', href: Q.vzAngebote },
+    { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: 'Angebots-Check', href: Q.vzRlpHeft },
+  ]}
+  weiter={[
+    { href: '/waermepumpe/kosten', titel: 'Kosten & Preise', text: 'Übliche Preise nach Art, Förderung und Stromkosten.' },
+    { href: '/waermepumpe', titel: 'Wärmepumpe im Überblick', text: 'Welche Arten es gibt und welche zu Ihrem Haus passt.' },
+    { href: '/rechner', titel: 'Einsparrechner', text: 'Vier kurze Fragen zu Ihrem Haus, dann sehen Sie Ihre mögliche Ersparnis.' },
+  ]}
+>
+  <Fragment slot="h1"><span class="mark-sun">Wärmepumpen-Anbieter</span> in Ihrer Region <span data-zug-wende>finden</span></Fragment>
+
+  <Block
+    id="ablauf"
+    titel="Wie finde ich einen Anbieter für Wärmepumpen in meiner Nähe?"
+    bild={bildAnbieter}
+    bildAlt="Vater und Sohn schauen auf dem Sofa zusammen aufs Handy, die Mutter sitzt mit einer Tasse daneben"
+    bildAusschnitt="object-[50%_35%]"
+    quellen={[{ name: 'AGB unseres Vermittlungspartners', fuer: 'höchstens drei Firmen, Kosten', href: Q.agb }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Mit einer Anfrage bei GrünCheck erreichen Sie mehrere Wärmepumpen-Anbieter auf einmal.</strong> Bis zu drei Fachfirmen
+        melden sich mit einem Angebot bei Ihnen. Für Sie ist das kostenlos und unverbindlich.
+      </p>
+    </Fragment>
+    <Karten
+      nummeriert
+      karten={[
+        { titel: 'Anfrage ausfüllen', text: 'Sie geben Postleitzahl, Angaben zu Haus und Heizung und Ihre Kontaktdaten ein. Das dauert etwa 3 Minuten.' },
+        { titel: 'Ein Berater meldet sich', text: 'Er geht Ihre Anfrage kurz mit Ihnen durch und klärt offene Fragen, damit die Angebote zu Ihrem Haus passen.' },
+        { titel: 'Angebote bekommen', text: 'Bis zu drei Fachfirmen melden sich bei Ihnen. Sie entscheiden, ob eine davon passt.' },
+      ]}
+    />
+    <Hinweis titel="Wichtig im Formular">
+      <p>
+        Am Ende fragen wir, ob wir Ihre Angaben für die Vermittlung weitergeben dürfen. Das ist freiwillig. Nur mit Ihrer Zustimmung
+        können sich Berater und Fachfirmen bei Ihnen melden.
+      </p>
+    </Hinweis>
+  </Block>
+
+  <Block
+    id="unterlagen"
+    titel="Was brauche ich für ein Wärmepumpen-Angebot?"
+    mint
+    bild={bildUnterlagen}
+    bildAlt="Bauunterlagen für ein Wärmepumpen-Angebot: Schnitt durch das Haus, Grundriss und Flurkarte auf einem Tisch"
+    quellen={[{ name: 'co2online', fuer: 'Angaben und Fotos für das Angebot', href: Q.co2Angebote }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Baujahr, Wohnfläche, Ihr Verbrauch und ein paar Fotos reichen für den Anfang.</strong> Damit kann ein Betrieb
+        schon online einschätzen, welche Wärmepumpe passt und was sie ungefähr kostet.
+      </p>
+    </Fragment>
+    <Punkte
+      punkte={[
+        { titel: 'Baujahr und Wohnfläche', text: 'Beides steht meist in den Bauunterlagen.' },
+        { titel: 'Verbrauch im Jahr', text: 'Er steht auf der Gasrechnung. Bei Öl zählt, wie viele Liter Sie im Jahr brauchen.' },
+        { titel: 'Was schon erneuert wurde', text: 'Zum Beispiel neue Fenster oder eine Dämmung, am besten mit Jahr.' },
+        { titel: 'Fotos von der Heizung', text: 'Vom Heizungsraum, vom Kessel und vom Pufferspeicher, falls Sie einen haben.' },
+        { titel: 'Fotos von Zählerschrank und Garten', text: 'So sieht der Betrieb vorab, wie es mit dem Stromanschluss und dem Platz für das Außengerät aussieht.' },
+        { titel: 'Heizlastberechnung', text: 'Falls Sie schon eine haben, etwa von einem Energieberater. Sie zeigt, wie viel Wärme Ihr Haus braucht.' },
+      ]}
+    />
+    <Hinweis weiss titel="Noch nicht alles zur Hand?">
+      <p>
+        Kein Problem. Für die Anfrage bei GrünCheck beantworten Sie nur ein paar Fragen zu Haus und Heizung. Die Unterlagen
+        brauchen Sie erst, wenn sich eine Fachfirma bei Ihnen meldet.
+      </p>
+    </Hinweis>
+  </Block>
+
+  <Block
+    id="anbieter"
+    titel="Woran erkenne ich einen guten Wärmepumpen-Betrieb?"
+    quellen={[
+      { name: 'co2online', fuer: 'guter Betrieb, Zusatzkosten, Endsumme', href: Q.co2Angebote },
+      { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: 'Schulung nach VDI 4645, Jahresarbeitszahl', href: Q.vzRlpHeft },
+      { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: 'Anzahlung', href: Q.vzRlp },
+      { name: 'Verbraucherzentrale NRW', fuer: 'Verkaufsmaschen', href: Q.vzMaschen },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Ein guter Betrieb fragt genau nach Ihrem Haus, berechnet die nötige Leistung und erklärt, warum er etwas empfiehlt.</strong> Prüfen
+        Sie jeden Betrieb selbst, auch wenn er Ihnen vermittelt wurde.
+      </p>
+    </Fragment>
+    <div class="mr-2 grid gap-8 md:mr-3 md:grid-cols-2">
+      <Punkte
+        karte
+        titel="Das spricht für den Betrieb"
+        punkte={[
+          { titel: 'Rechnet nach', text: 'Er ermittelt die Heizlast, statt die Größe zu schätzen.' },
+          { titel: 'Hat Erfahrung', text: 'Er baut regelmäßig Wärmepumpen ein und nennt Referenzen.' },
+          { titel: 'Ist geschult', text: 'Zum Beispiel nach VDI 4645, einer Richtlinie für Wärmepumpen.' },
+          { titel: 'Sagt, was extra kostet', text: 'Fundament, Elektrik und Entsorgung stehen einzeln im Angebot.' },
+        ]}
+      />
+      <Punkte
+        karte
+        art="warnung"
+        titel="Hier sollten Sie vorsichtig sein"
+        punkte={[
+          { titel: '„Nur noch heute“', text: 'Rabatte mit Frist sollen Sie zur schnellen Unterschrift bringen.' },
+          { titel: 'Nur eine Endsumme', text: 'Ohne einzelne Posten sehen Sie nicht, was fehlt und später extra kostet.' },
+          { titel: 'Hohe Anzahlung', text: 'Wer viel im Voraus zahlt, hat weniger in der Hand, falls etwas nicht stimmt.' },
+          { titel: 'Zu schöne Werte', text: 'Eine versprochene Jahresarbeitszahl von 5 oder mehr ist unüblich.' },
+        ]}
+      />
+    </div>
+  </Block>
+
+  <Block
+    id="vergleichen"
+    titel="Wie vergleiche ich Angebote für eine Wärmepumpe?"
+    mint
+    quellen={[
+      { name: 'Verbraucherzentrale Rheinland-Pfalz', fuer: '160 Angebote, Juli 2026', href: Q.vzRlp },
+      { name: 'Verbraucherzentrale', fuer: 'eigener Stromzähler', href: Q.vzWpStrom },
+      { name: 'Verbraucherzentrale Energieberatung', fuer: 'Leistung, Checkliste', href: Q.vzAngebote },
+      { name: 'co2online', fuer: 'Checkliste', href: Q.co2Angebote },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Vergleichen Sie zuerst, was enthalten ist, und erst danach den Preis.</strong> Achten Sie auch auf die Leistung in
+        Kilowatt: Für dasselbe Haus sollte sie überall ähnlich sein. In der Auswertung der Verbraucherzentrale lagen manche Angebote
+        um mehr als das Doppelte auseinander.
+      </p>
+    </Fragment>
+    <Karten
+      karten={[
+        { wert: '33.000 €', von: '0', titel: 'Preisunterschied', text: 'So weit lagen das günstigste und das teuerste von 160 Angeboten auseinander (21.099 und 54.168 €).' },
+        { wert: 'nur 1 von 3', springt: true, titel: 'nennt den Zählerschrank', text: 'Das ist der Kasten mit Ihrem Stromzähler. Muss er umgebaut werden, kostet das sonst später extra.' },
+        { wert: 'ca. 90 %', von: '0', schritt: 1, titel: 'sagen nichts zum Stromzähler', text: 'Dabei zahlen Sie mit einem eigenen Zähler für die Wärmepumpe oft weniger für den Strom. Fragen Sie einfach danach.' },
+      ]}
+    />
+    <Punkte
+      titel="Das gehört in ein gutes Angebot"
+      punkte={[
+        { titel: 'Heizlast und Leistung', text: 'Wie viel Wärme Ihr Haus braucht und wie groß die Wärmepumpe deshalb ist.' },
+        { titel: 'Gerät und Speicher', text: 'Mit Hersteller, genauem Typ und Datenblatt.' },
+        { titel: 'Hydraulischer Abgleich', text: 'Damit wird jeder Heizkörper passend mit Wasser versorgt.' },
+        { titel: 'Elektrik und Zählerschrank', text: 'Oder ein klarer Hinweis, dass Sie das extra beauftragen müssen.' },
+        { titel: 'Fundament und Bohrungen', text: 'Alles, was für die Außeneinheit nötig ist.' },
+        { titel: 'Alte Heizung', text: 'Ausbau und Entsorgung sollten einzeln aufgeführt sein.' },
+        { titel: 'Inbetriebnahme', text: 'Einstellen und eine Einweisung, damit Sie die Anlage bedienen können.' },
+        { titel: 'Wartung und Notdienst', text: 'Wer kommt, wenn etwas nicht läuft, und was das kostet.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="nachfragen"
+    titel="Welche Fragen sollte ich vor der Unterschrift stellen?"
+    bild={bildFragen}
+    bildAlt="Ältere Dame zeigt am Esstisch auf eine Stelle im Wärmepumpen-Angebot, der Berater hört zu"
+    quellen={[
+      { name: 'co2online', fuer: 'Fragen an den Betrieb', href: Q.co2Angebote },
+      { name: 'Finanztip', fuer: 'Heizlast, Heizkörper', href: Q.finanztipFragen },
+      { name: 'Verbraucherzentrale', fuer: 'eigener Stromzähler', href: Q.vzWpStrom },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Mit sechs Fragen merken Sie schnell, wie gut ein Angebot geplant ist.</strong> Ein guter Betrieb beantwortet sie
+        Ihnen gern und in einfachen Worten.
+      </p>
+    </Fragment>
+    <Punkte
+      punkte={[
+        { titel: '„Wie haben Sie die Größe berechnet?“', text: 'Der Betrieb sollte Ihnen sagen, wie viel Wärme Ihr Haus braucht und warum das Gerät dazu passt.' },
+        { titel: '„Reichen meine Heizkörper?“', text: 'Dafür muss er wissen, wie warm das Heizwasser an kalten Tagen sein muss.' },
+        { titel: '„Ist der Preis schon verbindlich?“', text: 'Falls nicht: Was muss dafür noch geprüft werden?' },
+        { titel: '„Bekommt die Wärmepumpe einen eigenen Stromzähler?“', text: 'Den brauchen Sie für einen günstigen Wärmepumpen-Tarif.' },
+        { titel: '„Wer ist mein Ansprechpartner?“', text: 'Oft arbeiten Heizungsbauer und Elektriker zusammen. Einer sollte alles abstimmen.' },
+        { titel: '„Wer hilft bei einer Störung?“', text: 'Fragen Sie nach dem Notdienst und danach, was die Wartung kostet.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="einbau"
+    titel="Wie läuft der Einbau einer Wärmepumpe ab?"
+    mint
+    bild={bildEinbau}
+    bildAlt="Zwei Monteure im Heizungskeller beim Einbau der Inneneinheit einer Wärmepumpe, daneben ein Pufferspeicher"
+    quellen={[
+      { name: 'Vaillant', fuer: 'Ablauf, Dauer', href: Q.vaillantEinbau },
+      { name: 'co2online', fuer: 'Planung', href: Q.co2Angebote },
+      { name: 'KfW', fuer: 'Antrag, Fristen', href: Q.kfw458 },
+      { name: 'ADAC', fuer: 'Netzbetreiber', href: Q.adacAltbau },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Der Einbau selbst dauert bei einer Luft-Wasser-Wärmepumpe meist 2 bis 3&nbsp;Tage.</strong> Mehr Zeit brauchen
+        Planung, Förderantrag und Wartezeit beim Betrieb. Muss für Erdwärme gebohrt werden, dauert es länger.
+      </p>
+    </Fragment>
+    <Karten
+      nummeriert
+      spalten={2}
+      karten={[
+        { titel: 'Haus prüfen und planen', text: 'Der Betrieb prüft Heizung, Heizkörper, Zählerschrank und den Platz für das Außengerät und berechnet, wie viel Wärme Sie brauchen. Das kann online mit Fotos beginnen.' },
+        { titel: 'Vertrag mit Förderklausel', text: 'Er gilt erst, wenn die Förderung zugesagt ist. So gehen Sie kein Risiko ein.' },
+        { titel: 'Antrag bei der KfW', text: 'Sie stellen ihn online, bevor die Arbeiten beginnen. Danach haben Sie 36 Monate Zeit.' },
+        { titel: 'Einbau und Anmeldung', text: 'Innen- und Außeneinheit werden verbunden und eingestellt. Die Anlage wird beim Netzbetreiber angemeldet.' },
+      ]}
+    />
+  </Block>
+
+  <Fragment slot="abschluss">Angebote für <span class="mark-sun">Ihre Wärmepumpe</span> aus Ihrer Region</Fragment>
+</Seite>

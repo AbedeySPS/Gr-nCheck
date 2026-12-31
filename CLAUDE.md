@@ -97,6 +97,8 @@ Seiten — siehe lokale `TODO.md`.
 | Photovoltaik: Kosten & Preise | `src/pages/photovoltaik/kosten.astro` | ✅ live |
 | Photovoltaik: Angebote finden | `src/pages/photovoltaik/angebote.astro` | ✅ live |
 | Wärmepumpe | `src/pages/waermepumpe.astro` | ✅ live |
+| Wärmepumpe: Kosten & Preise | `src/pages/waermepumpe/kosten.astro` | ✅ live |
+| Wärmepumpe: Angebote finden | `src/pages/waermepumpe/angebote.astro` | ✅ live |
 | Energieberatung | `src/pages/energieberatung.astro` | ✅ live |
 | Einsparrechner | `src/pages/rechner.astro` | ✅ live |
 | Anfrage (Auswahl) | `src/pages/anfrage.astro` | ✅ live |

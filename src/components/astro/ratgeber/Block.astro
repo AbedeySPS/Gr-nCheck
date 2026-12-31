@@ -1,0 +1,66 @@
+---
+/**
+ * Ein Abschnitt: Frage als Überschrift, zuerst die direkte Antwort (Slot `text`), daneben ein Bild,
+ * darunter Details (Standard-Slot) und Quellen.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import AiLabel from '../AiLabel.astro';
+import BildPlatzhalter from '../BildPlatzhalter.astro';
+import Quellen from './Quellen.astro';
+import type { Quelle } from '../../../lib/ratgeber';
+
+interface Props {
+  id: string;
+  titel: string;
+  mint?: boolean;
+  bild?: ImageMetadata;
+  bildAlt?: string;
+  bildAusschnitt?: string;
+  ki?: boolean;
+  /** Motiv für den Platzhalter, solange das Bild fehlt */
+  motiv?: string;
+  quellen?: Quelle[];
+  hinweis?: string;
+}
+
+const { id, titel, mint = false, bild, bildAlt = '', bildAusschnitt = 'object-center', ki = true, motiv, quellen = [], hinweis } = Astro.props;
+const mitBild = Boolean(bild || motiv);
+---
+
+<section id={id} class:list={['scroll-mt-14 px-6 py-16 md:py-20 lg:scroll-mt-16', mint ? 'bg-mint' : 'bg-white']}>
+  <div class="mx-auto max-w-4xl">
+    <div class:list={[mitBild && 'grid gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12']}>
+      <div class="min-w-0">
+        <h2 class="mb-4 font-extrabold max-sm:text-[min(1.875rem,8.2vw)] max-sm:leading-[1.2] sm:text-3xl tracking-tight text-ink text-balance">{titel}</h2>
+        <div class="max-w-[62ch] space-y-4 text-base leading-relaxed text-zinc-700 [&_a]:font-semibold [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4 [&_strong]:font-semibold [&_strong]:text-ink">
+          <slot name="text" />
+        </div>
+      </div>
+      {mitBild && (
+        <div class="relative mr-2 self-start">
+          {bild ? (
+            <Fragment>
+              <Image
+                src={bild}
+                alt={bildAlt}
+                loading="lazy"
+                format="webp"
+                quality={75}
+                widths={[384, 640, 750, 1080]}
+                sizes="(min-width: 768px) 272px, calc(100vw - 56px)"
+                class:list={['aspect-[6/5] w-full rounded-[1.25rem] object-cover shadow-[8px_8px_0_var(--color-sun)] md:aspect-square', bildAusschnitt]}
+              />
+              {ki && <AiLabel />}
+            </Fragment>
+          ) : (
+            <BildPlatzhalter motiv={motiv ?? ''} />
+          )}
+        </div>
+      )}
+    </div>
+
+    {Astro.slots.has('default') && <div class="mt-10 space-y-10"><slot /></div>}
+    {quellen.length > 0 && <Quellen quellen={quellen} hinweis={hinweis} />}
+  </div>
+</section>

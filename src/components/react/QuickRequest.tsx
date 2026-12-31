@@ -19,13 +19,14 @@ import { PLZ_PREFILL_KEY } from '../../lib/plz-prefill';
  *
  * Varianten (Design v12):
  * - `hero`: weiße Karte, nummerierte Schritte, Kacheln mit Icon oben
- * - `solar`: wie `hero`, aber fest auf Photovoltaik (Kosten-Landingpage)
+ * - `solar`: wie `hero`, aber fest auf eine Kategorie (Landingpages, Standard Photovoltaik)
+ * - `schmal`: nur PLZ und Button in einer Zeile, fest auf eine Kategorie (Ratgeberseiten)
  * - `band`: auf Grün, Kacheln quer mit Radio-Punkt, oranger Absende-Button
  * - `card`: kompakte Karte mit Themen-Auswahlliste
  */
 
 
-type Variant = 'hero' | 'solar' | 'band' | 'card';
+type Variant = 'hero' | 'solar' | 'schmal' | 'band' | 'card';
 
 interface Props {
   variant?: Variant;
@@ -33,6 +34,8 @@ interface Props {
   quelle: string;
   /** Eigener Text für den Absende-Button, sonst gilt SUBMIT_LABEL */
   buttonText?: string;
+  /** Feste Kategorie der Varianten `solar` und `schmal` */
+  bereich?: AnfrageKategorie;
 }
 
 interface Option {
@@ -54,6 +57,7 @@ const PLZ_ERROR = 'Bitte 5-stellige PLZ eingeben.';
 const SUBMIT_LABEL: Record<Variant, string> = {
   hero: 'Kostenlos Angebote anfordern',
   solar: 'Kosten für mein Dach erfahren',
+  schmal: 'Fachbetrieb fragen',
   band: 'Anfrage stellen',
   card: 'Anfrage stellen',
 };
@@ -66,9 +70,9 @@ function StepBadge({ n }: { n: number }) {
   );
 }
 
-export default function QuickRequest({ variant = 'hero', quelle, buttonText }: Props) {
+export default function QuickRequest({ variant = 'hero', quelle, buttonText, bereich = 'photovoltaik' }: Props) {
   const uid = useId();
-  const [kategorie, setKategorie] = useState<AnfrageKategorie | ''>(variant === 'card' ? '' : 'photovoltaik');
+  const [kategorie, setKategorie] = useState<AnfrageKategorie | ''>(variant === 'card' ? '' : bereich);
   const [plz, setPlz] = useState('');
   const [topicError, setTopicError] = useState<string | null>(null);
   const [plzError, setPlzError] = useState<string | null>(null);
@@ -143,7 +147,7 @@ export default function QuickRequest({ variant = 'hero', quelle, buttonText }: P
   if (variant === 'hero' || variant === 'solar') {
     const solar = variant === 'solar';
     return (
-      <form action={solar ? ANFRAGE_HREFS.photovoltaik : '/anfrage'} method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 shadow-[8px_8px_0_var(--color-sun)]! sm:p-6 md:shadow-[14px_14px_0_var(--color-sun)]! lg:p-7" aria-label="Schnellanfrage">
+      <form action={solar ? ANFRAGE_HREFS[bereich] : '/anfrage'} method="get" onSubmit={onSubmit} noValidate className="card-offset-lg p-4 shadow-[8px_8px_0_var(--color-sun)]! sm:p-6 md:shadow-[14px_14px_0_var(--color-sun)]! lg:p-7" aria-label="Schnellanfrage">
         {!solar && (
           <fieldset>
             <legend className="mb-3 flex items-center gap-2.5 text-base font-semibold text-ink">
@@ -210,6 +214,35 @@ export default function QuickRequest({ variant = 'hero', quelle, buttonText }: P
           ))}
         </ul>
         <p className="mt-2 text-sm text-zinc-500">
+          Wir vermitteln Ihre Anfrage an Partnerbetriebe. Mehr dazu im{' '}
+          <a href="/datenschutz" className="underline underline-offset-2 hover:text-brand">Datenschutz</a>.
+        </p>
+      </form>
+    );
+  }
+
+  // ── Schmal ────────────────────────────────────────────────────────────────
+  if (variant === 'schmal') {
+    return (
+      <form action={ANFRAGE_HREFS[bereich]} method="get" onSubmit={onSubmit} noValidate aria-label={buttonText ?? SUBMIT_LABEL.schmal}>
+        <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-3">
+          <div className="relative">
+            <label htmlFor={`${uid}-plz`} className="sr-only">Ihre Postleitzahl</label>
+            <input
+              {...plzInputProps}
+              placeholder="Ihre PLZ"
+              className={`h-13 w-full rounded-xl border-[1.5px] bg-white px-3.5 text-base text-ink placeholder:text-zinc-500 focus:outline-none focus:ring-3 ${plzValid ? 'pr-11' : ''} ${
+                plzError ? 'border-red-500 focus:ring-red-500/15' : 'border-zinc-300 focus:border-brand focus:ring-brand/15'
+              }`}
+            />
+            {plzCheck}
+          </div>
+          <button type="submit" className="btn-primary h-13 px-3! py-0! text-base">
+            {buttonText ?? SUBMIT_LABEL.schmal}
+          </button>
+        </div>
+        {errorNode}
+        <p className="mt-4 text-sm text-zinc-600">
           Wir vermitteln Ihre Anfrage an Partnerbetriebe. Mehr dazu im{' '}
           <a href="/datenschutz" className="underline underline-offset-2 hover:text-brand">Datenschutz</a>.
         </p>

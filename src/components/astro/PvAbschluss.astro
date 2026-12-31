@@ -1,6 +1,7 @@
 ---
-/** Abschluss der Photovoltaik-Unterseiten: PLZ-Feld wie im Hero. Überschrift kommt in den Slot. */
+/** Abschluss der Unterseiten: PLZ-Feld wie im Hero. Überschrift kommt in den Slot. */
 import QuickRequest from '../react/QuickRequest';
+import type { AnfrageKategorie } from '../../lib/analytics';
 
 interface Props {
   /** Herkunft für die Auswertung, siehe QuickRequest */
@@ -9,9 +10,11 @@ interface Props {
   zug?: boolean;
   /** Eigener Text für den Absende-Button */
   buttonText?: string;
+  bereich?: AnfrageKategorie;
 }
 
-const { quelle, zug = false, buttonText } = Astro.props;
+const { quelle, zug = false, buttonText, bereich = 'photovoltaik' } = Astro.props;
+const partner = bereich === 'energieberatung' ? 'Energieberater' : 'Fachbetriebe';
 ---
 
 <section class="overflow-hidden bg-brand px-6 py-16 md:py-20" aria-labelledby="abschluss-titel">
@@ -21,12 +24,12 @@ const { quelle, zug = false, buttonText } = Astro.props;
         <slot />
       </h2>
       <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-white sm:text-lg">
-        Mit Ihrer Postleitzahl geht es los. Wir vermitteln Ihre Anfrage an Fachbetriebe aus Ihrer
+        Mit Ihrer Postleitzahl geht es los. Wir vermitteln Ihre Anfrage an {partner} aus Ihrer
         Region, und Sie entscheiden in Ruhe.
       </p>
     </div>
     <div id="direkt-anfragen" class="mr-2 min-w-0 scroll-mt-24 lg:mr-3">
-      <QuickRequest variant="solar" quelle={quelle} buttonText={buttonText} client:visible />
+      <QuickRequest variant="solar" quelle={quelle} buttonText={buttonText} bereich={bereich} client:visible />
     </div>
   </div>
 </section>
