@@ -1,0 +1,156 @@
+---
+export const prerender = true;
+
+import Seite from '../../../components/astro/ratgeber/Seite.astro';
+import Block from '../../../components/astro/ratgeber/Block.astro';
+import Punkte from '../../../components/astro/ratgeber/Punkte.astro';
+import Tabelle from '../../../components/astro/ratgeber/Tabelle.astro';
+import Balken from '../../../components/astro/ratgeber/Balken.astro';
+import { Q } from '../../../lib/quellen';
+import bildHero from '../../../assets/solaranlage-dach-einfamilienhaus.webp';
+import bildSpeicher from '../../../assets/zaehlerschrank-wechselrichter-stromspeicher.webp';
+
+const fragen = [
+  {
+    question: 'Kann eine Solaranlage die Wärmepumpe im Winter versorgen?',
+    answer: 'Nur zu einem kleinen Teil. Im Winter scheint die Sonne am wenigsten, und Sie heizen am meisten. Den Rest liefert das Stromnetz. Auch ein Speicher ändert daran wenig, weil er Strom nur vom Tag für die Nacht aufhebt.',
+  },
+  {
+    question: 'Wie groß muss die Solaranlage für eine Wärmepumpe sein?',
+    answer: 'Als Richtwert gelten 10 bis 16 kWp für ein Einfamilienhaus mit vier Personen und Wärmepumpe. Ohne Wärmepumpe sind es 5 bis 10 kWp. Oft begrenzt das Dach die Größe.',
+  },
+  {
+    question: 'Lohnt sich ein Stromspeicher zur Wärmepumpe?',
+    answer: 'Er hebt den Anteil am eigenen Strom laut Verbraucherzentrale von etwa 20 bis 30 % auf rund 40 %. Er sollte ungefähr für eine Nacht reichen. Ein zu großer Speicher rechnet sich schlechter und altert schneller.',
+  },
+  {
+    question: 'Was sollte ich zuerst kaufen: Solaranlage oder Wärmepumpe?',
+    answer: 'Beides geht. Wer beides zusammen plant, kann die Solaranlage gleich so groß auslegen, dass sie zur Wärmepumpe passt.',
+  },
+];
+---
+
+<Seite
+  bereich="waermepumpe"
+  titel="Wärmepumpe mit Photovoltaik: Lohnt sich das?"
+  beschreibung="Wärmepumpe und Photovoltaik kombinieren: wie viel Solarstrom die Heizung nutzt, wie groß die Anlage sein sollte und was ein Speicher bringt."
+  pfad={[
+    { label: "So funktioniert's", href: '/waermepumpe/funktion' },
+    { label: 'Mit Photovoltaik', href: '/waermepumpe/funktion/photovoltaik' },
+  ]}
+  untertitel="Heizen mit Strom vom eigenen Dach."
+  einleitung="Solarstrom ist günstiger als Strom aus dem Netz. Hier steht, wie viel davon in der Heizung ankommt."
+  bild={bildHero}
+  bildAlt="Einfamilienhaus mit Solaranlage auf dem Dach"
+  themen={[
+    { id: 'lohnt-sich', label: 'Lohnt sich das?' },
+    { id: 'anteil', label: 'Anteil Solarstrom' },
+    { id: 'groesse', label: 'Größe der Anlage' },
+    { id: 'speicher', label: 'Speicher und Steuerung' },
+    { id: 'fragen', label: 'Häufige Fragen' },
+  ]}
+  quelle="waermepumpe-photovoltaik"
+  fragenTitel="Häufige Fragen zu Wärmepumpe mit Photovoltaik"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'Verbraucherzentrale Energieberatung', fuer: 'Winter, Speicher', href: Q.vzWpPv },
+    { name: 'Aroundhome', fuer: 'Größe der Anlage', href: Q.ahWpPv },
+  ]}
+  weiter={[
+    { href: '/photovoltaik/kosten', titel: 'Kosten einer Solaranlage', text: 'Preise mit und ohne Speicher.' },
+    { href: '/waermepumpe/kosten', titel: 'Kosten einer Wärmepumpe', text: 'Preise mit Einbau und Förderung.' },
+    { href: '/photovoltaik/funktion/stromspeicher', titel: 'Stromspeicher', text: 'Wie er funktioniert und wie groß er sein sollte.' },
+  ]}
+>
+  <Fragment slot="h1">Wärmepumpe mit <span class="mark-sun">Photovoltaik</span></Fragment>
+
+  <Block
+    id="lohnt-sich"
+    titel="Lohnt sich eine Wärmepumpe mit Photovoltaik?"
+    quellen={[
+      { name: 'Verbraucherzentrale', fuer: 'Preis für Solarstrom', href: Q.vzSpeicher },
+      { name: 'Verbraucherzentrale Energieberatung', fuer: 'Winter', href: Q.vzWpPv },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Ja, wenn das Dach passt: Eigener Solarstrom kostet etwa 10 bis 15&nbsp;Cent pro kWh, Strom aus dem Netz etwa das Zwei- bis
+        Dreifache.</strong> Jede Kilowattstunde vom Dach macht das Heizen also günstiger.
+      </p>
+      <p>
+        Ganz ohne Netz geht es nicht. Im Winter, wenn Sie am meisten heizen, liefert das Dach am wenigsten.
+      </p>
+    </Fragment>
+  </Block>
+
+  <Block
+    id="anteil"
+    titel="Wie viel Strom liefert die Solaranlage für Haus und Heizung?"
+    mint
+    quellen={[{ name: 'Verbraucherzentrale Energieberatung', fuer: 'Anteile, März 2026', href: Q.vzWpPv }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Etwa 20 bis 30&nbsp;% des Jahresbedarfs, mit Speicher rund 40&nbsp;%.</strong> Gemeint ist der Strom für Haushalt und
+        Wärmepumpe zusammen. In sehr gut gedämmten Häusern kann es mehr sein.
+      </p>
+    </Fragment>
+    <Balken
+      titel="Anteil des eigenen Solarstroms im Jahr"
+      max={100}
+      zeilen={[
+        { name: 'Ohne Speicher', bis: 25, wert: '20 – 30 %' },
+        { name: 'Mit Speicher', bis: 40, wert: 'ca. 40 %' },
+      ]}
+      text="Beim ersten Balken ist die Mitte der Spanne eingezeichnet."
+    />
+  </Block>
+
+  <Block
+    id="groesse"
+    titel="Wie groß sollte die Photovoltaikanlage für eine Wärmepumpe sein?"
+    quellen={[{ name: 'Aroundhome', fuer: 'Richtwerte für vier Personen, September 2026', href: Q.ahWpPv }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Als Richtwert gelten 10 bis 16&nbsp;kWp für ein Einfamilienhaus mit vier Personen.</strong> Für 16&nbsp;kWp braucht es etwa
+        70 bis 80&nbsp;m² Dach. Ist weniger Platz da, lohnt sich trotzdem eine kleinere Anlage.
+      </p>
+    </Fragment>
+    <Tabelle
+      titel="Richtwerte für die Größe"
+      kopf={['Haushalt', 'Solaranlage']}
+      zeilen={[
+        ['Nur Haushalt', '5 – 10 kWp'],
+        ['Mit Wärmepumpe', '10 – 16 kWp'],
+        ['Mit Wärmepumpe und E-Auto', '16 – 21 kWp'],
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="speicher"
+    titel="Wie nutzt die Wärmepumpe mehr Solarstrom?"
+    mint
+    bild={bildSpeicher}
+    bildAlt="Stromspeicher, Wechselrichter und Zählerschrank im Keller"
+    quellen={[{ name: 'Verbraucherzentrale Energieberatung', fuer: 'Steuerung, Speicher', href: Q.vzWpPv }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Mit einer Steuerung, die die Wärmepumpe dann laufen lässt, wenn die Sonne scheint.</strong> Überschüssiger Strom macht
+        dann zum Beispiel mittags das Wasser im Speicher warm.
+      </p>
+    </Fragment>
+    <Punkte
+      punkte={[
+        { titel: 'SG Ready', text: 'So heißt ein Anschluss an vielen Wärmepumpen, über den sie auf Solarstrom reagieren.' },
+        { titel: 'Energiemanager', text: 'Ein kleines Gerät verteilt den Strom: erst Haushalt, dann Wärmepumpe oder Batterie.' },
+        { titel: 'Passender Stromspeicher', text: 'Er sollte ungefähr eine Nacht abdecken.' },
+        { titel: 'Weniger Wärme verlieren', text: 'Ein besser gedämmtes Haus braucht weniger, und der Anteil vom Dach steigt.' },
+      ]}
+    />
+  </Block>
+
+  <Fragment slot="abschluss">Heizen mit Sonne: Was ist auf <span class="mark-sun">Ihrem Haus</span> möglich?</Fragment>
+</Seite>

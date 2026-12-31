@@ -1,0 +1,36 @@
+---
+/** Tabelle mit höchstens drei Spalten, damit sie am Handy ohne Wischen passt. */
+import { nb } from '../../../lib/ratgeber';
+
+interface Props {
+  /** Sprungmarke für das Inhaltsverzeichnis */
+  id?: string;
+  titel: string;
+  kopf: string[];
+  zeilen: string[][];
+  /** Zusatz unter dem Namen der Zeile, gleiche Reihenfolge wie `zeilen` */
+  info?: string[];
+}
+
+const { id, titel, kopf, zeilen, info } = Astro.props;
+---
+
+<table id={id} class="w-full scroll-mt-32 text-left xl:scroll-mt-24">
+  <caption class="mb-3 text-left text-lg font-bold text-ink">{titel}</caption>
+  <thead>
+    <tr class="border-b border-brand/30 align-bottom text-sm text-zinc-600">
+      {kopf.map((k, i) => <th scope="col" class:list={['pb-2 font-normal', i > 0 && 'pl-3 text-right']}>{k}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {zeilen.map((z, i) => (
+      <tr class="border-b border-brand/20 align-baseline last:border-0">
+        <th scope="row" class="py-3 pr-1 text-base font-bold max-[359px]:text-sm text-ink">
+          {nb(z[0])}
+          {info?.[i] && <span class="block text-sm font-normal leading-relaxed text-zinc-600">{nb(info[i])}</span>}
+        </th>
+        {z.slice(1).map((w) => <td class:list={['py-3 pl-3 text-right text-base max-[359px]:pl-2 max-[359px]:text-sm font-bold tabular-nums text-brand', kopf.length === 2 && 'min-[360px]:whitespace-nowrap']}>{nb(w)}</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>

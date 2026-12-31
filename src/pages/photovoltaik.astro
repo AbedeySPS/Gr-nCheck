@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import FAQ from '../components/react/FAQ';
+import Themenliste from '../components/astro/ratgeber/Themenliste.astro';
 import Icon from '../components/astro/Icon.astro';
 import pvBereich from '../assets/PV-Bereich.jpg';
 import pvKosten from '../assets/jakub-zerdzicki-heiYgqp0Tsk-unsplash.jpg';
@@ -351,6 +352,18 @@ const faqItems = [
         </div>
       </div>
     </section>
+
+    <!-- Unterseiten -->
+    <Themenliste
+      id="mehr-dazu"
+      titel="Was möchten Sie über Photovoltaik wissen?"
+      links={[
+        { href: '/photovoltaik/kosten', titel: 'Kosten & Preise', text: 'Was eine Solaranlage kostet und wann sie sich rechnet.' },
+        { href: '/photovoltaik/angebote', titel: 'Angebote finden', text: 'Woran Sie einen guten Anbieter erkennen.' },
+        { href: '/photovoltaik/funktion', titel: "So funktioniert's", text: 'Module, Wechselrichter, Speicher und Dach einfach erklärt.' },
+        { href: '/photovoltaik/funktion/stromspeicher', titel: 'Stromspeicher', text: 'Was er bringt und wie groß er sein sollte.' },
+      ]}
+    />
 
     <!-- Final CTA -->
     <section class="bg-brand px-6 py-20 md:py-24" aria-label="Jetzt anfragen">
