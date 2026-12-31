@@ -89,10 +89,11 @@ const FRAGEN: Record<Schritt, { frage: string; warum: string }> = {
 };
 
 const PERSONEN: Option<number>[] = [
-  { wert: 1800, titel: '1.800 kWh', info: '1 Person' },
-  { wert: 2700, titel: '2.700 kWh', info: '2 Personen' },
-  { wert: 3500, titel: '3.500 kWh', info: '3 Personen' },
-  { wert: 3800, titel: '3.800 kWh', info: '4 Personen' },
+  { wert: 1700, titel: '1.700 kWh', info: '1 Person' },
+  { wert: 2500, titel: '2.500 kWh', info: '2 Personen' },
+  { wert: 3300, titel: '3.300 kWh', info: '3 Personen' },
+  { wert: 4000, titel: '4.000 kWh', info: '4 Personen' },
+  { wert: 5000, titel: '5.000 kWh', info: '5 Personen' },
 ];
 
 const DACHARTEN: Option<Dachart>[] = [
@@ -198,7 +199,7 @@ function Auswahl<T extends string | number | boolean>({
             type="button"
             aria-pressed={aktiv}
             onClick={() => onWahl(option.wert)}
-            className={`flex min-h-16 w-full min-w-0 flex-col items-start rounded-xl border-2 p-4 text-left transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${option.bild ? 'justify-start' : 'justify-center'} ${
+            className={`flex min-h-16 w-full min-w-0 max-sm:last:odd:col-span-2 flex-col items-start rounded-xl border-2 p-4 text-left transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${option.bild ? 'justify-start' : 'justify-center'} ${
               aktiv ? 'border-brand bg-mint' : 'border-zinc-200 bg-white hover:border-brand/50 hover:bg-mint/50'
             }`}
           >
@@ -296,7 +297,7 @@ function VerbrauchFrage({ wert, onFertig }: { wert: number | null; onFertig: (kw
 
   return (
     <>
-      <Auswahl optionen={PERSONEN} gewaehlt={wert} onWahl={onFertig} label="Stromverbrauch nach Personen im Haushalt" />
+      <Auswahl optionen={PERSONEN} gewaehlt={wert} onWahl={onFertig} label="Stromverbrauch nach Personen im Haushalt" dreispaltig />
       <form
         noValidate
         onSubmit={(e) => {
@@ -476,7 +477,7 @@ function Ergebnis({ antworten, onNeu }: { antworten: Antworten; onNeu: () => voi
     () =>
       berechnePv({
         plz: antworten.plz,
-        haushaltKwh: antworten.verbrauch ?? 3500,
+        haushaltKwh: antworten.verbrauch ?? 3300,
         dachart,
         richtung,
         eAuto:
@@ -672,8 +673,8 @@ function Rechenweg({ ertragJeKwp }: { ertragJeKwp: number }) {
           </p>
           <p>
             <strong className="font-semibold text-ink">Verbrauch:</strong> Haushalt nach Personen (
-            <QuellenLink href={Q.adacStrom}>Stromspiegel</QuellenLink>). E-Auto mit {PV_ANNAHMEN.eAutoKwhJe100Km}&nbsp;kWh auf 100&nbsp;km, die Mitte
-            zwischen sparsamen und größeren Modellen (<QuellenLink href={Q.adacEAuto}>ADAC-Test</QuellenLink>), komplett zu Hause geladen.
+            <QuellenLink href={Q.adacRechner}>ADAC</QuellenLink>). E-Auto mit {PV_ANNAHMEN.eAutoKwhJe100Km}&nbsp;kWh auf 100&nbsp;km, die Mitte
+            zwischen Kleinwagen und Mittelklasse (<QuellenLink href={Q.adacRechner}>ADAC</QuellenLink>), komplett zu Hause geladen.
             Wärmepumpe pauschal mit {zahl(PV_ANNAHMEN.waermepumpeKwh)}&nbsp;kWh.
           </p>
           <p>

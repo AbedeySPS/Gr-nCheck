@@ -63,8 +63,8 @@ export const PV_ANNAHMEN = {
   einspeiseverguetung: 0.07,
   /** Pauschale für ein Einfamilienhaus */
   waermepumpeKwh: 6000,
-  /** Mitte zwischen Kleinwagen und Mittelklasse, mit Ladeverlusten (ADAC-Test, HTW Berlin) */
-  eAutoKwhJe100Km: 20,
+  /** Mitte zwischen Kleinwagen (17) und Mittelklasse (21), ADAC Solarrechner, 31.12.2026 */
+  eAutoKwhJe100Km: 19,
   kwp: 10,
   laufendeKosten: 300,
 } as const;
