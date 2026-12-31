@@ -27,6 +27,11 @@ interface ImportMetaEnv {
    * Geheim halten — nur serverseitig verwenden.
    */
   readonly GA4_API_SECRET?: string;
+  /**
+   * Öffentlicher Projekt-Schlüssel von PostHog (Format phc_…). Darf im Browser
+   * stehen, er erlaubt nur das Senden von Ereignissen. Ohne Wert kein PostHog.
+   */
+  readonly PUBLIC_POSTHOG_KEY?: string;
 }
 
 interface ImportMeta {

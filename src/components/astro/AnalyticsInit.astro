@@ -1,9 +1,9 @@
 ---
 // Clientseitige Tracking-Verdrahtung.
 //
-// Lädt selbst KEIN Analytics-Script — das übernimmt ausschließlich der
-// GTM-Container. Diese Datei erfasst nur Kampagnenparameter und übersetzt
-// Klicks in dataLayer-Events.
+// Google-Scripts lädt ausschließlich der GTM-Container. Diese Datei erfasst
+// Kampagnenparameter, übersetzt Klicks in dataLayer-Events und startet PostHog,
+// sobald eine Einwilligung vorliegt (src/lib/posthog.ts).
 //
 // Das Modul wird erst nach dem Laden (requestIdleCallback) dynamisch
 // importiert, damit es nicht Teil der kritischen Ladekette ist (LCP).
@@ -16,6 +16,12 @@
   // Sofort, nicht idle: Die URL-Parameter sind nur jetzt verfügbar.
   captureAttribution();
 
+  // Ohne Schlüssel (lokal, Vorschau) entfällt der Code komplett aus dem Build.
+  function syncBesucheranalyse() {
+    if (!import.meta.env.PUBLIC_POSTHOG_KEY) return;
+    import('../../lib/posthog').then(({ syncPosthog }) => syncPosthog());
+  }
+
   function bootAnalytics() {
     import('../../lib/analytics').then(({ pushDataLayer, DL_EVENTS, updateConsentMode, getConsentPrefs }) => {
       // Beim Seitenload: gespeicherten Consent an GTM/Google Ads melden.
@@ -23,9 +29,11 @@
       // Für Erstbesucher meldet der Cookie-Banner selbst und synchron —
       // dieser Aufruf deckt wiederkehrende Besucher ab.
       updateConsentMode(getConsentPrefs());
+      syncBesucheranalyse();
 
       window.addEventListener('gruencheck:consent-updated', () => {
         updateConsentMode(getConsentPrefs());
+        syncBesucheranalyse();
       });
 
       // ── Klick-Delegation ─────────────────────────────────────────────────

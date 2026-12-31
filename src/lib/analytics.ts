@@ -2,7 +2,7 @@
 // GrünCheck — Tracking-Schicht
 //
 // EINE Tag-Ebene: Der GTM-Container (GTM-W8LL2JF2) ist die einzige Quelle für
-// clientseitige Tags. Diese Datei pusht ausschließlich in den dataLayer —
+// Google-Tags im Browser (Ausnahme außerhalb von Google: src/lib/posthog.ts). Diese Datei pusht ausschließlich in den dataLayer —
 // sie lädt selbst KEIN gtag.js. Ein zweites Google-Tag neben GTM würde zu
 // doppelten Sitzungen und doppelt gezählten Events führen.
 //
@@ -12,6 +12,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 const CONSENT_KEY = 'gruencheck_cookie_consent';
+
+/**
+ * Stand des Einwilligungstextes, wird mit jeder Entscheidung gespeichert.
+ * 2 = Text nennt PostHog mit Statistiken, aber ohne Aufzeichnungen (Dezember 2026).
+ * Ältere Zustimmungen gelten weiter für Google, aber nicht für PostHog.
+ * Erhöhen, sobald ein Analysedienst oder die Aufzeichnung von Besuchen dazukommt.
+ */
+export const CONSENT_VERSION = 2;
 
 // ── GTM dataLayer ─────────────────────────────────────────────────────────────
 // WICHTIG: Keine personenbezogenen Daten (Name, E-Mail, Telefon, Straße, PLZ)
@@ -138,5 +146,24 @@ export function getConsentPrefs(): ConsentPrefs {
     };
   } catch {
     return { analytics: false, marketing: false };
+  }
+}
+
+/** PostHog darf nur laufen, wenn der Einwilligungstext es schon genannt hat. */
+export function hasPosthogConsent(): boolean {
+  return getConsentPrefs().analytics && !needsNewConsent();
+}
+
+/**
+ * Hat jemand der Analyse zugestimmt, bevor PostHog im Text stand? Dann fragt der
+ * Banner einmal neu. Wer abgelehnt hat, wird nicht noch einmal gefragt.
+ */
+export function needsNewConsent(): boolean {
+  if (!getConsentPrefs().analytics) return false;
+  try {
+    const version = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? 'null')?.version;
+    return !(typeof version === 'number' && version >= CONSENT_VERSION);
+  } catch {
+    return true;
   }
 }

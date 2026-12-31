@@ -57,7 +57,9 @@ const benefits: Benefit[] = [
             Ihr Ergebnis sehen Sie sofort, ohne Angabe von Kontaktdaten.
           </p>
         </div>
-        <SavingsCalculator showHeader={false} client:load />
+        <div data-eingaben>
+          <SavingsCalculator showHeader={false} client:load />
+        </div>
       </div>
     </section>
   </main>
