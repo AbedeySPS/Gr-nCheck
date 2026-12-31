@@ -58,6 +58,20 @@ const fragen = [
   bild={bildHero}
   bildAlt="Handwerker schließt eine Wärmepumpe neben einem Einfamilienhaus an"
   bildAusschnitt="object-[60%_50%]"
+  inhalt={[
+    { id: 'preise', label: 'Was kostet eine Wärmepumpe mit Einbau?', unter: [{ id: 'preis-luft-wasser', label: 'Woraus sich der Preis bei Luft-Wasser zusammensetzt' }] },
+    { id: 'foerderung', label: 'Wie viel Förderung gibt es für eine Wärmepumpe?', unter: [{ id: 'zuschuss', label: 'So hoch ist der Zuschuss im Einfamilienhaus höchstens' }] },
+    { id: 'versteckte-kosten', label: 'Welche Kosten fehlen oft im Angebot?' },
+    { id: 'stromkosten', label: 'Was kostet eine Wärmepumpe im Betrieb?', unter: [{ id: 'sparen', label: 'So viel können Sie im Jahr sparen' }] },
+    {
+      id: 'lohnt-sich',
+      label: 'Wann lohnt sich eine Wärmepumpe?',
+      unter: [
+        { id: 'altbau', label: 'Warum reichen 55 °C auch in vielen Altbauten?' },
+        { id: 'betrieb-guenstiger', label: 'Das macht den Betrieb günstiger' },
+      ],
+    },
+  ]}
   quelle="waermepumpe-kosten"
   fragenTitel="Häufige Fragen zu den Kosten einer Wärmepumpe"
   fragen={fragen}
@@ -95,6 +109,7 @@ const fragen = [
     </Fragment>
     <Karten karten={preise} />
     <Tabelle
+      id="preis-luft-wasser"
       titel="Woraus sich der Preis bei Luft-Wasser zusammensetzt"
       kopf={['Posten', 'Übliche Spanne']}
       zeilen={[
@@ -127,6 +142,7 @@ const fragen = [
       </p>
     </Fragment>
     <Tabelle
+      id="zuschuss"
       titel="So hoch ist der Zuschuss im Einfamilienhaus höchstens"
       kopf={['Zu versteuerndes Einkommen', 'Antrag bis 31.01.2027', 'Antrag ab 01.02.2027']}
       zeilen={[
@@ -191,7 +207,7 @@ const fragen = [
         Wärmepumpe braucht für dieselbe Wärme etwa 6.000&nbsp;kWh Strom. Eine Wartung kostet meist 150 bis 300&nbsp;€.
       </p>
     </Fragment>
-    <div>
+    <div id="sparen" class="scroll-mt-20 lg:scroll-mt-24">
       <h3 class="mb-4 text-xl font-extrabold text-ink">So viel können Sie im Jahr sparen</h3>
       <Karten
         spalten={2}
@@ -251,6 +267,7 @@ const fragen = [
       </p>
     </Fragment>
     <Punkte
+      id="altbau"
       titel="Warum reichen 55 °C auch in vielen Altbauten?"
       punkte={[
         { titel: 'Große Heizkörper', text: 'Früher wurden Heizkörper oft größer gewählt als nötig. Dieser Puffer hilft heute: Das Wasser muss nicht mehr so heiß sein.' },
@@ -260,6 +277,7 @@ const fragen = [
       ]}
     />
     <Punkte
+      id="betrieb-guenstiger"
       titel="Das macht den Betrieb günstiger"
       punkte={[
         { titel: 'Niedrige Heiztemperatur', text: 'Jedes Grad weniger spart rund 2 % Strom.' },

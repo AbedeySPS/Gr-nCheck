@@ -3,6 +3,8 @@
 import { nb } from '../../../lib/ratgeber';
 
 interface Props {
+  /** Sprungmarke für das Inhaltsverzeichnis */
+  id?: string;
   titel: string;
   kopf: string[];
   zeilen: string[][];
@@ -10,10 +12,10 @@ interface Props {
   info?: string[];
 }
 
-const { titel, kopf, zeilen, info } = Astro.props;
+const { id, titel, kopf, zeilen, info } = Astro.props;
 ---
 
-<table class="w-full text-left">
+<table id={id} class="w-full scroll-mt-20 text-left lg:scroll-mt-24">
   <caption class="mb-3 text-left text-lg font-bold text-ink">{titel}</caption>
   <thead>
     <tr class="border-b border-brand/30 align-bottom text-sm text-zinc-600">
