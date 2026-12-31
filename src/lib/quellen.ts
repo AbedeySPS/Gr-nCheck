@@ -38,6 +38,8 @@ export const Q = {
   vzRlp: 'https://www.verbraucherzentrale-rlp.de/pressemitteilungen/waermepumpenangebote-im-check-grosse-preisunterschiede-und-versteckte-kosten-bleiben-123787',
   vzRlpHeft: 'https://www.verbraucherzentrale-rlp.de/sites/default/files/2026-02/250428_bhp_vz_waermepumpen_26.pdf',
   vzMaschen: 'https://www.verbraucherzentrale.nrw/wissen/energie/erneuerbare-energien/verkaufsmaschen-bei-solaranlagen-und-waermepumpen-erkennen-122643',
+  vzWpStrom: `${VZ}/preise-tarife-anbieterwechsel/waermepumpenstrom-so-heizen-sie-guenstiger-mit-der-waermepumpe-13750`,
+  finanztipFragen: 'https://www.finanztip.de/daily/web/waermepumpe-geplant-diese-fragen-sollte-dein-anbieter-beantworten-koennen/',
   co2Angebote: `${CO2}/modernisieren-und-bauen/waermepumpe/planung-angebote-fuer-waermepumpen/`,
   ise: 'https://www.ise.fraunhofer.de/content/dam/ise/de/documents/presseinformationen/2025/3025_ISE_PI_Waermepumpen-heizen-auch-im-Altbau-klimafreundlich.pdf',
   iseBericht: 'https://www.ise.fraunhofer.de/content/dam/ise/de/documents/projekte/WP-QS_Schlussbericht.pdf',
