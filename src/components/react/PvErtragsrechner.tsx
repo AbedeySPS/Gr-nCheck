@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { pushDataLayer, DL_EVENTS } from '../../lib/analytics';
 import { ANFRAGE_HREFS } from '../../lib/constants';
-import { PLZ_PREFILL_KEY } from '../../lib/plz-prefill';
+import { merkePlzAusRechner } from '../../lib/plz-prefill';
 import { Q } from '../../lib/quellen';
 import {
   berechnePv,
@@ -14,10 +14,6 @@ import {
   type Richtung,
 } from '../../lib/pvErtrag';
 import Icon from './Icon';
-
-interface PvErtragsrechnerProps {
-  onBack: () => void;
-}
 
 interface Antworten {
   verbrauch: number | null;
@@ -64,7 +60,7 @@ const FRAGEN: Record<Schritt, { frage: string; warum: string }> = {
   },
   richtung: {
     frage: 'In welche Richtung zeigt Ihr Dach?',
-    warum: 'Nach Süden kommt am meisten Sonne an. Ost und West liefern etwas weniger, dafür mehr am Morgen oder am Abend.',
+    warum: 'Nach Süden kommt am meisten Sonne an. Osten und Westen liefern etwas weniger. Liegt Ihr Dach dazwischen, nehmen Sie die Richtung, die am nächsten kommt.',
   },
   plz: {
     frage: 'Wo steht Ihr Haus?',
@@ -97,19 +93,17 @@ const PERSONEN: Option<number>[] = [
 ];
 
 const DACHARTEN: Option<Dachart>[] = [
-  { wert: 'flachdach', titel: 'Flachdach', info: 'Module werden leicht aufgestellt', bild: <HausBild hoehe={0} /> },
-  { wert: 'flach', titel: 'Flacheres Dach', info: 'etwa 15 Grad', bild: <HausBild hoehe={6} /> },
-  { wert: 'normal', titel: 'Normales Dach', info: 'etwa 35 Grad', bild: <HausBild hoehe={14} /> },
-  { wert: 'steil', titel: 'Sehr steiles Dach', info: 'etwa 50 Grad', bild: <HausBild hoehe={24} /> },
+  { wert: 'flachdach', titel: 'Flachdach', info: 'Module werden leicht aufgestellt', bild: <HausBild winkel={0} /> },
+  { wert: 'flach', titel: 'Flacheres Dach', info: 'etwa 15 Grad', bild: <HausBild winkel={15} /> },
+  { wert: 'normal', titel: 'Normales Dach', info: 'etwa 35 Grad', bild: <HausBild winkel={35} /> },
+  { wert: 'steil', titel: 'Sehr steiles Dach', info: 'etwa 50 Grad', bild: <HausBild winkel={50} /> },
 ];
 
 const RICHTUNGEN: Option<Richtung>[] = [
-  { wert: 'sued', titel: 'Süden', bild: <Kompass grad={[180]} /> },
-  { wert: 'suedost-suedwest', titel: 'Südost oder Südwest', bild: <Kompass grad={[135, 225]} /> },
-  { wert: 'ost', titel: 'Osten', bild: <Kompass grad={[90]} /> },
-  { wert: 'west', titel: 'Westen', bild: <Kompass grad={[270]} /> },
-  { wert: 'ost-west', titel: 'Ost und West', info: 'Module auf beiden Seiten', bild: <Kompass grad={[90, 270]} /> },
-  { wert: 'nord', titel: 'Norden', bild: <Kompass grad={[0]} /> },
+  { wert: 'sued', titel: 'Süden', bild: <Kompass aktiv="S" /> },
+  { wert: 'nord', titel: 'Norden', bild: <Kompass aktiv="N" /> },
+  { wert: 'ost', titel: 'Osten', bild: <Kompass aktiv="O" /> },
+  { wert: 'west', titel: 'Westen', bild: <Kompass aktiv="W" /> },
 ];
 
 const KILOMETER: Option<number>[] = [
@@ -128,10 +122,8 @@ const ANLAGEN = [6, 8, 10, 12, 15];
 
 const RICHTUNG_TEXT: Record<Richtung, string> = {
   sued: 'nach Süden',
-  'suedost-suedwest': 'nach Südost oder Südwest',
   ost: 'nach Osten',
   west: 'nach Westen',
-  'ost-west': 'nach Osten und Westen',
   nord: 'nach Norden',
 };
 
@@ -145,31 +137,66 @@ const nurZiffern = (text: string, laenge: number) => text.replace(/\D/g, '').sli
 
 // ── Kleine Bilder ─────────────────────────────────────────────────────────────
 
-function HausBild({ hoehe }: { hoehe: number }) {
-  const traufe = 32;
+/** Haus von schräg vorn, die gemeinte Dachseite ist orange. Der Winkel des Dachs stimmt genau. */
+function HausBild({ winkel }: { winkel: number }) {
+  const h = Math.round(28 * Math.tan((winkel * Math.PI) / 180) * 10) / 10;
+  /** Punkt auf der linken Wand: u = 0 vorn, 1 hinten */
+  const wand = (u: number, y: number) => `${84 - 60 * u} ${y - 12 * u}`;
+  const fenster = (u: number) => `M${wand(u, 77)}L${wand(u + 0.22, 77)}L${wand(u + 0.22, 92)}L${wand(u, 92)}Z`;
   return (
-    <svg viewBox="0 0 60 56" className="h-14 w-auto text-brand" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      <path d={`M12 ${traufe}V52H48V${traufe}`} />
-      <path d={hoehe === 0 ? `M8 ${traufe}H52` : `M6 ${traufe + 2}L30 ${traufe - hoehe}L54 ${traufe + 2}`} />
-      <g className="text-sun" strokeWidth="3.5">
-        {hoehe === 0 ? (
-          <path d="M16 28L24 24M28 28L36 24M40 28L48 24" />
-        ) : (
-          <path d={`M12 ${traufe - 3 - hoehe * 0.2}L26 ${traufe - 3 - hoehe * 0.8}`} />
-        )}
-      </g>
+    <svg viewBox="17 17 130 98" className="w-full max-w-60 stroke-ink" fill="none" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+      <path className="fill-mint-strong" d={`M${wand(0, 66)}L${wand(1, 66)}L${wand(1, 112)}L${wand(0, 112)}Z`} />
+      <path className="fill-white" d={`M84 112V66L112 ${66 - h}L140 66V112Z`} />
+      <path className="fill-white" d={`${fenster(0.17)}${fenster(0.6)}M91 77H107V92H91Z`} />
+      <path d={`M99 77V92M${wand(0.28, 77)}L${wand(0.28, 92)}M${wand(0.71, 77)}L${wand(0.71, 92)}`} strokeWidth="1.5" />
+      <path className="fill-brand" d="M117 112V84H131V112Z" />
+      <circle className="fill-white" cx="121" cy="99" r="1.4" stroke="none" />
+      {winkel === 0 ? (
+        <path className="fill-sun" d="M82 66L22 54L82 54L142 66Z" strokeWidth="3" />
+      ) : (
+        <>
+          <path className="fill-sun" d={`M81 ${66 + (3 * h) / 28}L112 ${66 - h}L52 ${54 - h}L21 ${54 + (3 * h) / 28}Z`} strokeWidth="3" />
+          <path d={`M112 ${66 - h}L143 ${66 + (3 * h) / 28}`} strokeWidth="4" />
+        </>
+      )}
     </svg>
   );
 }
 
-function Kompass({ grad }: { grad: number[] }) {
+const HIMMEL = [
+  { name: 'N', grad: 0, x: 70, y: 13 },
+  { name: 'O', grad: 90, x: 127, y: 70 },
+  { name: 'S', grad: 180, x: 70, y: 127 },
+  { name: 'W', grad: 270, x: 13, y: 70 },
+] as const;
+
+/** Kompassrose mit Teilstrichen alle 15 Grad, die gemeinte Richtung ist orange */
+function Kompass({ aktiv }: { aktiv: (typeof HIMMEL)[number]['name'] }) {
   return (
-    <svg viewBox="0 0 48 48" className="h-12 w-12 text-brand" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <circle cx="24" cy="24" r="21" />
-      {grad.map((g) => (
-        <path key={g} d="M24 24V9M18.5 14.5L24 8L29.5 14.5" transform={`rotate(${g} 24 24)`} className="text-sun" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 140 140" className="w-full max-w-44" aria-hidden="true">
+      <circle cx="70" cy="70" r="46" className="fill-white stroke-ink" strokeWidth="2.5" />
+      {Array.from({ length: 24 }, (_, i) => (
+        <path key={i} d={i % 6 === 0 ? 'M70 24V32' : 'M70 24V29'} transform={`rotate(${i * 15} 70 70)`} className="stroke-ink" strokeWidth={i % 6 === 0 ? 2.5 : 1.2} />
       ))}
-      <circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none" />
+      {[45, 135, 225, 315].map((grad) => (
+        <path key={grad} d="M70 48L74.5 65.5L70 70L65.5 65.5Z" transform={`rotate(${grad} 70 70)`} className="fill-zinc-300" />
+      ))}
+      {HIMMEL.map(({ name, grad, x, y }) => {
+        const an = name === aktiv;
+        return (
+          <g key={name}>
+            <g transform={`rotate(${grad} 70 70)`}>
+              <path d={an ? 'M70 27L79 61L70 70Z' : 'M70 34L77 63L70 70Z'} className={an ? 'fill-sun-deep' : 'fill-zinc-500'} />
+              <path d={an ? 'M70 27L61 61L70 70Z' : 'M70 34L63 63L70 70Z'} className={an ? 'fill-sun' : 'fill-zinc-300'} />
+            </g>
+            {an && <circle cx={x} cy={y} r="12.5" className="fill-sun" />}
+            <text x={x} y={y} textAnchor="middle" dominantBaseline="central" className="fill-ink text-[17px] font-extrabold">
+              {name}
+            </text>
+          </g>
+        );
+      })}
+      <circle cx="70" cy="70" r="3.5" className="fill-ink" />
     </svg>
   );
 }
@@ -182,12 +209,15 @@ function Auswahl<T extends string | number | boolean>({
   onWahl,
   label,
   dreispaltig = false,
+  gross = false,
 }: {
   optionen: Option<T>[];
   gewaehlt: T | null;
   onWahl: (wert: T) => void;
   label: string;
   dreispaltig?: boolean;
+  /** Beschriftung unter dem Bild besonders groß */
+  gross?: boolean;
 }) {
   return (
     <div role="group" aria-label={label} className={`grid grid-cols-2 gap-3 ${dreispaltig ? 'sm:grid-cols-3' : ''}`}>
@@ -199,12 +229,12 @@ function Auswahl<T extends string | number | boolean>({
             type="button"
             aria-pressed={aktiv}
             onClick={() => onWahl(option.wert)}
-            className={`flex min-h-16 w-full min-w-0 max-sm:last:odd:col-span-2 flex-col items-start rounded-xl border-2 p-4 text-left transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${option.bild ? 'justify-start' : 'justify-center'} ${
+            className={`flex min-h-16 w-full min-w-0 max-sm:last:odd:col-span-2 flex-col rounded-xl border-2 transition-[background-color,border-color,transform] duration-150 active:scale-[0.98] ${option.bild ? 'items-center px-2.5 py-4 text-center sm:px-4' : 'items-start justify-center p-4 text-left'} ${
               aktiv ? 'border-brand bg-mint' : 'border-zinc-200 bg-white hover:border-brand/50 hover:bg-mint/50'
             }`}
           >
-            {option.bild && <span className="mb-3">{option.bild}</span>}
-            <span className={`text-base leading-tight font-semibold ${aktiv ? 'text-brand' : 'text-ink'}`}>{option.titel}</span>
+            {option.bild && <span className="mb-3 flex w-full justify-center">{option.bild}</span>}
+            <span className={`leading-tight ${gross ? 'text-2xl font-extrabold' : option.bild ? 'text-lg font-extrabold sm:text-xl' : 'text-base font-semibold'} ${aktiv ? 'text-brand' : 'text-ink'}`}>{option.titel}</span>
             {option.info && <span className="mt-1 text-sm leading-snug text-zinc-600">{option.info}</span>}
           </button>
         );
@@ -609,13 +639,7 @@ function Ergebnis({ antworten, onNeu }: { antworten: Antworten; onNeu: () => voi
           href={ANFRAGE_HREFS.photovoltaik}
           data-cta-quelle="rechner-pv"
           className="btn-primary mr-1 flex-1"
-          onClick={() => {
-            try {
-              window.sessionStorage.setItem(PLZ_PREFILL_KEY, antworten.plz);
-            } catch {
-              // Ohne Speicherzugriff trägt man die Postleitzahl im Formular ein
-            }
-          }}
+          onClick={() => merkePlzAusRechner(antworten.plz)}
         >
           Angebot für mein Dach anfragen
           <Icon name="arrow" className="h-4 w-4" strokeWidth={2.5} />
@@ -692,13 +716,14 @@ function Rechenweg({ ertragJeKwp }: { ertragJeKwp: number }) {
 
 // ── Ablauf ────────────────────────────────────────────────────────────────────
 
-export default function PvErtragsrechner({ onBack }: PvErtragsrechnerProps) {
+export default function PvErtragsrechner() {
   const [antworten, setAntworten] = useState<Antworten>(LEER);
   const [index, setIndex] = useState(0);
   const [fertig, setFertig] = useState(false);
   const oben = useRef<HTMLDivElement>(null);
   const frage = useRef<HTMLHeadingElement>(null);
   const ersterAufruf = useRef(true);
+  const gestartet = useRef(false);
 
   const schritte: Schritt[] = [
     'verbrauch',
@@ -720,10 +745,16 @@ export default function PvErtragsrechner({ onBack }: PvErtragsrechnerProps) {
     }
     frage.current?.focus({ preventScroll: true });
     const abstand = oben.current?.getBoundingClientRect().top ?? 0;
-    if (abstand < 80) oben.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // Am Handy rückt die Karte nach oben, damit die Bilder ganz zu sehen sind
+    const zuTief = window.innerWidth < 1024 && abstand > 140;
+    if (abstand < 80 || zuTief) oben.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, [index, fertig]);
 
   function antwort(neu: Partial<Antworten>) {
+    if (!gestartet.current) {
+      gestartet.current = true;
+      pushDataLayer(DL_EVENTS.RECHNER_START, { rechner_typ: 'pv' });
+    }
     setAntworten((alt) => ({ ...alt, ...neu }));
     if (schritt === 'speicher') {
       pushDataLayer(DL_EVENTS.RECHNER_COMPLETE, { rechner_typ: 'pv' });
@@ -733,10 +764,6 @@ export default function PvErtragsrechner({ onBack }: PvErtragsrechnerProps) {
     }
   }
 
-  function zurueck() {
-    if (index === 0) onBack();
-    else setIndex((i) => i - 1);
-  }
 
   if (fertig) {
     return (
@@ -760,8 +787,9 @@ export default function PvErtragsrechner({ onBack }: PvErtragsrechnerProps) {
       <div className="mb-3 flex min-h-11 items-center justify-between gap-4">
         <button
           type="button"
-          onClick={zurueck}
-          className="-ml-2 flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-base font-medium text-zinc-600 transition-colors hover:text-brand"
+          onClick={() => setIndex((i) => i - 1)}
+          disabled={index === 0}
+          className="-ml-2 flex disabled:invisible min-h-11 items-center gap-1.5 rounded-lg px-2 text-base font-medium text-zinc-600 transition-colors hover:text-brand"
         >
           <Icon name="arrow" className="h-4 w-4 rotate-180" strokeWidth={2.5} />
           Zurück
@@ -796,7 +824,7 @@ export default function PvErtragsrechner({ onBack }: PvErtragsrechnerProps) {
           <Auswahl optionen={DACHARTEN} gewaehlt={antworten.dachart} onWahl={(dachart) => antwort({ dachart })} label={fragetext} />
         )}
         {schritt === 'richtung' && (
-          <Auswahl optionen={RICHTUNGEN} gewaehlt={antworten.richtung} onWahl={(richtung) => antwort({ richtung })} label={fragetext} dreispaltig />
+          <Auswahl optionen={RICHTUNGEN} gewaehlt={antworten.richtung} onWahl={(richtung) => antwort({ richtung })} label={fragetext} gross />
         )}
         {schritt === 'plz' && <PlzFrage wert={antworten.plz} onFertig={(plz) => antwort({ plz })} />}
         {schritt === 'eauto' && (

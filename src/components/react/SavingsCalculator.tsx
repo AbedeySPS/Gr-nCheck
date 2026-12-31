@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { pushDataLayer, DL_EVENTS } from '../../lib/analytics';
 import Icon from './Icon';
-import PvErtragsrechner from './PvErtragsrechner';
 import {
   HEAT_PUMP_STEPS,
   CONSUMPTION_OPTIONS,
@@ -15,7 +14,7 @@ import {
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-type CalculatorView = 'selector' | 'pv' | 'heatpump';
+type CalculatorView = 'selector' | 'heatpump';
 type SelectorLayout = 'grid' | 'stacked';
 
 interface SavingsCalculatorProps {
@@ -481,7 +480,6 @@ type CalculatorType = Exclude<CalculatorView, 'selector'>;
 
 /** Query-Parameter `?rechner=` → Rechner-Ansicht (Links von der Startseite). */
 function viewFromQuery(param: string | null): CalculatorType | null {
-  if (param === 'pv') return 'pv';
   if (param === 'waermepumpe') return 'heatpump';
   return null;
 }
@@ -498,7 +496,7 @@ export default function SavingsCalculator({
     setView(type);
   }
 
-  // Direkteinstieg über /rechner?rechner=pv bzw. ?rechner=waermepumpe.
+  // Direkteinstieg über /rechner?rechner=waermepumpe. Der Rechner für Solar hat eine eigene Seite.
   // Erst nach dem Mounten lesen, damit Server- und Client-Markup beim
   // Hydrieren übereinstimmen.
   useEffect(() => {
@@ -535,7 +533,7 @@ export default function SavingsCalculator({
               title="Wie viel Stromkosten spare ich mir?"
               description="Ermitteln Sie, wie viel Stromkosten Sie mit einer PV-Anlage einsparen können."
               buttonLabel="Solar-Einsparrechner"
-              onSelect={() => startCalculator('pv')}
+              onSelect={() => window.location.assign('/photovoltaik/rechner')}
             />
             <SelectorCard
               icon={<Icon name="heatpump" className="h-8 w-8" />}
@@ -545,15 +543,6 @@ export default function SavingsCalculator({
               buttonLabel="Wärmepumpe-Einsparrechner"
               onSelect={() => startCalculator('heatpump')}
             />
-          </div>
-        </div>
-      )}
-
-      {/* PV Calculator Card */}
-      {view === 'pv' && (
-        <div key="pv" className={calculatorWrapperClass}>
-          <div className="card-offset-lg p-6 sm:p-8 md:p-10">
-            <PvErtragsrechner onBack={() => setView('selector')} />
           </div>
         </div>
       )}

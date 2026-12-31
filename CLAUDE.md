@@ -115,6 +115,7 @@ Seiten — siehe lokale `TODO.md`.
 | Energieberatung: Förderungen | `src/pages/energieberatung/foerderung.astro` | 🟡 Entwurf |
 | Energieberatung: So funktioniert's | `src/pages/energieberatung/funktion/index.astro` | 🟡 Entwurf |
 | … Sanierungsfahrplan | `src/pages/energieberatung/funktion/sanierungsfahrplan.astro` | 🟡 Entwurf |
+| Photovoltaik: Einsparrechner | `src/pages/photovoltaik/rechner.astro` | 🟡 Entwurf |
 | Einsparrechner | `src/pages/rechner.astro` | ✅ live |
 | Anfrage (Auswahl) | `src/pages/anfrage.astro` | ✅ live |
 | Anfrage Photovoltaik | `src/pages/anfrage-photovoltaik.astro` | ✅ live |

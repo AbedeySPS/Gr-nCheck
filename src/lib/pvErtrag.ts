@@ -11,7 +11,7 @@
  */
 
 export type Dachart = 'flachdach' | 'flach' | 'normal' | 'steil';
-export type Richtung = 'sued' | 'suedost-suedwest' | 'ost' | 'west' | 'ost-west' | 'nord';
+export type Richtung = 'sued' | 'ost' | 'west' | 'nord';
 export type Ladetage = '1-2' | '3-4';
 
 export interface PvEingaben {
@@ -74,9 +74,9 @@ export const PV_STAND = '31.12.2026';
 
 /** Ertrag gegenüber einem Süddach mit 35 Grad. Mittelwerte aus mehreren Quellen, gerundet. */
 const DACH_FAKTOR: Record<Exclude<Dachart, 'flachdach'>, Record<Richtung, number>> = {
-  flach: { sued: 0.95, 'suedost-suedwest': 0.92, ost: 0.85, west: 0.85, 'ost-west': 0.85, nord: 0.75 },
-  normal: { sued: 1, 'suedost-suedwest': 0.95, ost: 0.8, west: 0.8, 'ost-west': 0.8, nord: 0.55 },
-  steil: { sued: 0.98, 'suedost-suedwest': 0.9, ost: 0.73, west: 0.73, 'ost-west': 0.73, nord: 0.4 },
+  flach: { sued: 0.95, ost: 0.85, west: 0.85, nord: 0.75 },
+  normal: { sued: 1, ost: 0.8, west: 0.8, nord: 0.55 },
+  steil: { sued: 0.98, ost: 0.73, west: 0.73, nord: 0.4 },
 };
 
 /** Flachdach: Module leicht aufgestellt, Mitte zwischen Süd (95 %) und Ost-West (85 %) */
@@ -85,14 +85,7 @@ const FLACHDACH_FAKTOR = 0.9;
 const NEIGUNG: Record<Dachart, number> = { flachdach: 12, flach: 15, normal: 35, steil: 50 };
 
 /** Abweichung von Süden in Grad, nach Westen positiv */
-const AZIMUT: Record<Richtung, number[]> = {
-  sued: [0],
-  'suedost-suedwest': [-45, 45],
-  ost: [-90],
-  west: [90],
-  'ost-west': [-90, 90],
-  nord: [180],
-};
+const AZIMUT: Record<Richtung, number> = { sued: 0, ost: -90, west: 90, nord: 180 };
 
 export function dachFaktor(dachart: Dachart, richtung: Richtung): number {
   return dachart === 'flachdach' ? FLACHDACH_FAKTOR : DACH_FAKTOR[dachart][richtung];
@@ -296,7 +289,7 @@ export function berechnePv(e: PvEingaben): PvErgebnis {
 
   const erzeugung = erzeugungsProfil(
     NEIGUNG[e.dachart],
-    e.dachart === 'flachdach' ? [-90, 0, 90] : AZIMUT[e.richtung]
+    e.dachart === 'flachdach' ? [-90, 0, 90] : [AZIMUT[e.richtung]]
   );
   // Erst das Haus, dann die Wärmepumpe, dann das Auto, zuletzt der Speicher
   const lasten = [
