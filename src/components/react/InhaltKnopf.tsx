@@ -8,8 +8,15 @@ interface Eintrag {
   unter: { id: string; label: string }[];
 }
 
-/** Unterkante des Knopfs mit etwas Luft: Hero und Formular müssen darüber bzw. darunter liegen */
+/** Der erste Abschnitt muss so weit oben sein, damit der Knopf nicht über dem Text davor liegt */
+const ANFANG = 100;
+/** Unterkante des Knopfs mit etwas Luft: das Formular am Ende muss darunter liegen */
 const UNTERKANTE = 124;
+
+/** So weit muss man in eine Richtung scrollen, bis der Knopf ein- oder ausfährt */
+const WEG = 24;
+/** Nach dem ersten Erscheinen bleibt er so lange ganz sichtbar; die Überschrift ist dann noch darunter */
+const WEG_ANFANG = 36;
 
 const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
@@ -34,6 +41,10 @@ function leseSeite(): Eintrag[] {
  * In der Liste steht jeder Abschnitt mit `id` und h2. Unterpunkte brauchen `id` und `data-inhalt`,
  * entweder an der Überschrift oder am Block darum.
  *
+ * Beim Runterscrollen zieht er sich bis auf das Symbol in den Seitenrand zurück, damit er keinen Text verdeckt.
+ * Beim Hochscrollen, Überfahren mit der Maus oder mit der Tastatur kommt er wieder ganz heraus.
+ * Ist neben dem Text genug Platz (große Bildschirme), bleibt er immer ganz sichtbar.
+ *
  * Er erscheint erst nach dem Hero und verschwindet beim letzten Abschnitt (Anfrage),
  * damit er nie über einem Formular am Ende liegt.
  */
@@ -41,6 +52,7 @@ export default function InhaltKnopf() {
   const [eintraege, setEintraege] = useState<Eintrag[]>([]);
   const [offen, setOffen] = useState(false);
   const [sichtbar, setSichtbar] = useState(false);
+  const [schmal, setSchmal] = useState(false);
   const [aktiv, setAktiv] = useState('');
   const wurzel = useRef<HTMLElement>(null);
   const knopf = useRef<HTMLButtonElement>(null);
@@ -56,15 +68,47 @@ export default function InhaltKnopf() {
     const erstes = ziele[0];
     const ende = document.querySelector('main > section:last-of-type');
     let frame = 0;
+    let warSichtbar = false;
+    let letztes = window.scrollY;
+    /** Scrollposition, ab der er ein- bzw. wieder ausfährt */
+    let grenze = 0;
+    let eingefahren = false;
+
+    const passtDaneben = () => {
+      const breite = (knopf.current?.offsetWidth ?? 0) + 8;
+      return ziele.every((z) => (z.matches('section') ? z.firstElementChild ?? z : z).getBoundingClientRect().left >= breite);
+    };
 
     const messen = () => {
       frame = 0;
       const hoehe = window.innerHeight;
-      const nachHero = !!erstes && erstes.getBoundingClientRect().top < UNTERKANTE;
+      const nachHero = !!erstes && erstes.getBoundingClientRect().top < ANFANG;
       const vorFormular = !ende || ende.getBoundingClientRect().top > UNTERKANTE;
       const zeigen = nachHero && vorFormular;
       setSichtbar(zeigen);
       if (!zeigen) setOffen(false);
+
+      const y = window.scrollY;
+      if (zeigen && !warSichtbar) {
+        eingefahren = false;
+        grenze = y + WEG_ANFANG;
+      } else if (eingefahren) {
+        if (y > letztes) grenze = Math.max(grenze, y - WEG);
+        if (y < grenze) {
+          eingefahren = false;
+          grenze = y + WEG;
+        }
+      } else {
+        if (y < letztes) grenze = Math.min(grenze, y + WEG);
+        if (y > grenze) {
+          eingefahren = true;
+          grenze = y - WEG;
+        }
+      }
+      letztes = y;
+      warSichtbar = zeigen;
+      setSchmal(eingefahren && !passtDaneben());
+
       setAktiv([...ziele].reverse().find((z) => z.getBoundingClientRect().top < hoehe * 0.3)?.id ?? erstes?.id ?? '');
     };
     const planen = () => {
@@ -132,10 +176,12 @@ export default function InhaltKnopf() {
         onClick={() => setOffen((o) => !o)}
         aria-expanded={offen}
         aria-controls="inhalt-liste"
-        className="relative flex h-10 items-center gap-2 rounded-r-full border-2 border-l-0 border-brand bg-white pl-3 pr-4 text-[0.9375rem] font-bold text-brand shadow-[3px_3px_0_var(--color-signal)] transition-colors duration-150 before:absolute before:-inset-y-1 before:inset-x-0 hover:bg-mint"
+        className={`relative flex h-10 items-center gap-2 rounded-r-full border-2 border-l-0 border-brand bg-white pl-4 pr-1 text-[0.9375rem] font-bold text-brand transition-[translate,box-shadow,background-color] duration-200 ease-snappy before:absolute before:-inset-y-1 before:left-0 before:-right-4 hover:translate-x-0 hover:bg-mint focus-visible:translate-x-0 motion-reduce:transition-none ${
+          schmal && !offen ? '-translate-x-[calc(100%-1.375rem)] shadow-[0_3px_0_var(--color-signal)]' : 'shadow-[3px_3px_0_var(--color-signal)]'
+        }`}
       >
-        <Icon name={offen ? 'close' : 'list'} className="h-5 w-5" strokeWidth={2.5} />
         Inhalt
+        <Icon name={offen ? 'close' : 'list'} className="h-4 w-4" strokeWidth={3} />
       </button>
 
       <div
