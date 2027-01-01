@@ -1,28 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 
-export interface InhaltEintrag {
+interface Eintrag {
   /** id des Abschnitts auf der Seite */
   id: string;
   label: string;
-  unter?: { id: string; label: string }[];
+  unter: { id: string; label: string }[];
 }
 
-interface Props {
-  eintraege: InhaltEintrag[];
+/** Unterkante des Knopfs mit etwas Luft: Hero und Formular müssen darüber bzw. darunter liegen */
+const UNTERKANTE = 124;
+
+const text = (el: Element | null) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+/** Liest das Verzeichnis aus der Seite, so passt es immer zu den Überschriften */
+function leseSeite(): Eintrag[] {
+  return [...document.querySelectorAll<HTMLElement>('main section[id]')]
+    .map((s) => ({
+      id: s.id,
+      label: text(s.querySelector('h2')),
+      unter: [...s.querySelectorAll<HTMLElement>('[id][data-inhalt]')].map((u) => ({
+        id: u.id,
+        label: text(u.querySelector('h3, caption') ?? u),
+      })),
+    }))
+    .filter((e) => e.label !== '');
 }
 
 /**
  * Knopf „Inhalt“, der als Lasche links unter der Kopfzeile mitläuft. Er öffnet eine Liste mit allen Fragen der Seite,
  * ein Tippen springt dorthin. Die Frage, bei der man gerade ist, ist hervorgehoben.
  *
- * Er erscheint erst nach dem Hero und verschwindet beim Formular am Ende,
- * damit er nie über einer Anfrage liegt.
+ * In der Liste steht jeder Abschnitt mit `id` und h2. Unterpunkte brauchen `id` und `data-inhalt`,
+ * entweder an der Überschrift oder am Block darum.
+ *
+ * Er erscheint erst nach dem Hero und verschwindet beim letzten Abschnitt (Anfrage),
+ * damit er nie über einem Formular am Ende liegt.
  */
-/** Unterkante des Knopfs mit etwas Luft: Hero und Formular müssen darüber bzw. darunter liegen */
-const UNTERKANTE = 124;
-
-export default function InhaltKnopf({ eintraege }: Props) {
+export default function InhaltKnopf() {
+  const [eintraege, setEintraege] = useState<Eintrag[]>([]);
   const [offen, setOffen] = useState(false);
   const [sichtbar, setSichtbar] = useState(false);
   const [aktiv, setAktiv] = useState('');
@@ -31,12 +47,14 @@ export default function InhaltKnopf({ eintraege }: Props) {
   const liste = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ziele = eintraege
-      .flatMap((e) => [e.id, ...(e.unter ?? []).map((u) => u.id)])
+    const gelesen = leseSeite();
+    setEintraege(gelesen);
+    const ziele = gelesen
+      .flatMap((e) => [e.id, ...e.unter.map((u) => u.id)])
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     const erstes = ziele[0];
-    const ende = document.getElementById('direkt-anfragen')?.closest('section');
+    const ende = document.querySelector('main > section:last-of-type');
     let frame = 0;
 
     const messen = () => {
@@ -61,7 +79,7 @@ export default function InhaltKnopf({ eintraege }: Props) {
       window.removeEventListener('scroll', planen);
       window.removeEventListener('resize', planen);
     };
-  }, [eintraege]);
+  }, []);
 
   useEffect(() => {
     if (!offen) return;
@@ -133,7 +151,7 @@ export default function InhaltKnopf({ eintraege }: Props) {
             {eintraege.map((e) => (
               <li key={e.id}>
                 {link(e.id, e.label, true)}
-                {e.unter && (
+                {e.unter.length > 0 && (
                   <ul>
                     {e.unter.map((u) => (
                       <li key={u.id}>{link(u.id, u.label, false)}</li>

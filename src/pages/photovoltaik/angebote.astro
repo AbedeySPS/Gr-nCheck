@@ -9,6 +9,7 @@ export const prerender = true;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/astro/Header.astro';
 import Footer from '../../components/astro/Footer.astro';
+import InhaltKnopf from '../../components/react/InhaltKnopf';
 import { Image, Picture } from 'astro:assets';
 import AiLabel from '../../components/astro/AiLabel.astro';
 import Icon from '../../components/astro/Icon.astro';
@@ -301,7 +302,7 @@ const karte = 'rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px
 
         <div class="mt-12 grid gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:gap-12">
           <div>
-            <h3 class="mb-2 text-lg font-bold text-ink">Der Handwerker meldet sich nicht?</h3>
+            <h3 id="keine-antwort" data-inhalt class="scroll-mt-32 mb-2 text-lg font-bold text-ink xl:scroll-mt-24">Der Handwerker meldet sich nicht?</h3>
             <p class="text-base leading-relaxed text-zinc-700">
               Damit sind Sie nicht allein. In einer Umfrage der ADAC Zuhause Versicherung sagten{' '}
               <strong class="font-semibold text-ink">60&nbsp;%</strong>, dass Handwerker schwer zu bekommen sind.{' '}
@@ -379,7 +380,7 @@ const karte = 'rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px
         </div>
 
         <div class="mt-14">
-          <h3 class="mb-2 text-lg font-bold text-ink">Regionaler Handwerker oder überregionaler Anbieter?</h3>
+          <h3 id="regional" data-inhalt class="scroll-mt-32 mb-2 text-lg font-bold text-ink xl:scroll-mt-24">Regionaler Handwerker oder überregionaler Anbieter?</h3>
           <p class="max-w-[62ch] text-base leading-relaxed text-zinc-700">
             Beide haben Vorteile. Ein regionaler Handwerker ist nah und persönlich, ein überregionaler Anbieter
             übernimmt meist die ganze Organisation. Holen Sie am besten von beiden ein Angebot ein.
@@ -446,7 +447,7 @@ const karte = 'rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px
             <AiLabel />
           </div>
           <div>
-            <h3 class="mb-4 text-lg font-bold text-ink">Was gehört zu einem guten Photovoltaik-Angebot?</h3>
+            <h3 id="gutes-angebot" data-inhalt class="scroll-mt-32 mb-4 text-lg font-bold text-ink xl:scroll-mt-24">Was gehört zu einem guten Photovoltaik-Angebot?</h3>
             <ul class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               {checkliste.map((c) => (
                 <li class="flex items-start gap-2.5">
@@ -462,7 +463,7 @@ const karte = 'rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px
         </div>
 
         <div class="mt-14">
-          <h3 class="mb-2 text-lg font-bold text-ink">Was kostet eine PV-Anlage mit Speicher?</h3>
+          <h3 id="preis" data-inhalt class="scroll-mt-32 mb-2 text-lg font-bold text-ink xl:scroll-mt-24">Was kostet eine PV-Anlage mit Speicher?</h3>
           <p class="max-w-[62ch] text-base leading-relaxed text-zinc-700">
             Eine Anlage mit 10&nbsp;kWp und 10&nbsp;kWh Speicher kostet nach diesen Durchschnittspreisen rund{' '}
             <strong class="font-semibold text-ink">18.200&nbsp;€</strong>: 14.100&nbsp;€ für die Solaranlage und 4.100&nbsp;€ für
@@ -596,6 +597,8 @@ const karte = 'rounded-[1.25rem] border border-zinc-200 bg-white p-5 shadow-[8px
       Sie wissen jetzt, worauf es ankommt. Fehlen noch <span class="mark-sun">Ihre Angebote</span>.
     </PvAbschluss>
   </main>
+
+  <InhaltKnopf client:idle />
 
   <Footer />
 </BaseLayout>

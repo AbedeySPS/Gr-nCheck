@@ -58,20 +58,6 @@ const fragen = [
   bild={bildHero}
   bildAlt="Handwerker schließt eine Wärmepumpe neben einem Einfamilienhaus an"
   bildAusschnitt="object-[60%_50%]"
-  inhalt={[
-    { id: 'preise', label: 'Was kostet eine Wärmepumpe mit Einbau?', unter: [{ id: 'preis-luft-wasser', label: 'Woraus sich der Preis bei Luft-Wasser zusammensetzt' }] },
-    { id: 'foerderung', label: 'Wie viel Förderung gibt es für eine Wärmepumpe?', unter: [{ id: 'zuschuss', label: 'So hoch ist der Zuschuss im Einfamilienhaus höchstens' }] },
-    { id: 'versteckte-kosten', label: 'Welche Kosten fehlen oft im Angebot?' },
-    { id: 'stromkosten', label: 'Was kostet eine Wärmepumpe im Betrieb?', unter: [{ id: 'sparen', label: 'So viel können Sie im Jahr sparen' }] },
-    {
-      id: 'lohnt-sich',
-      label: 'Wann lohnt sich eine Wärmepumpe?',
-      unter: [
-        { id: 'altbau', label: 'Warum reichen 55 °C auch in vielen Altbauten?' },
-        { id: 'betrieb-guenstiger', label: 'Das macht den Betrieb günstiger' },
-      ],
-    },
-  ]}
   quelle="waermepumpe-kosten"
   fragenTitel="Häufige Fragen zu den Kosten einer Wärmepumpe"
   fragen={fragen}
@@ -207,7 +193,7 @@ const fragen = [
         Wärmepumpe braucht für dieselbe Wärme etwa 6.000&nbsp;kWh Strom. Eine Wartung kostet meist 150 bis 300&nbsp;€.
       </p>
     </Fragment>
-    <div id="sparen" class="scroll-mt-32 xl:scroll-mt-24">
+    <div id="sparen" data-inhalt class="scroll-mt-32 xl:scroll-mt-24">
       <h3 class="mb-4 text-xl font-extrabold text-ink">So viel können Sie im Jahr sparen</h3>
       <Karten
         spalten={2}
