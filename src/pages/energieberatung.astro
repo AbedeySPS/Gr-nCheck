@@ -8,7 +8,6 @@ import AiLabel from '../components/astro/AiLabel.astro';
 import Footer from '../components/astro/Footer.astro';
 import InhaltKnopf from '../components/react/InhaltKnopf';
 import FAQ from '../components/react/FAQ';
-import Themenliste from '../components/astro/ratgeber/Themenliste.astro';
 import Icon from '../components/astro/Icon.astro';
 import energieberatungBringt from '../assets/energieberatung-bringt.png';
 import energieberatungKosten from '../assets/energieberatung-kosten.png';
@@ -388,18 +387,6 @@ const leistungen = [
         </div>
       </div>
     </section>
-
-    <!-- Unterseiten -->
-    <Themenliste
-      id="mehr-dazu"
-      titel="Was möchten Sie über die Energieberatung wissen?"
-      links={[
-        { href: '/energieberatung/vorteile', titel: 'Vorteile', text: 'Was eine Beratung bringt und was sie kostet.' },
-        { href: '/energieberatung/foerderung', titel: 'Förderungen', text: 'Welche Zuschüsse es gibt und wo Sie sie beantragen.' },
-        { href: '/energieberatung/funktion', titel: "So funktioniert's", text: 'Vom ersten Termin bis zum fertigen Bericht.' },
-        { href: '/energieberatung/funktion/sanierungsfahrplan', titel: 'Sanierungsfahrplan', text: 'Was drinsteht und wofür er gut ist.' },
-      ]}
-    />
 
     <!-- Final CTA -->
     <section class="bg-brand px-6 py-20 md:py-24" aria-label="Jetzt anfragen">
