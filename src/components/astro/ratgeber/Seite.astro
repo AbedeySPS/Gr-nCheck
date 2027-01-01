@@ -21,7 +21,7 @@ import HeroAnfrage from './HeroAnfrage.astro';
 import Quellen from './Quellen.astro';
 import QuickRequest from '../../react/QuickRequest';
 import FAQ from '../../react/FAQ';
-import InhaltKnopf, { type InhaltEintrag } from '../../react/InhaltKnopf';
+import InhaltKnopf from '../../react/InhaltKnopf';
 import { SITE } from '../../../lib/constants';
 import type { AnfrageKategorie } from '../../../lib/analytics';
 import { BEREICHE, GEPRUEFT, nb, type Link, type Quelle } from '../../../lib/ratgeber';
@@ -47,8 +47,6 @@ interface Props {
   motiv?: string;
   /** Sprungmarken im Hero, nur bei `lesen` */
   themen?: { id: string; label: string }[];
-  /** Fragen der Seite für den mitlaufenden Knopf „Inhalt“, die häufigen Fragen kommen von selbst dazu */
-  inhalt?: InhaltEintrag[];
   /** Kennung für die Auswertung, siehe QuickRequest */
   quelle: string;
   buttonText?: string;
@@ -60,7 +58,7 @@ interface Props {
 
 const {
   bereich, variante = 'lesen', titel, beschreibung, pfad, untertitel, einleitung, bild, bildAlt = '',
-  bildAusschnitt = 'object-center', ki = true, motiv = '', themen = [], inhalt = [], quelle, buttonText, fragenTitel, fragen, fragenQuellen, weiter,
+  bildAusschnitt = 'object-center', ki = true, motiv = '', themen = [], quelle, buttonText, fragenTitel, fragen, fragenQuellen, weiter,
 } = Astro.props;
 
 const b = BEREICHE[bereich];
@@ -217,7 +215,7 @@ const faq = fragen.map((f) => ({ question: f.question, answer: nb(f.answer) }));
     </PvAbschluss>
   </main>
 
-  {inhalt.length > 0 && <InhaltKnopf eintraege={[...inhalt, { id: 'fragen', label: fragenTitel }]} client:idle />}
+  <InhaltKnopf client:idle />
 
   <Footer />
 </BaseLayout>

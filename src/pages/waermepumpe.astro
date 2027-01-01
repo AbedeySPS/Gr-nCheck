@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
+import InhaltKnopf from '../components/react/InhaltKnopf';
 import FAQ from '../components/react/FAQ';
 import Icon from '../components/astro/Icon.astro';
 import waermepumpeVergleich from '../assets/waermepumpe-vergleich.jpg';
@@ -102,7 +103,7 @@ const types = [
     </section>
 
     <!-- Intro -->
-    <section class="bg-white px-6 py-20 md:py-24">
+    <section id="vergleich" class="scroll-mt-14 bg-white px-6 py-20 md:py-24 lg:scroll-mt-16">
       <div class="mx-auto max-w-7xl">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div class="reveal">
@@ -149,7 +150,7 @@ const types = [
     </section>
 
     <!-- Typen -->
-    <section class="bg-mint px-6 py-20 md:py-24">
+    <section id="arten" class="scroll-mt-14 bg-mint px-6 py-20 md:py-24 lg:scroll-mt-16">
       <div class="mx-auto max-w-7xl">
         <div class="reveal mb-12 max-w-3xl">
           <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand">Wärmepumpentypen</p>
@@ -181,7 +182,7 @@ const types = [
     </section>
 
     <!-- Kosten -->
-    <section class="bg-white px-6 py-20 md:py-24">
+    <section id="kosten" class="scroll-mt-14 bg-white px-6 py-20 md:py-24 lg:scroll-mt-16">
       <div class="mx-auto max-w-7xl">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div class="reveal order-2 pr-2 pb-2 md:pr-3.5 md:pb-3.5 lg:order-1">
@@ -224,7 +225,7 @@ const types = [
     </section>
 
     <!-- Ablauf -->
-    <section class="bg-brand px-6 py-20 md:py-24">
+    <section id="ablauf" class="scroll-mt-14 bg-brand px-6 py-20 md:py-24 lg:scroll-mt-16">
       <div class="mx-auto max-w-7xl">
         <div class="reveal mb-12 max-w-3xl">
           <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-mint-strong">Ablauf</p>
@@ -263,7 +264,7 @@ const types = [
     </section>
 
     <!-- Förderung -->
-    <section class="bg-mint px-6 py-20 md:py-24">
+    <section id="foerderung" class="scroll-mt-14 bg-mint px-6 py-20 md:py-24 lg:scroll-mt-16">
       <div class="mx-auto max-w-7xl">
         <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div class="reveal">
@@ -318,7 +319,7 @@ const types = [
     </section>
 
     <!-- FAQ -->
-    <section class="bg-white px-6 py-20 md:py-24">
+    <section id="fragen" class="scroll-mt-14 bg-white px-6 py-20 md:py-24 lg:scroll-mt-16">
       <div class="mx-auto max-w-7xl">
         <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[2fr_3fr] lg:gap-20">
           <div class="reveal lg:sticky lg:top-28">
@@ -378,6 +379,8 @@ const types = [
     </section>
 
   </main>
+
+  <InhaltKnopf client:idle />
 
   <Footer />
 </BaseLayout>
