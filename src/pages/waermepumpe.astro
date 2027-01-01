@@ -7,6 +7,7 @@ import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import InhaltKnopf from '../components/react/InhaltKnopf';
 import FAQ from '../components/react/FAQ';
+import Themenliste from '../components/astro/ratgeber/Themenliste.astro';
 import Icon from '../components/astro/Icon.astro';
 import waermepumpeVergleich from '../assets/waermepumpe-vergleich.jpg';
 import waermepumpeKosten from '../assets/waermepumpe-kosten.jpg';
@@ -344,6 +345,18 @@ const types = [
         </div>
       </div>
     </section>
+
+    <!-- Unterseiten -->
+    <Themenliste
+      id="mehr-dazu"
+      titel="Was möchten Sie über Wärmepumpen wissen?"
+      links={[
+        { href: '/waermepumpe/kosten', titel: 'Kosten & Preise', text: 'Was eine Wärmepumpe mit Einbau und Förderung kostet.' },
+        { href: '/waermepumpe/angebote', titel: 'Angebote finden', text: 'Woran Sie ein gutes Angebot erkennen.' },
+        { href: '/waermepumpe/funktion', titel: "So funktioniert's", text: 'Wie aus kalter Luft Wärme für Ihr Haus wird.' },
+        { href: '/waermepumpe/funktion/altbau', titel: 'Wärmepumpe im Altbau', text: 'Mit einfachem Test für Ihr Haus.' },
+      ]}
+    />
 
     <!-- Final CTA -->
     <section class="bg-brand px-6 py-20 md:py-24" aria-label="Jetzt anfragen">

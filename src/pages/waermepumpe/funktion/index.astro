@@ -1,0 +1,172 @@
+---
+export const prerender = true;
+
+import Seite from '../../../components/astro/ratgeber/Seite.astro';
+import Block from '../../../components/astro/ratgeber/Block.astro';
+import Karten from '../../../components/astro/ratgeber/Karten.astro';
+import Tabelle from '../../../components/astro/ratgeber/Tabelle.astro';
+import Balken from '../../../components/astro/ratgeber/Balken.astro';
+import Kreislauf from '../../../components/astro/ratgeber/Kreislauf.astro';
+import Themenliste from '../../../components/astro/ratgeber/Themenliste.astro';
+import { Q } from '../../../lib/quellen';
+import bildHero from '../../../assets/startseite-waermepumpe-service-bg.webp';
+
+const fragen = [
+  {
+    question: 'Funktioniert eine Wärmepumpe auch bei Minusgraden?',
+    answer: 'Ja. Auch kalte Luft enthält noch Wärme. An sehr kalten Tagen kann ein elektrischer Heizstab helfen. In der Fraunhofer-Messung an 77 Anlagen machte er nur 1,3 % des Stroms aus.',
+  },
+  {
+    question: 'Kann eine Wärmepumpe auch das Warmwasser machen?',
+    answer: 'Ja. Sie heizt einen Warmwasserspeicher auf. Es gibt auch kleine Wärmepumpen, die nur das Warmwasser übernehmen.',
+  },
+  {
+    question: 'Wie lange hält eine Wärmepumpe?',
+    answer: 'Luft-Wasser-Wärmepumpen halten etwa 15 bis 20 Jahre, Erdwärme- und Grundwasserpumpen etwa 20 bis 25 Jahre.',
+  },
+  {
+    question: 'Brauche ich eine Fußbodenheizung?',
+    answer: 'Nein. Es geht auch mit Heizkörpern, wenn sie groß genug sind. Fußbodenheizung ist günstig, weil sie mit weniger warmem Wasser auskommt.',
+  },
+  {
+    question: 'Darf ich weiter mit Gas oder Öl heizen?',
+    answer: 'Ja. Seit Juli 2026 ist die Vorgabe von 65 % erneuerbarer Energie für neue Heizungen entfallen. Bei neuen Gas- und Ölheizungen muss ab 2029 nach und nach ein Teil des Brennstoffs klimafreundlich sein, am Anfang 10 %.',
+  },
+];
+---
+
+<Seite
+  bereich="waermepumpe"
+  titel="Wie funktioniert eine Wärmepumpe? Einfach"
+  beschreibung="Wie funktioniert eine Wärmepumpe? Einfach erklärt: wie aus kalter Luft Wärme wird, was der Kompressor macht und welche Arten es gibt. Mit Schaubild."
+  pfad={[{ label: "So funktioniert's", href: '/waermepumpe/funktion' }]}
+  untertitel="Aus 1 kWh Strom werden 3 bis 5 kWh Wärme."
+  einleitung="Eine Wärmepumpe arbeitet wie ein Kühlschrank, nur andersherum. Hier steht, was dabei passiert."
+  bild={bildHero}
+  bildAlt="Außeneinheit einer Wärmepumpe neben der Terrasse eines Einfamilienhauses"
+  bildAusschnitt="object-[30%_70%]"
+  themen={[
+    { id: 'funktion', label: 'Funktion' },
+    { id: 'waerme', label: 'Wie Wärme entsteht' },
+    { id: 'arten', label: 'Arten' },
+    { id: 'themen', label: 'Alle Themen' },
+    { id: 'fragen', label: 'Häufige Fragen' },
+  ]}
+  quelle="waermepumpe-funktion"
+  fragenTitel="Häufige Fragen zur Wärmepumpe"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'Fraunhofer ISE', fuer: 'Heizstab', href: Q.ise },
+    { name: 'Verbraucherzentrale', fuer: 'Warmwasser, Heizkörper', href: Q.vzWp },
+    { name: 'EnBW', fuer: 'Lebensdauer', href: Q.enbwLebensdauer },
+    { name: 'ADAC', fuer: 'Gas und Öl', href: Q.adacGesetz },
+  ]}
+  weiter={[
+    { href: '/waermepumpe/kosten', titel: 'Kosten & Preise', text: 'Was eine Wärmepumpe mit Einbau kostet und was der Staat dazugibt.' },
+    { href: '/waermepumpe/angebote', titel: 'Angebote finden', text: 'Woran Sie einen guten Betrieb und ein gutes Angebot erkennen.' },
+    { href: '/photovoltaik/funktion', titel: 'So funktioniert Photovoltaik', text: 'Wie aus Sonne Strom für Ihr Haus wird.' },
+  ]}
+>
+  <Fragment slot="h1">So funktioniert eine <span class="mark-sun">Wärmepumpe</span></Fragment>
+
+  <Block
+    id="funktion"
+    titel="Wie funktioniert eine Wärmepumpe?"
+    quellen={[
+      { name: 'Bosch', fuer: 'Kreislauf, Kühlschrank', href: Q.boschFunktion },
+      { name: 'Verbraucherzentrale', fuer: 'Funktion', href: Q.vzWp },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Eine Wärmepumpe holt Wärme aus der Luft, der Erde oder dem Grundwasser und macht sie warm genug zum Heizen.</strong> Dafür
+        braucht sie Strom. Sie arbeitet wie ein Kühlschrank, nur andersherum: Der Kühlschrank holt Wärme aus seinem Inneren und gibt sie
+        an die Küche ab. Die Wärmepumpe holt Wärme von draußen und gibt sie an Ihre Heizung ab.
+      </p>
+    </Fragment>
+    <Kreislauf />
+    <Karten
+      nummeriert
+      spalten={4}
+      karten={[
+        { titel: 'Verdampfen', text: 'Ein flüssiges Kältemittel nimmt die Wärme von draußen auf und wird zu Gas.' },
+        { titel: 'Verdichten', text: 'Der Kompressor presst das Gas zusammen. Dabei wird es richtig heiß.' },
+        { titel: 'Abgeben', text: 'Das heiße Gas wärmt das Wasser der Heizung und wird dabei wieder flüssig.' },
+        { titel: 'Entspannen', text: 'Ein Ventil senkt den Druck. Das Mittel kühlt ab, und alles beginnt von vorn.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="waerme"
+    titel="Wie wird aus kalter Luft Wärme?"
+    mint
+    quellen={[
+      { name: 'Verbraucherzentrale Energieberatung', fuer: 'Wärme aus kalter Luft', href: Q.vzLuft },
+      { name: 'Bosch', fuer: '75 % Umweltwärme, 25 % Strom', href: Q.boschHeizung },
+      { name: 'Verbraucherzentrale', fuer: '3 bis 5 kWh Wärme', href: Q.vzWp },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Das Kältemittel verdampft schon bei sehr niedrigen Temperaturen, deshalb kann es auch kalter Luft noch Wärme
+        entziehen.</strong> Heiß wird es erst durch den Druck. Das kennen Sie von der Fahrradpumpe: Drückt man Luft zusammen, wird sie warm.
+      </p>
+      <p>
+        Der größte Teil der Wärme kommt also aus der Umwelt und kostet nichts. Aus 1&nbsp;kWh Strom werden so 3 bis 5&nbsp;kWh Wärme.
+      </p>
+    </Fragment>
+    <Balken
+      titel="Woher die Wärme kommt"
+      max={100}
+      zeilen={[
+        { name: 'Aus der Umwelt', bis: 75, wert: 'ca. 75 %' },
+        { name: 'Aus Strom', bis: 25, wert: 'ca. 25 %' },
+      ]}
+      text="Das entspricht 4 kWh Wärme aus 1 kWh Strom. Wie viel es wirklich ist, hängt vom Haus und vom Gerät ab."
+    />
+  </Block>
+
+  <Block
+    id="arten"
+    titel="Welche Arten von Wärmepumpen gibt es?"
+    quellen={[
+      { name: 'ADAC', fuer: 'Preise, Grundwasser', href: Q.adacWp },
+      { name: 'Fraunhofer ISE', fuer: 'Jahresarbeitszahl Luft und Erde', href: Q.ise },
+      { name: 'Verbraucherzentrale', fuer: 'Brunnen, Genehmigung', href: Q.vzWp },
+      { name: 'Bosch', fuer: 'Temperatur im Boden', href: Q.boschFunktion },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Die drei wichtigsten Arten holen die Wärme aus der Luft, aus der Erde oder aus dem Grundwasser.</strong> Am häufigsten ist
+        die Luft-Wasser-Wärmepumpe, weil sie ohne Bohrung auskommt. In Erde und Grundwasser sind es das ganze Jahr etwa 8 bis
+        12&nbsp;°C, deshalb brauchen diese Anlagen im Winter weniger Strom.
+      </p>
+    </Fragment>
+    <Tabelle
+      titel="Die drei Arten im Vergleich"
+      kopf={['Art', 'Wärme aus 1 kWh Strom', 'Preis mit Einbau']}
+      zeilen={[
+        ['Luft-Wasser', 'ca. 3,4 kWh', '24.000 – 44.000 €'],
+        ['Erdwärme', 'ca. 4,3 kWh', '22.000 – 50.000 €'],
+        ['Grundwasser', '3,8 – 4,8 kWh', '28.000 – 50.000 €'],
+      ]}
+      info={['Kein Eingriff in den Garten', 'Leitungen im Garten oder Bohrung', 'Zwei Brunnen und eine Genehmigung nötig']}
+    />
+  </Block>
+
+  <Themenliste
+    id="themen"
+    titel="Was möchten Sie genauer wissen?"
+    links={[
+      { href: '/waermepumpe/funktion/luft-wasser-waermepumpe', titel: 'Luft-Wasser-Wärmepumpe', text: 'Die häufigste Art: Aufbau, Platz, Lautstärke.' },
+      { href: '/waermepumpe/funktion/kompressor', titel: 'Kompressor', text: 'Das Herz der Wärmepumpe und wie lange es hält.' },
+      { href: '/waermepumpe/funktion/stromverbrauch', titel: 'Stromverbrauch', text: 'Wie viel Strom im Jahr nötig ist und wie es weniger wird.' },
+      { href: '/waermepumpe/funktion/altbau', titel: 'Wärmepumpe im Altbau', text: 'Ein einfacher Test zeigt, ob Ihr Haus passt.' },
+      { href: '/waermepumpe/funktion/photovoltaik', titel: 'Wärmepumpe mit Photovoltaik', text: 'Wie viel Solarstrom die Heizung nutzen kann.' },
+    ]}
+  />
+
+  <Fragment slot="abschluss">So funktioniert sie. Und welche passt zu <span class="mark-sun">Ihrem Haus</span>?</Fragment>
+</Seite>

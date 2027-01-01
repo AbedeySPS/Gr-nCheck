@@ -1,0 +1,273 @@
+---
+/** Alle Sätze nur zusammen mit der Quelle ändern. Nächste feste Termine: 01.02.2027 und 01.08.2027 (KfW 458). */
+export const prerender = true;
+
+import Seite from '../../components/astro/ratgeber/Seite.astro';
+import Block from '../../components/astro/ratgeber/Block.astro';
+import Karten from '../../components/astro/ratgeber/Karten.astro';
+import Punkte from '../../components/astro/ratgeber/Punkte.astro';
+import Tabelle from '../../components/astro/ratgeber/Tabelle.astro';
+import Hinweis from '../../components/astro/ratgeber/Hinweis.astro';
+import { Q } from '../../lib/quellen';
+import bildHero from '../../assets/energieberatung-bringt.png';
+
+const fragen = [
+  {
+    question: 'Welche Förderung gibt es 2027 für eine Sanierung?',
+    answer: 'Für neue Heizungen gibt es bis zu 80 % Zuschuss von der KfW, für Dämmung, Fenster und Türen 15 bis 20 % vom BAFA. Für eine Komplettsanierung vergibt die KfW Kredite bis 150.000 € je Wohnung. Wer keinen Zuschuss nutzt, kann 15 % der Kosten von der Steuer abziehen.',
+  },
+  {
+    question: 'Kann ich mehrere Förderungen kombinieren?',
+    answer: 'Für verschiedene Maßnahmen ja, zum Beispiel KfW für die Heizung und BAFA für das Dach. Für dieselbe Maßnahme geht entweder Zuschuss oder Steuerbonus. Geld von Land oder Stadt kann dazukommen, bei der Heizung bis insgesamt 60 % der Kosten.',
+  },
+  {
+    question: 'Wann muss ich den Antrag stellen?',
+    answer: 'In der Regel vor dem Beginn. Bei der KfW und beim BAFA muss der Antrag gestellt sein, bevor die Arbeiten starten. Nur beim Steuerbonus reicht die Steuererklärung danach.',
+  },
+  {
+    question: 'Brauche ich für die Förderung einen Energieberater?',
+    answer: 'Für Dämmung, Fenster und Türen brauchen Sie einen Energieeffizienz-Experten aus der Liste des Bundes. Beim Heizungstausch kann auch der Fachbetrieb die nötige Bestätigung ausstellen.',
+  },
+  {
+    question: 'Gibt es Förderung für eine Solaranlage?',
+    answer: 'Einen direkten Zuschuss vom Bund gibt es nicht. Dafür fällt bei Anlagen bis 30 kWp in der Regel keine Mehrwertsteuer an, und die KfW bietet einen Kredit. Mehr dazu steht auf unserer Seite zu den Kosten einer Solaranlage.',
+  },
+];
+---
+
+<Seite
+  bereich="energieberatung"
+  variante="anfrage"
+  titel="Förderung Sanierung 2027: Zuschüsse im Überblick"
+  beschreibung="Welche Förderungen gibt es 2027 fürs Haus? Zuschüsse für Heizung, Dämmung, Fenster und Energieberatung: wie viel, für wen und wo beantragen."
+  pfad={[{ label: 'Förderungen', href: '/energieberatung/foerderung' }]}
+  untertitel="Bis zu 80 % für die Heizung, bis zu 20 % für die Dämmung."
+  einleitung="Hier sehen Sie, welche Zuschüsse es gibt, wie hoch sie sind und wo Sie den Antrag stellen."
+  bild={bildHero}
+  bildAlt="Energieberater erklärt einem Ehepaar am Tisch die Ergebnisse, vor ihnen liegt eine Wärmebildkamera"
+  bildAusschnitt="object-[30%_40%]"
+  quelle="energieberatung-foerderung"
+  buttonText="Förderung mit Berater klären"
+  fragenTitel="Häufige Fragen zur Förderung"
+  fragen={fragen}
+  fragenQuellen={[
+    { name: 'KfW', fuer: 'Heizung, Kombination', href: Q.kfw458 },
+    { name: 'co2online', fuer: 'BAFA', href: Q.co2Bafa },
+    { name: 'ADAC', fuer: 'Komplettsanierung', href: Q.adacSanierung },
+    { name: 'C.A.R.M.E.N. e.V.', fuer: 'Steuer', href: Q.carmenSteuer },
+    { name: 'Verbraucherzentrale NRW', fuer: 'Reihenfolge, Experten', href: Q.vzNrwFoerderung },
+  ]}
+  weiter={[
+    { href: '/waermepumpe/kosten', titel: 'Kosten einer Wärmepumpe', text: 'Was nach Abzug der Förderung übrig bleibt.' },
+    { href: '/photovoltaik/kosten', titel: 'Kosten einer Solaranlage', text: 'Preise, Steuer und Kredit für Photovoltaik.' },
+    { href: '/energieberatung/vorteile', titel: 'Was eine Beratung bringt', text: 'Und wann Sie damit mehr Zuschuss bekommen.' },
+  ]}
+>
+  <Fragment slot="h1">Welche <span class="mark-sun">Förderung</span> gibt es für Ihr Haus?</Fragment>
+
+  <Block
+    id="ueberblick"
+    titel="Welche Förderungen gibt es 2027?"
+    quellen={[
+      { name: 'KfW', fuer: 'Heizung', href: Q.kfw458 },
+      { name: 'co2online', fuer: 'BAFA', href: Q.co2Bafa },
+      { name: 'ADAC', fuer: 'Komplettsanierung', href: Q.adacSanierung },
+      { name: 'C.A.R.M.E.N. e.V.', fuer: 'Beratung', href: Q.carmenEbw },
+      { name: 'C.A.R.M.E.N. e.V.', fuer: 'Steuer', href: Q.carmenSteuer },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Der Bund fördert Heizung, Dämmung, Fenster, Energieberatung und komplette Sanierungen.</strong> Das Geld kommt
+        von zwei Stellen: von der KfW und vom BAFA, dem Bundesamt für Wirtschaft und Ausfuhrkontrolle.
+      </p>
+    </Fragment>
+    <Tabelle
+      titel="Alles auf einen Blick (Einfamilienhaus)"
+      kopf={['Wofür', 'Wie viel', 'Wo']}
+      zeilen={[
+        ['Neue Heizung', '30 – 80 %', 'KfW'],
+        ['Dämmung, Fenster, Türen', '15 – 20 %', 'BAFA'],
+        ['Beratung', 'bis 650 €', 'BAFA'],
+        ['Ganzes Haus', 'bis 150.000 €', 'KfW'],
+        ['Steuerbonus', '15 %', 'Finanzamt'],
+      ]}
+      info={[
+        'Zuschuss, zum Beispiel für eine Wärmepumpe',
+        'Zuschuss, auch für Lüftung und das Einstellen der Heizung',
+        '50 % Zuschuss für den Sanierungsfahrplan',
+        'Günstiger Kredit, ein Teil wird erlassen',
+        'Höchstens 30.000 €, statt eines Zuschusses und verteilt auf drei Jahre',
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="heizung"
+    titel="Wie viel Zuschuss gibt es für eine neue Heizung?"
+    mint
+    quellen={[
+      { name: 'KfW, Merkblatt 458', fuer: 'Sätze, Termine, Voraussetzungen', href: Q.kfw458 },
+      { name: 'Energieberatung Niedersachsen', fuer: 'geplante Änderung 2027', href: Q.kfw2027 },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Zwischen 30 und 80&nbsp;%, gerechnet auf höchstens 28.000&nbsp;€ bei einem Einfamilienhaus.</strong> Jeder Eigentümer
+        bekommt 30&nbsp;%. Wer selbst im Haus wohnt, kann zwei Boni dazubekommen.
+      </p>
+    </Fragment>
+    <Karten
+      karten={[
+        { wert: '30 %', titel: 'Für alle Eigentümer', text: 'Auch wenn Sie das Haus vermieten.' },
+        { wert: '+ 16 %', titel: 'Alte Heizung raus', text: 'Zum Beispiel für den Tausch einer laufenden Ölheizung oder einer mindestens 20 Jahre alten Gasheizung.' },
+        { wert: '+ 10 bis 40 %', titel: 'Je nach Einkommen', text: '40 % bis 30.000 €, 30 % bis 40.000 € und 10 % bis 50.000 € zu versteuerndem Einkommen im Jahr.' },
+      ]}
+    />
+    <p class="max-w-[62ch] text-base leading-relaxed text-zinc-700">
+      Zusammen sind höchstens 70&nbsp;% möglich, bei einem Einkommen bis 30.000&nbsp;€ höchstens 80&nbsp;%. Lebt ein minderjähriges
+      Kind im Haushalt, steigen die Einkommensgrenzen um 10.000&nbsp;€.
+    </p>
+    <Tabelle
+      titel="So sinkt der Bonus für die alte Heizung"
+      kopf={['Antrag ab', 'Bonus', 'Höchste Kosten']}
+      zeilen={[
+        ['jetzt', '16 %', '28.000 €'],
+        ['1. Februar 2027', '12 %', '27.250 €'],
+        ['1. August 2027', '8 %', '26.500 €'],
+        ['1. Februar 2028', '4 %', '25.750 €'],
+        ['1. August 2028', '0 %', '25.000 €'],
+      ]}
+    />
+    <Hinweis titel="Geplante Änderung bei Wärmepumpen" weiss>
+      <p>
+        Im Laufe des Jahres 2027 soll es die vollen 30&nbsp;% nur noch für Wärmepumpen aus der EU geben, für andere 15&nbsp;%. Wann genau
+        das beginnt, steht noch nicht fest.
+      </p>
+    </Hinweis>
+  </Block>
+
+  <Block
+    id="daemmung"
+    titel="Was gibt es für Dämmung, Fenster und Türen?"
+    quellen={[{ name: 'co2online', fuer: 'BAFA-Sätze seit 21. Juli 2026', href: Q.co2Bafa }]}
+    hinweis="Eigene Beispielrechnung."
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Das BAFA zahlt 15&nbsp;% auf Kosten bis 30.000&nbsp;€ im Jahr, also höchstens 4.500&nbsp;€.</strong> Mit einem{' '}
+        <a href="/energieberatung/funktion/sanierungsfahrplan">Sanierungsfahrplan</a> zählen bis zu 60.000&nbsp;€. Für den Teil über
+        30.000&nbsp;€ gibt es dann 20&nbsp;%, zusammen höchstens 10.500&nbsp;€.
+      </p>
+      <p>
+        Für ein Fachbüro, das die Arbeiten plant und begleitet, übernimmt das BAFA zusätzlich die Hälfte, höchstens 2.500&nbsp;€.
+      </p>
+    </Fragment>
+    <Punkte
+      titel="Das wird mit 15 % gefördert"
+      punkte={[
+        { titel: 'Dach und Fassade', text: 'Dämmung von Dach, Außenwänden, Keller- und Geschossdecken.' },
+        { titel: 'Fenster und Haustüren', text: 'Wenn sie die geforderten Dämmwerte erreichen.' },
+        { titel: 'Lüftungsanlage', text: 'Zum Beispiel mit Wärmerückgewinnung.' },
+        { titel: 'Heizung einstellen', text: 'Zum Beispiel der hydraulische Abgleich, damit alle Räume gleichmäßig warm werden.' },
+      ]}
+    />
+  </Block>
+
+  <Block
+    id="beratung"
+    titel="Wie wird die Energieberatung gefördert?"
+    mint
+    quellen={[{ name: 'C.A.R.M.E.N. e.V.', fuer: 'neue Richtlinie ab 2027', href: Q.carmenEbw }]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Das BAFA übernimmt die Hälfte der Kosten, höchstens 650&nbsp;€ bei Ein- und Zweifamilienhäusern.</strong> In Häusern ab
+        drei Wohnungen sind es höchstens 850&nbsp;€. Für 2027 gilt eine neue Richtlinie, die Beträge bleiben gleich.
+      </p>
+      <p>
+        Den Antrag können Sie ab dem 4.&nbsp;Januar 2027 stellen. Wichtig ist die Reihenfolge: erst der Antrag, dann der Auftrag an den
+        Berater. Mieter bekommen diesen Zuschuss nicht.
+      </p>
+    </Fragment>
+  </Block>
+
+  <Block
+    id="komplett"
+    titel="Was gibt es für eine Komplettsanierung oder über die Steuer?"
+    quellen={[
+      { name: 'ADAC', fuer: 'KfW 261, Oktober 2026', href: Q.adacSanierung },
+      { name: 'C.A.R.M.E.N. e.V.', fuer: 'Steuerbonus ab 2027', href: Q.carmenSteuer },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Wer das ganze Haus auf einen Effizienzhaus-Standard bringt, bekommt von der KfW einen Kredit. Wer lieber ohne Antrag
+        saniert, kann den Steuerbonus nutzen.</strong>
+      </p>
+    </Fragment>
+    <Karten
+      spalten={2}
+      karten={[
+        { wert: 'bis 150.000 €', titel: 'Kredit der KfW (Programm 261)', text: 'Je Wohnung. Je nach Standard müssen Sie bis zu 15 % davon nicht zurückzahlen, das sind höchstens 22.500 €. Mit Boni sind es bis zu 40 %.' },
+        { wert: '15 %', titel: 'Steuerbonus', text: 'Ab 2027 bekommen Sie drei Jahre lang je 5 % der Kosten von der Steuer zurück, höchstens 30.000 €. Das gilt nur für Ihr selbst bewohntes Haus. Bisher waren es 20 %.' },
+      ]}
+    />
+    <Hinweis titel="Entweder oder">
+      <p>Für dieselbe Maßnahme gibt es entweder den Zuschuss oder den Steuerbonus, nicht beides.</p>
+    </Hinweis>
+  </Block>
+
+  <Block
+    id="land-stadt"
+    titel="Wo finde ich Förderung von Land und Stadt?"
+    mint
+    motiv="Rathaus oder Beratungsstelle, Ehepaar mit Unterlagen"
+    quellen={[
+      { name: 'Verbraucherzentrale NRW', fuer: 'Suche, Etat', href: Q.vzNrwFoerderung },
+      { name: 'Bezirksregierung Arnsberg', fuer: 'Lüftung in NRW, 2026', href: Q.nrwProgres },
+      { name: 'N-ERGIE', fuer: 'Programm in Nürnberg', href: Q.nergie },
+      { name: 'KfW', fuer: 'Obergrenze 60 %', href: Q.kfw458 },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Am schnellsten über die <a href={Q.foerderdatenbank} target="_blank" rel="noopener">Förderdatenbank des Bundes</a>.</strong> Dort
+        stehen die Programme des Bundes und viele der Länder. Fragen Sie außerdem bei Ihrer Stadt und Ihrem Energieversorger nach.
+      </p>
+      <p>
+        Zwei Beispiele: Nordrhein-Westfalen zahlte 2026 einen festen Betrag von 2.000&nbsp;€ für eine zentrale Lüftungsanlage mit Wärmerückgewinnung. In
+        Nürnberg hat der Energieversorger N-ERGIE ein eigenes Programm für seine Kunden.
+      </p>
+      <p>Solche Töpfe können leer sein, bevor das Jahr zu Ende ist. Ein früher Antrag hilft.</p>
+    </Fragment>
+  </Block>
+
+  <Block
+    id="antrag"
+    titel="In welcher Reihenfolge beantrage ich die Förderung?"
+    quellen={[
+      { name: 'Verbraucherzentrale NRW', fuer: 'Reihenfolge', href: Q.vzNrwFoerderung },
+      { name: 'KfW', fuer: 'Vertrag, Bestätigungen', href: Q.kfw458 },
+    ]}
+  >
+    <Fragment slot="text">
+      <p>
+        <strong>Erst beraten lassen, dann Angebote holen, dann den Antrag stellen und erst danach anfangen.</strong> Wer vorher loslegt,
+        verliert den Zuschuss in der Regel.
+      </p>
+    </Fragment>
+    <Karten
+      nummeriert
+      spalten={4}
+      karten={[
+        { titel: 'Beraten lassen', text: 'Ein Energieberater prüft, was sich lohnt und was gefördert wird.' },
+        { titel: 'Angebote holen', text: 'Im Vertrag steht, dass er erst mit der Förderzusage gilt.' },
+        { titel: 'Antrag stellen', text: 'Online bei KfW oder BAFA. Die nötige Bestätigung bekommen Sie vom Berater oder Fachbetrieb.' },
+        { titel: 'Bauen und abrechnen', text: 'Nach den Arbeiten reichen Sie die Nachweise ein, dann kommt das Geld.' },
+      ]}
+    />
+  </Block>
+
+  <Fragment slot="abschluss">Welche Förderung passt zu <span class="mark-sun">Ihrem Vorhaben</span>?</Fragment>
+</Seite>
